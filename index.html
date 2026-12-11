@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261211-1830">
+<meta name="bygg" content="20261211-2345">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -19238,6 +19238,11 @@ async function pdfLasTenta(bytes, onProgress, opt) {
     });
   });
 
+  /* Inskannat: l, I och i som förväxlats lagas mot tentans och kursens ord (ocrLagaIL),
+     och rader som stämmer med bilden och består av kända ord visas som text (ocrVerifieraRader). */
+  if (ocr) { try { ocrLagaIL(sidor); } catch (e) {} }
+  if (ocr) { try { ocrVerifieraRader(sidor); } catch (e) {} }
+
   /* alla rader i dokumentordning, med sidreferens */
   const rader = [];
   sidor.forEach(s => s.rader.forEach(r => rader.push({ ...r, sida: s.nr })));
@@ -19259,6 +19264,9 @@ async function pdfLasTenta(bytes, onProgress, opt) {
     try { insp = parsaInspera(sidorInsp, { ocr }); } catch (e) { insp = null; }
     if (insp && insp.fragor.length >= Math.max(3, antalTp * 0.8)) {
       insp.fragor.forEach((f, i) => { f.plats = i + 1; f.id = "f" + (i + 1); });
+      /* Inskannat: rader vars början en radioknapp förstörde läses om (ocrOmlasning). */
+      if (ocr) { try { await ocrOmlasning(doc, insp.fragor, sidorInsp, onProgress); } catch (e) {} }
+      insp.fragor.forEach(f => { delete f._omlas; });
       await fangaInsperaFigurer(doc, insp.fragor, onProgress);
       try { doc.destroy(); } catch (e) {}
       const F = insp.fragor;
@@ -20378,13 +20386,15 @@ function byggInsperaFraga(seg, tpRad, k, C) {
 
   /* ---- rätt svar: grön bock på samma höjd som ett alternativ ---- */
   const valda = [];
+  /* bocken som valde alternativet (för att se om den ligger över texten) */
+  const valdAv = {};
   if (radios.length >= 2) {
     sidorna.forEach(s => (C.bockar[s] || []).forEach(b => {
       if (!inom(s, { y0: b.yc, y1: b.yc })) return;
       if (b.xc < radios[0].xc + 60) return;
       let bast = -1, d = Infinity;
       radios.forEach((x, j) => { if (x.sida === s && Math.abs(x.yc - b.yc) < d) { d = Math.abs(x.yc - b.yc); bast = j; } });
-      if (bast >= 0 && d <= 16 && !valda.includes(bast)) valda.push(bast);
+      if (bast >= 0 && d <= 16 && !valda.includes(bast)) { valda.push(bast); valdAv[bast] = { ...b, sida: s }; }
     }));
   } else {
     /* utan knappar: bocken pekar på textraden – i samma grupper som alternativen fick */
@@ -20447,15 +20457,81 @@ function byggInsperaFraga(seg, tpRad, k, C) {
   }
   /* Bocken har förstört orden den låg på: de lagas med syskonalternativen
      (som ofta har samma mening) och med tentans ordförråd. */
-  if (bockOverText && altLista[bockOverText.j]) {
-    const syskon = altLista.filter((a, j) => j !== bockOverText.j && a);
+  /* Orden i alternativets rader som bocken täcker (ordens rutor når in under bocken). */
+  const ordUnderBock = (rader, b) => {
+    const ut = new Set();
+    (rader || []).forEach(r => {
+      if (!r || r.sida !== b.sida || !Array.isArray(r.ord)) return;
+      /* Radens text (från baslinjen upp till versalhöjden) ska överlappa bocken med
+         minst 2 pt – grannraderna gör det inte. Radhöjden blir för stor när bocken
+         kommer med i raden, så höjden tas ur sidans radavstånd. */
+      const hh = r.takt ? r.takt * 0.75 : Math.min(r.h || 10, 12);
+      const ty0 = isFinite(r.bas) ? r.bas - hh * 0.2 : r.y - (r.h || 10) * 0.25;
+      const ty1 = isFinite(r.bas) ? r.bas + hh * 0.75 : r.y + (r.h || 10) * 0.8;
+      if (Math.min(ty1, b.y1) - Math.max(ty0, b.y0) < 2) return;
+      r.ord.forEach((w, i) => {
+        const x1 = typeof w.x1 === "number" ? w.x1 : (r.ord[i + 1] ? r.ord[i + 1].x0 : (r.xe || r.x0));
+        if (x1 < b.x0 - 1 || w.x0 > b.x1 + 1) return;
+        const t = String(w.t || "").trim(), l = t.toLowerCase().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
+        if (t) ut.add(t);
+        if (l) ut.add(l);
+      });
+    });
+    return ut;
+  };
+  const lagaUnderBock = (j, bara) => {
+    const syskon = altLista.filter((a, i) => i !== j && a);
     const lokal = new Set((q + " " + syskon.join(" ")).toLowerCase().split(/\s+/).map(w => w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "")).filter(Boolean));
-    altLista[bockOverText.j] = lagaOrdUnderBock(altLista[bockOverText.j], syskon,
-      w => lokal.has(w) || (C.ordforrad && (C.ordforrad.get(w) || 0) >= 2), lokal, C.ordforrad);
+    altLista[j] = lagaOrdUnderBock(altLista[j], syskon,
+      w => lokal.has(w) || (C.ordforrad && (C.ordforrad.get(w) || 0) >= 2), lokal, C.ordforrad, bara);
+  };
+  if (bockOverText && altLista[bockOverText.j]) {
+    /* finns radernas ordlägen rörs bara orden under bocken */
+    const bara = ordUnderBock(altText[bockOverText.j], bockOverText);
+    lagaUnderBock(bockOverText.j, bara.size ? bara : null);
+  }
+  /* En vanlig bock kan också ligga över slutet av en lång rad ("vux” jälder"): orden
+     under den lagas på samma sätt, men bara de. */
+  if (C.ocr && radios.length >= 2) valda.forEach(j => {
+    if (bockOverText && bockOverText.j === j) return;
+    const b = valdAv[j];
+    if (!b || !altLista[j]) return;
+    const bara = ordUnderBock(altText[j], b);
+    if (bara.size) lagaUnderBock(j, bara);
+  });
+  /* Rader som läses om efteråt (ocrOmlasning): början av raden saknas eller är ihopläst
+     med knappen. Det syns på att alternativets första rad börjar en bit till höger om
+     alternativens kolumn ("140 mM" där det står "IC 140 mM", "ruber" för "N. ruber" –
+     början har tagits för en rest av knappen), eller att en rad börjar med ett osäkert
+     ord till vänster om kolumnen ("(716 140 mM"). */
+  const omlas = [];
+  if (C.ocr && radios.length >= 2) {
+    const forstaX = altText.map(l => l[0]).filter(Boolean).map(r => r.x0).sort((a, b) => a - b);
+    const kol = forstaX.length >= 3 ? forstaX[Math.floor(forstaX.length / 2)] : null;
+    if (kol !== null) altText.forEach((lista, j) => (lista || []).forEach((r, k) => {
+      if (!r || !r.ruta || !r.text) return;
+      const o0 = Array.isArray(r.ord) ? r.ord[0] : null;
+      if (!((k === 0 && r.x0 > kol + 5) || (!!o0 && o0.x0 < kol - 6 && typeof o0.c === "number" && o0.c < 50))) return;
+      /* i höjdled från baslinjen: radens ruta kan ha vuxit in i grannraden */
+      const hh = r.takt ? r.takt * 0.75 : Math.min(r.h || 10, 12);
+      const ky0 = isFinite(r.bas) ? r.bas - hh * 0.32 : r.ruta.y0, ky1 = isFinite(r.bas) ? r.bas + hh * 0.98 : r.ruta.y1;
+      /* klippet börjar strax före kolumnen, efter knappen */
+      omlas.push({ j, sida: r.sida, text: r.text, x0: kol - 1.5, x1: (r.xe || r.x0) + 2, y0: ky0, y1: ky1 });
+    }));
   }
   valda.sort((a, b) => a - b);
   /* textigenkänningen läser ibland bocken som "Vv" sist på raden */
-  if (C.ocr) valda.forEach(j => { if (altLista[j]) altLista[j] = altLista[j].replace(/\s+[VvYy«/]{1,3}$/, ""); });
+  /* Det sista ordet tas bara bort om det står långt ut till höger, där bocken står –
+     "Neuropeptid Y" ska få behålla sitt Y. Utan ordlägen gäller det gamla. */
+  if (C.ocr) valda.forEach(j => {
+    if (!altLista[j]) return;
+    const rr = (radios.length >= 2 ? altText[j] : (altGrupper || [])[j]) || [];
+    const sista = rr[rr.length - 1];
+    const o = sista && Array.isArray(sista.ord) && sista.ord.length ? sista.ord[sista.ord.length - 1] : null;
+    const sdB = o ? (C.sidor || []).find(q2 => q2.nr === sista.sida) : null;
+    if (o && o.x0 < ((sdB && sdB.bredd) || 595) * 0.6) return;
+    altLista[j] = altLista[j].replace(/\s+[VvYy«/]{1,3}$/, "");
+  });
   /* Bokstavsalternativ (A–E, svaret står i en tabell): ett feltolkat "C" rättas av ordningen */
   if (C.ocr && altLista.length >= 3) {
     const bokst = altLista.filter((a, j) => a.trim().replace(/[.)]$/, "") === String.fromCharCode(65 + j)).length;
@@ -20471,6 +20547,9 @@ function byggInsperaFraga(seg, tpRad, k, C) {
   const JONER = { Nat: "Na⁺", Kt: "K⁺", "K+": "K⁺", "Na+": "Na⁺", "Cl-": "Cl⁻", Clt: "Cl⁻", Ht: "H⁺" };
   if (C.ocr) altLista.forEach((a, j) => {
     a = a.replace(/^['‘’"«»©®°•·|]+\s*/, "").replace(/^[()+.,:;]{1,2}\s+(?=\p{L})/u, "");
+    /* ett fristående ” (ett riktigt citattecken sitter fast i ordet) och ett streck fast
+       i ett ord med stor bokstav ("-Omvandlar") är rester av knappen */
+    a = a.replace(/^[”“„]+\s+/, "").replace(/^[-–—~_]+(?=\p{Lu}\p{Ll})/u, "");
     altLista[j] = JONER[a.trim()] || a;
   });
   /* Alternativ som börjar med en bokstav ur frågan ("A är partiell agonist",
@@ -20493,9 +20572,16 @@ function byggInsperaFraga(seg, tpRad, k, C) {
     const PIL = /^(?:—|–|->|—>|–>|-->|=>|→|>)$/;
     const harPil = altLista.filter(a => a.split(/\s+/).some(t => PIL.test(t)) || /\S(?:—|->|—>)(?=\s|$)/.test(a)).length;
     if (harPil >= Math.max(3, altLista.length * 0.6)) altLista.forEach((a, j) => {
+      /* en pil fast i ordet efter ("-gyrus") */
+      a = a.replace(/(^|\s)(?:—>|–>|->|—|–|-)(?=\p{Ll})/gu, "$1→ ");
       altLista[j] = a.replace(/(\S)(?:—>|–>|->|—|–)(?=\s|$)/g, "$1 →").split(/\s+/)
         .map(t => PIL.test(t) || t === "-" ? "→" : t).join(" ");
     });
+  }
+  /* förkortningar som definieras i frågan och sedan läses med en förväxlad bokstav ("OMN" för DMN) */
+  if (C.ocr) {
+    const [q2, ...alt2] = ocrLagaForkortning([q, ...altLista], C.ordforrad);
+    q = q2; alt2.forEach((a, j) => { altLista[j] = a; });
   }
   const arFlerval = flersvar || valda.length >= 2;
 
@@ -20512,6 +20598,7 @@ function byggInsperaFraga(seg, tpRad, k, C) {
     sida: forsta.sida, y: forsta.y, flersvar: arFlerval,
     mal: null, konf: null, facit: "",
     altErsatt: altErsatt.some(Boolean) ? altErsatt : undefined,
+    _omlas: omlas.length ? omlas : undefined,
     _figurer: platser.map(p => ({ pos: p.pos, slut: p.slut, sida: p.fg.sida, ruta: p.fg.ruta }))
       .concat(altBild.map(ab => ({ pos: null, alt: ab.alt, sida: ab.fg.sida, ruta: ab.fg.ruta })))
   };
@@ -21347,6 +21434,21 @@ async function ocrSidData(sida, worker, mask) {
     /* Bocken i högermarginalen läses ibland som ett ord ("Vv"). Ord långt
        till höger om resten av raden är inte text. */
     let ord = (li.words || []).filter(w => String(w.text || "").trim());
+    /* Strecket ovanför "Totalpoäng" läses ibland som ett "ord" som är orimligt brett
+       för sina tecken ("rr" över halva sidan). Det ordet tas bort, och har raden låg
+       säkerhet och inget säkert läst ord kvar är den ingen text ("rr OT I"). */
+    {
+      const streck = w => {
+        const s = String(w.text).trim(), bh = Math.max(1, w.bbox.y1 - w.bbox.y0);
+        return s && (w.confidence || 0) < 40 && (w.bbox.x1 - w.bbox.x0) > bh * 4 * s.length;
+      };
+      if (ord.some(streck)) {
+        const kvar = ord.filter(w => !streck(w));
+        if (!kvar.length || (typeof li.confidence === "number" && li.confidence < 40 &&
+            !kvar.some(w => /\p{L}{3}/u.test(String(w.text)) && (w.confidence || 0) >= 60))) return;
+        ord = kvar;
+      }
+    }
     ord = ord.filter(w => {
       const s = String(w.text).trim();
       if (!/^(?:[vVyY✓✔√]{1,2})$/.test(s) || w.bbox.x0 < W * 0.72) return true;
@@ -21360,6 +21462,27 @@ async function ocrSidData(sida, worker, mask) {
       if (sista.bbox.x0 - fore.bbox.x1 > 45 * OCR_SKALA && String(sista.text).trim().length <= 3) ord = ord.slice(0, -1);
       else break;
     }
+    /* Rester av radioknappar och bockar som textigenkänningen gissat tecken på:
+       · en prick som bara är ett par bildpunkter hög ("'”", "I") – ingen bokstav och
+         inget citattecken är så lågt,
+       · en bock som inte känns igen som bock: ett kort ord med låg säkerhet i
+         bockkolumnen, klart högre än bokstäverna ("Vd", "sv"). Grundämnen (K, Na …)
+         lämnas alltid. */
+    const foreRester = ord.length;
+    {
+      const hs = ord.filter(w => /\p{L}{2}/u.test(String(w.text))).map(w => w.bbox.y1 - w.bbox.y0).sort((a, b) => a - b);
+      const hMed = hs.length >= 2 ? hs[Math.floor(hs.length / 2)] : 0;
+      if (hMed) ord = ord.filter((w, i) => {
+        const s = String(w.text).trim(), c = typeof w.confidence === "number" ? w.confidence : 100;
+        const bh = w.bbox.y1 - w.bbox.y0, bb = w.bbox.x1 - w.bbox.x0;
+        if (c < 60 && bh <= hMed * 0.25 && bb <= hMed * 0.6 && /^[\p{L}”“"'’‘`´^~]+$/u.test(s)) return false;
+        if (i > 0 && w.bbox.x0 >= W * 0.72 && c < 40 && s.length <= 3 && bh > hMed * 1.5 &&
+            /^[\p{L}”“"'’‘«»<>\/|]+$/u.test(s) && !RE_OCR_GRUNDAMNE.test(s)) return false;
+        return true;
+      });
+    }
+    /* raden bestod bara av sådana rester */
+    if (foreRester && !ord.length) return;
     /* procenttecknet efter ett tal läses som "Yo", "9o", "%o", "0/0" … */
     ord = ord.map((w, i) => {
       const s = String(w.text || ""), fore = i ? String(ord[i - 1].text || "") : "";
@@ -21427,12 +21550,24 @@ async function ocrSidData(sida, worker, mask) {
     /* Osäker rad: något ord (utom frågenumret och ordet direkt efter det, som ofta
        får låg säkerhet för att det står tätt intill numret) under gränsen. */
     const nrForst = ord.length > 1 && /^\d{1,3}$/.test(String(ord[0].text || ""));
-    r.osaker = svag || ord.some((w, i) => !(nrForst && i <= 1) && /[\p{L}\p{N}]/u.test(String(w.text || "")) &&
-      typeof w.confidence === "number" && w.confidence < OCR_OSAKER) ||
+    const osakerOrd = ord.some((w, i) => !(nrForst && i <= 1) && /[\p{L}\p{N}]/u.test(String(w.text || "")) &&
+      typeof w.confidence === "number" && w.confidence < OCR_OSAKER);
+    const osakerAnnat = svag ||
       /* index som kunde tolkas säkert gör inte raden osäker */
       (ocrHarIndex(ord) && !(ord.some(w => w._index === "ok") && !ord.some(w => w._index === "fel"))) ||
       /* tecken som textigenkänningen gissar på: kursiv, understruken, grekiska, pilar … */
       ocrMisstankt(ord, t) || ord.some(w => ocrKursivOrd(w, px, W) || ocrUnderstruken(w, px, W, H));
+    r.osaker = osakerOrd || osakerAnnat;
+    /* Osäker bara för att Tesseract tvekade på något ord: varje ord ritas med tentans
+       typsnitt och jämförs med bilden (ocrOrdLikhet). Om raden sedan får visas som text
+       avgörs när hela tentan är läst (ocrVerifieraRader), eftersom orden också måste
+       finnas i tentan eller kursen. Har en fast regel ändrat raden (t skiljer sig från
+       orden) görs ingen jämförelse – raden förblir osäker. */
+    let likhet = null;
+    if (osakerOrd && !osakerAnnat && ord.length && t === ord.map(w => w.text).join(" ").replace(/\s+/g, " ").trim()) {
+      try { likhet = ord.map((w, i) => ocrOrdLikhet(px, W, H, w, ord[i - 1], ord[i + 1])); r._jamford = true; }
+      catch (e) { likhet = null; }
+    }
     /* Radens bläck: rutan växer uppåt och nedåt så länge det finns mörka bildpunkter
        inom radens bredd – ett bråkstreck med täljare och nämnare kommer med, men
        inte grannraden (det finns alltid en ljus bildpunktsrad emellan). */
@@ -21452,13 +21587,15 @@ async function ocrSidData(sida, worker, mask) {
     if (tom(iy0 - 1)) iy0--;
     if (tom(iy1 + 1)) iy1++;
     r.ruta = { x0: b.x0 / OCR_SKALA, x1: b.x1 / OCR_SKALA, y0: hojd - iy1 / OCR_SKALA, y1: hojd - iy0 / OCR_SKALA };
-    r.ord = ord.map(w => ({ t: String(w.text || ""), x0: w.bbox.x0 / OCR_SKALA }));
+    /* x1 och säkerheten (c) behövs för att känna igen rester av knappar och bockar */
+    r.ord = ord.map((w, i) => ({ t: String(w.text || ""), x0: w.bbox.x0 / OCR_SKALA, x1: w.bbox.x1 / OCR_SKALA,
+      c: typeof w.confidence === "number" ? w.confidence : 100, l: likhet ? likhet[i] : undefined }));
     rader.push(r);
   })));
   /* en rad som är mycket högre än brödtexten är en formel (bråk, index) */
   const hs = rader.map(r => r.h).sort((a, b) => a - b);
   const medH = hs.length ? hs[Math.floor(hs.length / 2)] : 0;
-  if (medH) rader.forEach(r => { if (r.h > medH * 1.5 && r.text.length < 120) r.osaker = true; });
+  if (medH) rader.forEach(r => { if (r.h > medH * 1.5 && r.text.length < 120) { r.osaker = true; delete r._jamford; } });
   /* sidans vanliga radavstånd (baslinje till baslinje) inom ett stycke */
   const basar = rader.map(r => r.bas).filter(isFinite).sort((a, b) => b - a);
   const steg = [];
@@ -21523,6 +21660,8 @@ async function ocrSidData(sida, worker, mask) {
     const bokstaver = (t.match(/\p{L}/gu) || []).length;
     if ((t.length && t.length <= 12 && bredd / t.length > 14 && !/\d/.test(t)) ||
         (bredd > 150 && bokstaver <= 4 && t.length <= 24) ||
+        /* en rad med bara citattecken är en bit av en bock eller knapp ("”") */
+        /^[”“„"'’‘«»`´]{1,3}$/.test(t) ||
         (r.x0 > (sida.view ? sida.view[2] : 595) - 30 && t.length <= 3)) rader.splice(i, 1);
   }
   /* Knappar och bockar suddas ut när rader klipps ut ur originalet – annars
@@ -21638,6 +21777,94 @@ function ocrProcentOrd(px, W, H, w, fore) {
   return bast.c + efter;
 }
 
+/* ---- jämförelse av inläst text mot bilden ----
+   Ordet ritas med samma typsnitt som tentorna skrivs ut med (Arial/Helvetica), både
+   ritningen och ordets bläck på sidan skalas till samma ruta, och de jämförs bildpunkt
+   för bildpunkt (normaliserad korrelation). Olika bredd straffas, så att en saknad eller
+   extra bokstav märks. Ger 0–1; ett rätt läst ord ger högt, ett felläst eller ett ord
+   som en bock eller knapp ligger över ger lågt. Bokstäver som ser likadana ut i Arial
+   (l och I) går inte att skilja åt. */
+const OCR_LIKHET = 0.5;
+let _ordDuk = null;
+function ocrRitaOrd(text, w, h) {
+  if (!_ordDuk) {
+    const r = document.createElement("canvas"), s = document.createElement("canvas");
+    _ordDuk = { r, rc: r.getContext("2d", { willReadFrequently: true }), s, sc: s.getContext("2d", { willReadFrequently: true }) };
+  }
+  const D = _ordDuk, F = 48, font = `${F}px Arial, Helvetica, "Liberation Sans", "Nimbus Sans", sans-serif`;
+  D.rc.font = font;
+  const RW = Math.min(4000, Math.ceil(D.rc.measureText(text).width) + 24), RH = 80;
+  if (D.r.width !== RW) D.r.width = RW;
+  D.r.height = RH;
+  D.rc.fillStyle = "#fff"; D.rc.fillRect(0, 0, RW, RH);
+  D.rc.font = font; D.rc.fillStyle = "#000"; D.rc.textBaseline = "alphabetic";
+  D.rc.fillText(text, 12, 58);
+  const id = D.rc.getImageData(0, 0, RW, RH).data, g = new Uint8Array(RW * RH);
+  for (let i = 0; i < g.length; i++) g[i] = id[i * 4];
+  const b = ocrBlackRuta(g, RW, RH, 128);
+  if (!b) return null;
+  D.s.width = w; D.s.height = h;
+  D.sc.fillStyle = "#fff"; D.sc.fillRect(0, 0, w, h);
+  D.sc.drawImage(D.r, b.x0, b.y0, b.w, b.h, 0, 0, w, h);
+  const sd = D.sc.getImageData(0, 0, w, h).data, ut = new Float32Array(w * h);
+  for (let i = 0; i < ut.length; i++) ut[i] = sd[i * 4];
+  return { g: ut, aspekt: b.w / b.h };
+}
+function ocrOrdLikhet(px, W, H, w, fore, efter) {
+  const text = String(w.text || "").trim();
+  if (!text || !w.bbox) return 0;
+  /* Textigenkänningens ruta skär ibland av ordets kanter: rutan vidgas en bit, men
+     aldrig in i grannorden. Bläcket inom rutan avgör sedan ordets verkliga utbredning. */
+  const bh0 = w.bbox.y1 - w.bbox.y0, mx = Math.max(2, Math.round(bh0 * 0.35)), my = Math.max(2, Math.round(bh0 * 0.2));
+  const vGrans = fore && fore.bbox ? Math.ceil(fore.bbox.x1) + 2 : 0, hGrans = efter && efter.bbox ? Math.floor(efter.bbox.x0) - 2 : W;
+  const bx0 = Math.max(0, vGrans, Math.floor(w.bbox.x0) - mx), bx1 = Math.min(W, hGrans, Math.ceil(w.bbox.x1) + mx);
+  const by0 = Math.max(0, Math.floor(w.bbox.y0) - my), by1 = Math.min(H, Math.ceil(w.bbox.y1) + my);
+  const cw = bx1 - bx0, chh = by1 - by0;
+  if (cw < 3 || chh < 4 || cw > 1600 || chh > 200) return 0;
+  const g = new Uint8Array(cw * chh);
+  for (let y = 0; y < chh; y++) for (let x = 0; x < cw; x++) { const i = ((by0 + y) * W + bx0 + x) * 4; g[y * cw + x] = (px[i] + px[i + 1] + px[i + 2]) / 3; }
+  const b = ocrBlackRuta(g, cw, chh, 150);
+  if (!b || b.h < 4) return 0;
+  /* jämförelsen görs i ordets egen storlek (högst 60 bildpunkter hög) */
+  const sk = Math.min(1, 60 / b.h), tw = Math.max(4, Math.round(b.w * sk)), th = Math.max(4, Math.round(b.h * sk));
+  const tmp = document.createElement("canvas"); tmp.width = b.w; tmp.height = b.h;
+  const tc = tmp.getContext("2d", { willReadFrequently: true }), tid = tc.createImageData(b.w, b.h);
+  for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) {
+    const v = g[(b.y0 + y) * cw + b.x0 + x], j = (y * b.w + x) * 4;
+    tid.data[j] = tid.data[j + 1] = tid.data[j + 2] = v; tid.data[j + 3] = 255;
+  }
+  tc.putImageData(tid, 0, 0);
+  const sc2 = document.createElement("canvas"); sc2.width = tw; sc2.height = th;
+  const s2 = sc2.getContext("2d", { willReadFrequently: true });
+  s2.fillStyle = "#fff"; s2.fillRect(0, 0, tw, th);
+  s2.drawImage(tmp, 0, 0, b.w, b.h, 0, 0, tw, th);
+  const sd = s2.getImageData(0, 0, tw, th).data, verk = new Float32Array(tw * th);
+  for (let i = 0; i < verk.length; i++) verk[i] = sd[i * 4];
+  const r = ocrRitaOrd(text, tw, th);
+  if (!r) return 0;
+  const aspekt = b.w / b.h, bredd = Math.min(r.aspekt, aspekt) / Math.max(r.aspekt, aspekt);
+  const hela = Math.max(0, ocrNcc(verk, r.g)) * Math.min(1, bredd / 0.85);
+  /* En enda fel bokstav i ett långt ord ("endokrinologt") märks knappt i hela ordet:
+     ordet jämförs också i fönster ungefär en bokstav breda, med lite förskjutning
+     tillåten (typsnittets bredd skiljer sig något), och det sämsta fönstret räknas. */
+  const fb = Math.max(4, Math.round(th * 0.6)), steg = Math.max(2, fb >> 1);
+  let samst = 1;
+  for (let x0 = 0; x0 + fb <= tw; x0 += steg) {
+    let bast = -1;
+    for (let d = -2; d <= 2; d++) {
+      if (x0 + d < 0 || x0 + d + fb > tw) continue;
+      const a = [], c = [];
+      for (let y = 0; y < th; y++) for (let x = 0; x < fb; x++) { a.push(verk[y * tw + x0 + x]); c.push(r.g[y * tw + x0 + d + x]); }
+      /* ett fönster utan bläck i någon av bilderna säger inget */
+      const m = v => v.reduce((s, q) => s + q, 0) / v.length;
+      if (m(a) > 250 && m(c) > 250) { bast = 1; break; }
+      bast = Math.max(bast, ocrNcc(a, c));
+    }
+    if (bast < samst) samst = bast;
+  }
+  return Math.min(hela, Math.max(0, samst));
+}
+
 /* ---- facitbockar ovanpå texten ----
    En bock som hamnat ovanpå bokstäverna smälter ihop med dem och hittas inte
    som egen form. De rena bockarna i samma tenta används då som mallar, och
@@ -21727,11 +21954,18 @@ function ordAvstand(a, b) {
 }
 /* Ord som en bock har täckt ("ökad kon + Jens", "hörselt « »n") lagas:
    först mot ett syskonalternativ med nästan samma mening ("ökad konvergens"),
-   sedan ord för ord mot tentans ordförråd ("-yyrus" → "→ gyrus"). */
-function lagaOrdUnderBock(text, syskon, kand, lokal, ordforrad) {
+   sedan ord för ord mot tentans ordförråd ("-yyrus" → "→ gyrus").
+   bara (valfri): orden som ligger under bocken. Är den given rättas ord för ord bara
+   de – ett ovanligt men rätt läst ord på annan plats i alternativet ("normal", "sinne")
+   får inte "rättas" till ett grannord – och en ersättning från ett syskon måste röra
+   minst ett av dem. Rena skräptecken under bocken (">", "”") tas bort sist.
+   Ett syskon ersätter bara ord som alla är misstänkta: ett rätt läst ord ("vagus «")
+   byts aldrig mot syskonets ("glossopharyngeus"). */
+function lagaOrdUnderBock(text, syskon, kand, lokal, ordforrad, bara) {
   const rensa = w => String(w).toLowerCase().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
   const skrap = w => /[«»+|©®£€§¢¥*~^_=]/.test(w);
   const misstankt = w => { const r = rensa(w); return !r || skrap(w) || (r.length >= 2 && !kand(r)); };
+  const under = w => !bara || bara.has(w) || (rensa(w) && bara.has(rensa(w)));
   let a = String(text || "").split(/\s+/).filter(Boolean);
   let bast = null;
   syskon.forEach(sy => {
@@ -21744,7 +21978,7 @@ function lagaOrdUnderBock(text, syskon, kand, lokal, ordforrad) {
     const ut = [];
     bast.ops.forEach(o => {
       const A = a.slice(o.a0, o.a1), B = bast.b.slice(o.b0, o.b1);
-      if (o.typ === "byt" && A.length <= 4 && B.length >= 1 && B.length <= 2 && A.some(misstankt) && !B.some(misstankt)) {
+      if (o.typ === "byt" && A.length <= 4 && B.length >= 1 && B.length <= 2 && A.every(misstankt) && !B.some(misstankt) && A.some(under)) {
         const ra = A.map(rensa).join(""), rb = B.map(rensa).join("");
         if (ra.length >= 2 && (ra.slice(0, 2) === rb.slice(0, 2) || ra.slice(-2) === rb.slice(-2))) { ut.push(...B); return; }
       }
@@ -21758,7 +21992,7 @@ function lagaOrdUnderBock(text, syskon, kand, lokal, ordforrad) {
     const m = w.match(/^([^\p{L}\d]*)([\p{L}\d][\p{L}\d-]*[\p{L}\d]|[\p{L}\d])([^\p{L}\d]*)$/u);
     if (!m) return [w];
     const [, fore, karna, efter] = m, lag = karna.toLowerCase();
-    if (karna.length < 4 || kand(lag)) return [w];
+    if (karna.length < 4 || kand(lag) || !under(w)) return [w];
     const grans = karna.length <= 6 ? 1 : 2;
     let bastOrd = null, bastD = grans + 1, flera = false;
     ordlista.forEach(o => {
@@ -21770,6 +22004,7 @@ function lagaOrdUnderBock(text, syskon, kand, lokal, ordforrad) {
     const ord = karna[0] === karna[0].toUpperCase() ? bastOrd[0].toUpperCase() + bastOrd.slice(1) : bastOrd;
     return /^[-–—>]+$/.test(fore) ? [fore, ord + efter] : [fore + ord + efter];
   });
+  if (bara) a = a.filter(w => !(under(w) && /^[”“"'’‘«»<>|]+$/.test(w)));
   return a.join(" ");
 }
 
@@ -21942,7 +22177,9 @@ function ocrHittaKryss(px, W, H, hojd) {
      "Fråga" är det säkra,
    · radioknappen framför ett alternativ läses som "0", ")", "+", "OO", "(0" … Den står en bit
      till vänster om alternativens kolumn, så bara korta tecken på den platsen tas bort. */
-const RE_OCR_SKRAP = /^[()[\]{}<>+.,:;|!'"`´°©®«»~*•·=\-–—0OoQCcDAUV]{1,3}$/;
+const RE_OCR_SKRAP = /^[()[\]{}<>+.,:;|!'"`´°©®«»~*•·=\-–—0OoQCcDAUV”“„]{1,3}$/;
+/* grundämnen som kan stå ensamma i bockkolumnen – de tas aldrig för en bock */
+const RE_OCR_GRUNDAMNE = /^(?:H|K|N|O|C|S|P|I|F|Na|Cl|Ca|Mg|Zn|Fe|Cu|Li|Mn|Co)$/;
 /* Text som textigenkänningen läser "säkert" men fel:
    · grekiska bokstäver blir latinska: TNF-a (α), IFN-y (γ), TGF-B/ß (β), NF-kB (κ), Ba-agonist (β₂)
    · pilar ↑ ↓ blir "|", "1", "J"; ett frågetecken eller citattecken mitt i ett ord ("Fe?"-brist")
@@ -22077,6 +22314,18 @@ function ocrStadaSegment(rader) {
   const mangaSkrap = efterValj.length >= 2 && efterValj.filter(skrapForst).length * 2 >= efterValj.length;
   rader.forEach(r => {
     if (r.x0 <= stam + 3) return;
+    /* En rest av radioknappen som textigenkänningen gissat bokstäver på ("FN"): ett
+       kort första ord med låg säkerhet till vänster om alternativens kolumn, när nästa
+       ord börjar precis i kolumnen. */
+    if (isFinite(alt) && Array.isArray(r.ord) && r.ord.length >= 2) {
+      const a = r.ord[0], b = r.ord[1], s = String(a.t).trim();
+      if (s && s.length <= 3 && a.x0 < alt - 6 && Math.abs(b.x0 - alt) <= 3 && r.text.startsWith(s) &&
+          ((typeof a.c === "number" && a.c < 50) || /^[^\p{L}\p{N}]+$/u.test(s))) {
+        r.text = r.text.slice(s.length).trim(); r.ord = r.ord.slice(1);
+        r.x0 = alt; if (r.x1 < alt) r.x1 = alt;
+        return;
+      }
+    }
     const m = skrapForst(r);
     if (!m) return;
     const iAltLista = efterValj.includes(r);
@@ -22250,7 +22499,10 @@ function ocrOrdlistaRatta(w) {
   const variant = x => x.replace(/th/g, "t").replace(/ph/g, "f").replace(/c(?=[aouklrt])/g, "k").replace(/c/g, "s").replace(/z/g, "s").replace(/x/g, "ks");
   if (variant(lag) === variant(c)) return w;
   let ny = bast.c;
-  if (ord === ord.toUpperCase() && ord.length > 1) ny = ny.toUpperCase();
+  /* Lika långa ord: skiftläget följer originalet tecken för tecken, utom där tecknen
+     skiljer sig – "dIPFC" blir "dlPFC" och "Iokal…" blir "lokal…", inte "dlpfc" och "Lokal…". */
+  if (ny.length === ord.length) ny = [...ny].map((c, i) => c !== ord[i].toLowerCase() ? c : ord[i]).join("");
+  else if (ord === ord.toUpperCase() && ord.length > 1) ny = ny.toUpperCase();
   else if (ord[0] === ord[0].toUpperCase()) ny = ny[0].toUpperCase() + ny.slice(1);
   return Object.assign({}, w, { text: m[1] + ny + m[3], _ratt: ord });
 }
@@ -22273,7 +22525,248 @@ function ocrRatta(t) {
     .replace(/\b(Pa|P|p|pa|a)?(CO|O)[>»](?=[\s\-)–,.:;]|$)/g, (m, a, b) => (a || "") + b + "₂")
     .replace(/\b(Pa|P|p|pa)(CO|O)[,;:z2](?=\s*[\d<>=≈]|\s*-|\))/g, "$1$2₂")
     .replace(/\b(Ca|Mg|Zn|Cu)\s?[?²2]\s?["”'’+*]+/g, "$1²⁺")
-    .replace(/\b(Na|K|H)\s?[+*]["”']?(?=[\s\-/,)]|$)/g, "$1⁺");
+    .replace(/\b(Na|K|H)\s?[+*]["”']?(?=[\s\-/,)]|$)/g, "$1⁺")
+    /* "Nar läckkanal", "Kr-kanaler": plustecknet läst som r, när det som följer handlar om joner */
+    .replace(/\b(Na|K)[rt](?=\s?[-–]?\s?(?:\p{Ll}*kanal|\p{Ll}*pump|jon|ström|koncentration|gradient|inflöde|utflöde|influx|efflux|permeabilitet|konduktans))/gu, "$1⁺")
+    /* "NaO/KO-ATPase", "Nat/Kt-ATPas": plustecknen (eller rutor för saknade tecken) lästa som O eller t */
+    .replace(/\bNa\s?[O0o°□*+'"”t]\s?\/\s?K\s?[O0o°□*+'"”t]?(?=\s?[-–]?\s?ATP)/g, "Na⁺/K⁺")
+    /* siffran 0 läst som bokstaven O: kompletterar regeln ovan med "O %", µg, dl och decimaltal ("O,5 mg") */
+    .replace(/(^|[\s(~≈±<>=+\-–−])[Oo](?=\s?(?:mV|mM|µM|nM|mmol|mmHg|kPa|ms|Hz|mg|µg|ml|mL|dl|dL|°C|%)(?!\p{L}))/gu, (m, a) => a + "0")
+    .replace(/(^|[\s(~≈±<>=\-–−])[Oo](?=[.,]\d)/g, (m, a) => a + "0")
+    /* punkttecknet (•) läst som »: ett fristående » först på raden eller före en etikett
+       med kolon ("» A: EC50 = 1 nM"). Ett citattecken » sitter alltid fast i ordet. */
+    .replace(/(^|\s)»(?=\s+[^\s:]{1,12}:(?:\s|$))/g, "$1•").replace(/^»(?=\s)/, "•")
+    /* enheter med fel skiftläge efter ett tal: "-20 mv", "100 MM" */
+    .replace(/(\d\s?)mv\b/g, "$1mV").replace(/(\d\s?)MM\b/g, "$1mM");
+}
+
+/* ---- l, I och i förväxlas i inskannad text ----
+   "Iokalbedövningsmedel", "ceilkärnor", "korgcelier", "dIPFC", "CaMKll", och ett l
+   som lästs som t ("förhåltande", bara i ord med minst sex tecken). Ett ord
+   rättas bara om det varken finns i tentan (minst två gånger) eller i kursens egna
+   texter, och om exakt ett ord som bara skiljer sig i ett eller två av tecknen
+   l, I, i (eller 1 och | mellan bokstäver) finns där. Ordets längd ändras aldrig,
+   så lägen i texten (figurernas platser) stämmer fortfarande. */
+let _ocrKursOrd = null;
+function ocrKursOrd() {
+  if (_ocrKursOrd) return _ocrKursOrd;
+  const ord = new Set();
+  /* hela ord, och delarna i ord med bindestreck ("alfa-motorneuron") */
+  const lagg = s => { (String(s || "").match(/[\p{L}][\p{L}-]*/gu) || []).forEach(w => {
+    if (w.length >= 4) ord.add(w.toLowerCase());
+    if (w.includes("-")) w.split("-").forEach(d => { if (d.length >= 4) ord.add(d.toLowerCase()); });
+  }); };
+  try { const el = document.getElementById("ta-data"); if (el) lagg(el.textContent); } catch (e) {}
+  /* lärandemål, quiz, iRAT-frågor, Anki-kort och tentainformation för alla kurser */
+  [() => KURSER, () => IRATBANK, () => ANKIKORT, () => ANKIKORT_KURS, () => MODKORT_FORBYGGD, () => TENTAINFO]
+    .forEach(f => { try { const v = f(); if (v) lagg(JSON.stringify(v)); } catch (e) {} });
+  _ocrKursOrd = ord;
+  return ord;
+}
+function ocrLagaIL(sidor) {
+  const kurs = ocrKursOrd();
+  const RE_ORD = /[\p{L}1|]+/gu;
+  const tenta = new Map();
+  sidor.forEach(s => (s.rader || []).forEach(r => (String(r.text || "").match(RE_ORD) || []).forEach(w => {
+    const k = w.toLowerCase(); tenta.set(k, (tenta.get(k) || 0) + 1);
+  })));
+  const kand = k => kurs.has(k) || (tenta.get(k) || 0) >= 2;
+  const minne = new Map();
+  const laga = w => {
+    if (minne.has(w)) return minne.get(w);
+    let ut = w;
+    const k = w.toLowerCase();
+    if (w.length >= 4 && (w.match(/\p{L}/gu) || []).length >= 3 && !kand(k)) {
+      const bokst = c => !!c && /\p{L}/u.test(c);
+      /* platser som kan vara fel: l, I, i – och 1 eller | bara mellan två bokstäver */
+      const pos = [];
+      for (let i = 0; i < w.length; i++) {
+        const c = w[i];
+        if (c === "l" || c === "I" || c === "i" || ((c === "1" || c === "|") && bokst(w[i - 1]) && bokst(w[i + 1]))) pos.push(i);
+      }
+      const traffar = new Map(), bas = w.split("");
+      const prova = arr => {
+        const s = arr.join(""), kk = s.toLowerCase();
+        if (kk !== k && kand(kk) && !traffar.has(kk)) traffar.set(kk, s);
+      };
+      if (pos.length && pos.length <= 6) {
+        const tecken = (arr, i, ny) => {
+          if (ny === "l") return "l";
+          /* I eller i: stor bokstav om tecknet före är stort (CaMKII), annars liten */
+          const fore = i ? arr[i - 1] : "", efter = arr[i + 1] || "";
+          return (fore && fore !== fore.toLowerCase()) || (!fore && efter && efter !== efter.toLowerCase()) ? "I" : "i";
+        };
+        /* varje tecken prövas som de andra (bara skiftläget ändrat räknas inte) */
+        const byt = (arr, i) => ["l", "i"].filter(n => n !== arr[i].toLowerCase())
+          .map(n => { const a2 = arr.slice(); a2[i] = tecken(a2, i, n); return a2; });
+        pos.forEach(i => byt(bas, i).forEach(prova));
+        if (!traffar.size && w.length >= 6) pos.forEach((i, x) => pos.slice(x + 1).forEach(j => byt(bas, i).forEach(a1 => byt(a1, j).forEach(prova))));
+      }
+      /* l läst som t ("förhåltande"): bara ett tecken, och bara om inget annat passade */
+      if (!traffar.size && w.length >= 6) bas.forEach((c, i) => { if (c === "t") { const a2 = bas.slice(); a2[i] = "l"; prova(a2); } });
+      if (traffar.size === 1) ut = [...traffar.values()][0];
+    }
+    minne.set(w, ut);
+    return ut;
+  };
+  sidor.forEach(s => (s.rader || []).forEach(r => {
+    r.text = String(r.text || "").replace(RE_ORD, laga);
+    if (Array.isArray(r.ord)) r.ord.forEach(o => { o.t = String(o.t || "").replace(RE_ORD, laga); });
+  }));
+}
+
+/* ---- förkortningar med en förväxlad bokstav ----
+   En förkortning som definieras inom parentes i frågan ("Default Mode Network (DMN)")
+   läses ibland fel längre fram ("Vad kännetecknar främst OMN?"). Ett ord med bara
+   versaler som inte förekommer i tentan i övrigt, och som skiljer sig från förkortningen
+   i exakt ett tecken där tecknen ofta förväxlas (O och D, O och 0 …), blir förkortningen –
+   men bara om förkortningen inte används någon annanstans i frågan.
+   Längden ändras inte, så figurernas platser i texten stämmer. */
+const OCR_FORVAXLA = ["OD", "O0", "OQ", "CG", "I1", "S5", "B8", "EF", "Z2"];
+function ocrLagaForkortning(texter, ordforrad) {
+  const def = new Set();
+  texter.forEach(t => (String(t || "").match(/\(([A-ZÅÄÖ0-9]{2,6})\)/g) || []).forEach(m => def.add(m.slice(1, -1))));
+  /* bara en förkortning som inte används någon annanstans i frågan: den som lästs fel
+     är då den användning som saknas (står "SCN" kvar i ett alternativ är "SON" ett annat ord) */
+  const alla = texter.join(" ");
+  [...def].forEach(d => {
+    const n = (alla.match(new RegExp("(^|[^\\p{L}\\d])" + d + "(?![\\p{L}\\d])", "gu")) || []).length;
+    if (n > 1) def.delete(d);
+  });
+  if (!def.size) return texter;
+  const forvaxlas = (a, b) => OCR_FORVAXLA.some(p => (p[0] === a && p[1] === b) || (p[1] === a && p[0] === b));
+  return texter.map(t => String(t || "").replace(/(^|[^\p{L}\d])([A-ZÅÄÖ0-9]{2,6})(?![\p{L}\d])/gu, (m, fore, w) => {
+    if (def.has(w) || !/[A-ZÅÄÖ]/.test(w) || (ordforrad && (ordforrad.get(w.toLowerCase()) || 0) >= 2)) return m;
+    const kand = [...def].filter(d => d.length === w.length &&
+      [...d].filter((c, i) => c !== w[i]).length === 1 && [...d].every((c, i) => c === w[i] || forvaxlas(c, w[i])));
+    return kand.length === 1 ? fore + kand[0] : m;
+  }));
+}
+
+/* ---- rader som Tesseract tvekade på men som stämmer ----
+   En rad som bara var osäker för att Tesseract tvekade på något ord (inga index,
+   grekiska tecken, kursiv eller formler) visas som text om två saker stämmer: varje ord
+   liknar bilden när det ritas med tentans typsnitt (ocrOrdLikhet), och varje ord finns i
+   tentan (minst två gånger) eller i kursens texter, eller är ett tal. Jämförelsen med
+   bilden avslöjar skräp, bockar och knappar över texten och sönderlästa ord; ordkontrollen
+   avslöjar enstaka fel bokstäver ("endokrinologt"), som jämförelsen inte märker säkert. */
+function ocrVerifieraRader(sidor) {
+  const kurs = ocrKursOrd();
+  const rensa = t => String(t).toLowerCase().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
+  const tenta = new Map();
+  sidor.forEach(s => (s.rader || []).forEach(r => String(r.text || "").split(/\s+/).forEach(t => {
+    const k = rensa(t); if (k) tenta.set(k, (tenta.get(k) || 0) + 1);
+  })));
+  const kant = t => {
+    const k = rensa(t);
+    if (!k) return false;                                   // bara skiljetecken eller skräp
+    if (/^[-–−]?\d+(?:[.,]\d+)?%?$/.test(k)) return true;   // tal
+    return kurs.has(k) || (tenta.get(k) || 0) >= 2;
+  };
+  sidor.forEach(s => (s.rader || []).forEach(r => {
+    if (!r._jamford || !r.osaker || !Array.isArray(r.ord) || !r.ord.length) return;
+    delete r._jamford;
+    if (!r.ord.every(o => typeof o.l === "number" && o.l >= OCR_LIKHET)) return;
+    if (!String(r.text || "").split(/\s+/).filter(Boolean).every(kant)) return;
+    r.osaker = false; r.verifierad = true;
+  }));
+}
+
+/* ---- omläsning av rader vars början förstörts ----
+   En radioknapp läses ibland ihop med alternativets första ord ("(716" för "IC"), eller
+   så tas början för en rest av knappen och försvinner ("ruber" för "N. ruber"). Raden
+   klipps då ut ur sidan med början strax efter knappen, och Tesseract läser bara den
+   raden igen. Den nya läsningen används bara om den är klart bättre (ocrBattreRad).
+   Ord som en facitbock täcker går inte att läsa om: bockens streck täcker delar av
+   bokstäverna, och där visar appen ändå ett klipp ur originalet. */
+async function ocrOmlasning(doc, fragor, sidor, onProgress) {
+  const jobb = [];
+  fragor.forEach(f => (f._omlas || []).forEach(o => jobb.push({ f, o })));
+  if (!jobb.length) return;
+  const w = (await ocrArbetare())[0];
+  const kurs = ocrKursOrd();
+  const rensa = t => String(t).toLowerCase().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
+  const tenta = new Map();
+  sidor.forEach(s => (s.rader || []).forEach(r => String(r.text || "").split(/\s+/).forEach(t => {
+    const k = rensa(t); if (k) tenta.set(k, (tenta.get(k) || 0) + 1);
+  })));
+  const kand = k => kurs.has(k) || (tenta.get(k) || 0) >= 2;
+  const perSida = {};
+  jobb.forEach(x => { (perSida[x.o.sida] = perSida[x.o.sida] || []).push(x); });
+  let klara = 0;
+  /* en rad i taget */
+  try { await w.setParameters({ tessedit_pageseg_mode: "7" }); } catch (e) {}
+  try {
+    for (const sn of Object.keys(perSida).map(Number).sort((a, b) => a - b)) {
+      let sida;
+      try { sida = await doc.getPage(sn); } catch (e) { continue; }
+      const vp = sida.getViewport({ scale: OCR_SKALA }), hojd = sida.getViewport({ scale: 1 }).height;
+      const duk = document.createElement("canvas");
+      duk.width = Math.ceil(vp.width); duk.height = Math.ceil(vp.height);
+      const ctx = duk.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, duk.width, duk.height);
+      try { await sida.render({ canvasContext: ctx, viewport: vp }).promise; } catch (e) { continue; }
+      /* samma vridning som när sidan lästes första gången */
+      if (OCR_SKEV[sn]) { try { ocrVrid(duk, OCR_SKEV[sn]); } catch (e) {} }
+      for (const { f, o } of perSida[sn]) {
+        klara++;
+        if (onProgress) onProgress(klara, jobb.length, "omläsning");
+        let ny = null;
+        try { ny = await ocrOmlasRad(w, duk, hojd, o); } catch (e) { ny = null; }
+        if (!ny || !ocrBattreRad(o.text, ny, kand)) continue;
+        const gammal = f.options[o.j];
+        if (typeof gammal !== "string" || !gammal.includes(o.text)) continue;
+        f.options[o.j] = gammal.replace(o.text, ny).replace(/\s+/g, " ").trim();
+      }
+      try { sida.cleanup(); } catch (e) {}
+    }
+  } finally {
+    /* tillbaka till tesseract.js standardläge (ett textblock) */
+    try { await w.setParameters({ tessedit_pageseg_mode: "6" }); } catch (e) {}
+  }
+}
+/* Läser en utklippt rad. Ger texten, eller null om läsningen är osäker. */
+async function ocrOmlasRad(w, duk, hojd, o) {
+  const S = OCR_SKALA, P = 12;
+  const x0 = Math.max(0, Math.floor(o.x0 * S)), x1 = Math.min(duk.width, Math.ceil(o.x1 * S));
+  const y0 = Math.max(0, Math.floor((hojd - o.y1) * S)), y1 = Math.min(duk.height, Math.ceil((hojd - o.y0) * S));
+  const bw = x1 - x0, bh = y1 - y0;
+  if (bw < 20 || bh < 8) return null;
+  /* vit marginal runt klippet – Tesseract läser sämre ända ut i kanten */
+  const k = document.createElement("canvas");
+  k.width = bw + 2 * P; k.height = bh + 2 * P;
+  const kc = k.getContext("2d");
+  kc.fillStyle = "#fff"; kc.fillRect(0, 0, k.width, k.height);
+  kc.drawImage(duk, x0, y0, bw, bh, P, P, bw, bh);
+  const res = await w.recognize(k, {}, { blocks: true, text: false, hocr: false, tsv: false });
+  const ord = [];
+  (res.data.blocks || []).forEach(bl => (bl.paragraphs || []).forEach(pa => (pa.lines || []).forEach(li =>
+    (li.words || []).forEach(x => { if (String(x.text || "").trim()) ord.push(x); }))));
+  if (!ord.length) return null;
+  /* varje ord ska vara säkert läst */
+  if (ord.some(x => (x.confidence || 0) < 70)) return null;
+  return ocrRattaKemi(ocrRatta(ord.map(x => x.text).join(" ").replace(/\s+/g, " ").trim()));
+}
+/* Är den nya läsningen av raden klart bättre? Alla säkert lästa ord i den gamla
+   (kända ord och tal) måste finnas kvar i samma ordning, inga okända ord eller
+   skräptecken får tillkomma, och raden ska ha fått tillbaka en början som saknades
+   eller bli av med okända ord och skräp. */
+function ocrBattreRad(gammal, ny, kand) {
+  const rensa = t => String(t).toLowerCase().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
+  const A = String(gammal || "").split(/\s+/).filter(Boolean), B = String(ny || "").split(/\s+/).filter(Boolean);
+  if (!A.length || !B.length || B.length > A.length + 3 || B.length < A.length - 1) return false;
+  const skrap = t => !rensa(t) || /[«»”“"<>|©®£€§¢¥~^_=]/.test(t);
+  const okand = t => { const r = rensa(t); return r.length >= 2 && /\p{L}/u.test(r) && !kand(r); };
+  const sakra = A.map(rensa).filter(r => r && (kand(r) || /^\d/.test(r)));
+  const nyR = B.map(rensa);
+  const lika = ordJustering(sakra, nyR).filter(op => op.typ === "lika").length;
+  if (lika < sakra.length) return false;
+  /* det gamla ska stå sist i det nya: bara början får vara ny */
+  const sistA = rensa(A[A.length - 1]), sistB = rensa(B[B.length - 1]);
+  if (sistA && kand(sistA) && sistA !== sistB) return false;
+  const nA = A.filter(okand).length + A.filter(skrap).length, nB = B.filter(okand).length + B.filter(skrap).length;
+  if (B.filter(okand).length > A.filter(okand).length || B.filter(skrap).length > A.filter(skrap).length) return false;
+  return nB < nA || B.length > A.length;
 }
 
 /* AI-tolkning av tentor finns inte längre: allt läses av den inbyggda
@@ -29353,7 +29846,9 @@ function tentaNamnUrFil(namn) {
    alternativ efter textigenkänningen: "(7 Hindrar …", "£) Ökad …", "” Minskad …". */
 function ocrStadaAlternativ(fragor) {
   const fram = /^(?:[(\[{][\dA-Za-z£€§]{0,2}[)\]}]?|[\dA-Za-z£€§]{0,2}[)\]}]|[”“"'«»•·|¦]+)\s+(?=[\p{Lu}\d+\-–(])/u;
-  const bak = /\s+(?:[”“"'«»•·|¦]+|[(\[{][\dA-Za-z]?|[vVyY✓]{1,2})$/;
+  /* En bock läst som två bokstäver ("Vv") tas bort sist, men inte en ensam bokstav –
+     "Neuropeptid Y" och "faktor V" ska få behålla den. */
+  const bak = /\s+(?:[”“"'«»•·|¦]+|[(\[{][\dA-Za-z]?|[vVyY]{2}|✓{1,2})$/;
   (fragor || []).forEach(f => {
     if (!Array.isArray(f.options)) return;
     f.options = f.options.map(o => {
@@ -38778,7 +39273,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261211-1830";
+const BYGGID = "20261211-2345";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -40599,6 +41094,8 @@ function ocrRattaKemi(t) {
     .replace(/\b[Bß][a2](?=-agonist)/g, "β₂")
     .replace(/\bCI(?=⁻)/g, "Cl").replace(/\bHCO3(?=⁻)/g, "HCO₃").replace(/\b(Ca|Mg|Zn)⁺/g, "$1²⁺")
     .replace(/\bC(AMP|GMP)\b/g, "c$1")
+    /* β läst som B: "11B-HSD", "AB-afferenter" */
+    .replace(/\b(11|17)[Bß](?=-HSD)/g, "$1β").replace(/\bA[Bß](?=-?(?:fib|afferent|axon))/g, "Aβ")
     .replace(/\bHCO3\s?["”'’\-–]?(?=[\s,.;:)/]|$)/g, "HCO₃⁻")
     .replace(/\bNH4\s?\+/g, "NH₄⁺").replace(/\bNH3\b/g, "NH₃")
     .replace(/\bH2O\b/g, "H₂O")
