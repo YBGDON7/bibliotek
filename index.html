@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261213-2100">
+<meta name="bygg" content="20261213-2300">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -24125,10 +24125,21 @@ function laddaMoment1() {
   });
 }
 
+/* De inbyggda tentorna normaliseras och formateras en gång – det är tusentals frågor,
+   och listan hämtas ofta. Görs om bara när de manuella målkopplingarna ändras. */
+const _inbyggdCache = new Map();
+let _inbyggdSig = null;
+function inbyggdTenta(t) {
+  let v = _inbyggdCache.get(t);
+  if (!v) { v = snyggaTenta({ ...tillampaOverride(normaliseraTenta(t)), inbyggd: true }); _inbyggdCache.set(t, v); }
+  return v;
+}
 function allaTentorRa() {
   laddaMoment1();
+  const sig = tstore.malOverride ? JSON.stringify(tstore.malOverride) : "";
+  if (sig !== _inbyggdSig) { _inbyggdSig = sig; _inbyggdCache.clear(); }
   return [
-    ...TENTOR.map(t => ({ ...tillampaOverride(normaliseraTenta(t)), inbyggd: true })),
+    ...TENTOR.map(inbyggdTenta),
     ...tstore.egna.map(t => ({ ...normaliseraTenta(t), inbyggd: false }))
   ];
 }
@@ -25502,16 +25513,16 @@ document.addEventListener("click", e => {
 });
 /* Bocken på en tenta: ligger inne i kortet, så klicket får inte öppna tentan. */
 document.addEventListener("click", e => {
-  const b = e.target.closest && e.target.closest("[data-klar]");
+  const b = e.target.closest && e.target.closest("[data-tentaklar]");
   if (!b) return;
   e.preventDefault(); e.stopPropagation();
-  const t = allaTentor().find(x => x.id === b.dataset.klar);
+  const t = allaTentor().find(x => x.id === b.dataset.tentaklar);
   if (!t) return;
   tstore.klara = Object.assign({}, tstore.klara, { [t.id]: !tentaKlar(t) });
   tsave(); render();
 }, true);
 document.addEventListener("keydown", e => {
-  const b = e.target.closest && e.target.closest("[data-klar]");
+  const b = e.target.closest && e.target.closest("[data-tentaklar]");
   if (!b || (e.key !== "Enter" && e.key !== " ")) return;
   e.preventDefault(); e.stopPropagation(); b.click();
 }, true);
@@ -25533,7 +25544,7 @@ function viewTentaHub() {
     const klar = tentaKlar(t);
     return `
       <button class="mod${klar ? " th-klar" : ""}" data-go="/tenta/${encodeURIComponent(t.id)}">
-        <span class="th-bock${klar ? " pa" : ""}" role="checkbox" tabindex="0" aria-checked="${klar}" data-klar="${esc(t.id)}"
+        <span class="th-bock${klar ? " pa" : ""}" role="checkbox" tabindex="0" aria-checked="${klar}" data-tentaklar="${esc(t.id)}"
           title="${klar ? "Klar – tryck för att ta bort bocken" : "Markera som klar"}">${klar ? TICK : ""}</span>
         <span class="n">${t.inbyggd && /^(Ordinarie|Rest)\b/.test(t.titel) ? (t.titel.startsWith("Rest") ? "Omtenta" : "Ordinarie") + (t.datum ? " · " + esc(t.datum) : "") : (t.inbyggd ? "Inbyggd" : "Egen") + " · " + t.tid + " min"}</span>
         <span class="t">${esc(t.titel)}</span>
@@ -27682,23 +27693,121 @@ function bfKan(f, kursId) {
   return !!f && f.typ !== "text" && Array.isArray(f.options) && f.options.length >= 2 &&
     f.svar !== null && f.svar !== undefined && bfHarMaterial(kursId);
 }
+/* Kortnamn för en kurs i källhänvisningar: "Basvetenskap 4" → "BV4". */
+function bfKursKort(kurs) {
+  const t = kurs ? kurs.titel || "" : "";
+  const m = /Basvetenskap\s*(\d+)/i.exec(t);
+  return m ? "BV" + m[1] : t;
+}
+/* Andra kurser med material i biblioteket. Förklaringen hämtas i första hand ur tentans
+   egen kurs; det som den inte förklarar får komma ur en annan kurs, med hänvisning dit. */
+function bfAndraKurser(kursId) {
+  return (typeof KURSER !== "undefined" ? KURSER : []).map(k => k.id).filter(id => id !== kursId && bfHarMaterial(id));
+}
+function bfEn(f, kursId) {
+  try { return bfForklaring(f, kursId); } catch (e) { return null; }
+}
+/* Strängare krav på det som lånas från en annan kurs: texten ska handla om frågans ämne
+   (ett ord ur frågan som inte står i alternativen) och om just det alternativ den förklarar. */
+function bfKorsKoll(f, ak) {
+  const ix = _bfIx[ak];
+  if (!ix) return null;
+  const idf = ix.idf, allm = bfAllman();
+  const O = (f.options || []).map(o => bfMangd(o));
+  const allaO = new Set(O.flatMap(x => [...x]));
+  const F = new Set([...bfMangd(f.q)].filter(t => t.length >= 4 && !allaO.has(t) && !allm.has(t) && !BF_STOPP.has(t) && idf(t) >= 3));
+  if (!F.size) return null;
+  const egna = i => new Set([...(O[i] || [])].filter(t => t.length >= 3 && !O.some((x, j) => j !== i && x.has(t)) && !allm.has(t) && !BF_STOPP.has(t) && idf(t) >= 2.5));
+  /* och texten ska komma ur ett lärandemål som biblioteket självt kopplar till frågan */
+  let kand = [];
+  try {
+    const ri = Array.isArray(f.svar) ? f.svar : [f.svar];
+    kand = (hittaMal([f.q, ...ri.map(i => (f.options || [])[i] || "")].join(" "), 3, ak) || []).filter(k => k.poang >= 0.85);
+  } catch (e) { kand = []; }
+  if (!kand.length) return null;
+  const M = new Set(kand.map(k => k.id));
+  return {
+    stark: kand[0].poang >= 1.35,
+    mal: k => !!(k && k.ref && M.has(k.ref.mal.id)),
+    /* minst två av frågans ämnesord, eller det enda om frågan bara har ett mycket ovanligt */
+    amne: txt => { const S = bfMangd(txt); const n = [...F].filter(t => S.has(t)).length; return n >= 2 || (F.size === 1 && n === 1 && idf([...F][0]) >= 5); },
+    alt: (txt, i) => { const E = egna(i); if (!E.size) return false; const S = bfMangd(txt); return [...E].some(t => S.has(t)); }
+  };
+}
+function bfMarkera(k, kursId) {
+  if (!k || !k.ref || k.ref.kurs.id === kursId) return k;
+  return Object.assign({}, k, { annan: bfKursKort(k.ref.kurs) });
+}
 function bfHamta(f, kursId) {
   const k = bfNyckel(f, kursId);
   if (BF_SVAR.has(k)) return BF_SVAR.get(k);
-  let r = null;
-  try { r = bfForklaring(f, kursId); } catch (e) { r = null; }
+  let r = bfEn(f, kursId);
+  if (!r) {
+    for (const ak of bfAndraKurser(kursId)) {
+      let o = bfEn(f, ak);
+      const kk = o && bfKorsKoll(f, ak);
+      if (!o || !kk) continue;
+      /* bara de delar som tydligt rör frågan och alternativet */
+      o = Object.assign({}, o, { fel: o.fel.map(x => x.skal && kk.mal(x.kalla) && kk.amne(x.skal) && kk.alt(x.skal, x.i) ? x : Object.assign({}, x, { skal: "", kalla: null })) });
+      if (!r && !(kk.stark && o.del.length && o.del.every(d => kk.mal(d.kalla) && kk.amne(d.text)) && o.ratt.some((_, n) => o.del.some(d => kk.alt(d.text, (f.options || []).indexOf(o.ratt[n].text)))))) continue;
+      if (!r) {
+        /* hela förklaringen ur en annan kurs */
+        r = Object.assign({}, o, {
+          annanKurs: ak,
+          del: o.del.map(d => Object.assign({}, d, { kalla: bfMarkera(d.kalla, kursId) })),
+          fel: o.fel.map(x => Object.assign({}, x, { kalla: bfMarkera(x.kalla, kursId) }))
+        });
+      } else if (false) {
+        /* (avstängt: lånade skäl för enskilda felaktiga alternativ blev för ofta fel) */
+        let lagt = false;
+        r = Object.assign({}, r, { fel: r.fel.map(x => {
+          if (x.skal) return x;
+          const y = o.fel.find(z => z.i === x.i && z.skal && !r.fel.some(w => w.skal === z.skal));
+          if (!y) return x;
+          lagt = true;
+          return Object.assign({}, x, { skal: y.skal, kalla: bfMarkera(y.kalla, kursId) });
+        }) });
+        if (lagt) r.lanat = (r.lanat || []).concat(ak);
+      }
+      if (!r.fel.some(x => !x.skal)) break;
+    }
+    if (r) {
+      const kallor = [];
+      [...r.del.map(d => d.kalla), ...r.fel.map(x => x.kalla)].forEach(q => { if (q && !kallor.some(x => x.id === q.id)) kallor.push(q); });
+      r.kallor = kallor;
+    }
+  }
   BF_SVAR.set(k, r);
   if (BF_SVAR.size > 3000) BF_SVAR.delete(BF_SVAR.keys().next().value);
   return r;
 }
-/* Länkar till lärandemålen (och tentafrågorna) som förklaringen bygger på. */
+/* Lärandemål i andra kurser som tydligt handlar om samma sak som frågan – som "läs mer"-länkar. */
+function bfKorsLankar(f, kursId, redan) {
+  const ut = [];
+  bfAndraKurser(kursId).forEach(ak => {
+    let r = null;
+    try { r = kopplaFraga({ q: f.q, options: (Array.isArray(f.svar) ? f.svar : [f.svar]).map(i => (f.options || [])[i] || "") }, ak); } catch (e) { r = null; }
+    if (!r || r.konf !== "hög" || !r.mal) return;
+    const ref = malRef(r.mal);
+    if (!ref || (redan || []).some(l => l.go === malLank(ref))) return;
+    ut.push({ t: `${mvid(ref.mal.id)} ${ref.mal.titel}`, s: `${ref.kurs.titel} · Modul ${ref.modul.nr} · lärandemål (annan kurs)`, go: malLank(ref) });
+  });
+  return ut;
+}
+/* Rubriken på förklaringen: kursen den kommer ur, plus de kurser som fyllt i. */
+function bfEtikett(bf, kursId) {
+  const hem = kursById(bf.annanKurs || kursId);
+  const extra = (bf.lanat || []).map(id => bfKursKort(kursById(id))).filter(Boolean);
+  return `Lärandemålsbiblioteket · ${hem ? hem.titel : ""}${bf.annanKurs ? " (annan kurs)" : ""}${extra.length ? " och " + extra.join(", ") : ""}`;
+}
+/* Länkar till lärandemålen (och tentafrågorna) som förklaringen bygger på – i den kurs där de finns. */
 function bfLankar(bf, kursId) {
-  const kurs = kursById(kursId), ut = [];
+  const ut = [];
   (bf.kallor || []).forEach(k => {
     if (ut.length >= 4) return;
     if (k.ta) ut.push({ t: k.titel, s: "Tentaanalys · öva på frågan", go: "/tentaanalys/ova/en/" + encodeURIComponent(k.ta) });
     else if (k.ref && !ut.some(l => l.go === malLank(k.ref)))
-      ut.push({ t: `${mvid(k.ref.mal.id)} ${k.ref.mal.titel}`, s: `${kurs ? kurs.titel : ""} · Modul ${k.ref.modul.nr} · lärandemål`, go: malLank(k.ref) });
+      ut.push({ t: `${mvid(k.ref.mal.id)} ${k.ref.mal.titel}`, s: `${k.ref.kurs.titel || ""} · Modul ${k.ref.modul.nr} · lärandemål`, go: malLank(k.ref) });
   });
   return ut;
 }
@@ -27707,8 +27816,9 @@ function bfKallaKnapp(k) {
   if (!k) return "";
   const tenta = String(k.id).startsWith("ta:");
   const go = k.ta ? "/tentaanalys/ova/en/" + encodeURIComponent(k.ta) : k.ref ? malLank(k.ref) : "";
-  const text = tenta ? k.titel : mvid(k.id);
-  const titel = tenta ? `Tentagenomgång · ${k.titel}${k.ref ? " · lärandemål " + mvid(k.ref.mal.id) : ""}` : `${mvid(k.id)} ${k.titel}`;
+  const text = (k.annan ? k.annan + " " : "") + (tenta ? k.titel : mvid(k.id));
+  const titel = (k.annan && k.ref ? k.ref.kurs.titel + " · " : "") +
+    (tenta ? `Tentagenomgång · ${k.titel}${k.ref ? " · lärandemål " + mvid(k.ref.mal.id) : ""}` : `${mvid(k.id)} ${k.titel}`);
   return go ? ` <button type="button" class="gx-bfk" data-go="${esc(go)}" title="${esc(titel)}">${esc(text)}</button>`
     : ` <span class="gx-bfk" title="${esc(titel)}">${esc(text)}</span>`;
 }
@@ -27771,7 +27881,7 @@ async function bfFyll() {
       const el = alla.find(e => !e.closest("details:not([open])")) || alla[0];
       const vid = el.dataset.bf, v = BF_VANTAR.get(vid);
       if (!v) { el.removeAttribute("data-bf"); el.remove(); continue; }
-      try { await bfIndexAsync(v.kursId); } catch (e) {}
+      try { await bfIndexAsync(v.kursId); for (const ak of bfAndraKurser(v.kursId)) await bfIndexAsync(ak); } catch (e) {}
       await new Promise(r => setTimeout(r, 0));
       if (!el.isConnected) continue;
       let h = "", etikett = "";
@@ -27812,11 +27922,11 @@ function gxForklaring(rad, tenta, hor, opt) {
     const k = bfNyckel(f, kursId);
     let bf;
     if (BF_SVAR.has(k)) bf = BF_SVAR.get(k);
-    else if (opt && (opt.sync || (opt.omKlar && _bfIx[kursId]))) bf = bfHamta(f, kursId);
+    else if (opt && (opt.sync || (opt.omKlar && _bfIx[kursId] && bfAndraKurser(kursId).every(a => _bfIx[a])))) bf = bfHamta(f, kursId);
     else if (opt && opt.vanta) return { kalla: "vanta", kursId };
     if (bf) {
-      const kurs = kursById(kursId);
-      return { kalla: "bib", struktur: bf, etikett: `Lärandemålsbiblioteket · ${kurs ? kurs.titel : ""}`, lankar: bfLankar(bf, kursId) };
+      const lank = bfLankar(bf, kursId);
+      return { kalla: "bib", struktur: bf, etikett: bfEtikett(bf, kursId), lankar: lank.concat(bfKorsLankar(f, kursId, lank)).slice(0, 5) };
     }
   }
   const ref = (hor || f.konf === "manuell" || f.konf === "hög") ? rad.ref : null;
@@ -40214,7 +40324,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261213-2100";
+const BYGGID = "20261213-2300";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43347,7 +43457,7 @@ function dzKurskort() {
   const lista = kurserSorterade();
   return lista.filter(k => kursHarMaterial(k)).concat(lista.filter(k => !kursHarMaterial(k))).map(k => {
     if (!kursHarMaterial(k)) {
-      const n = allaTentor().filter(t => tentaKursId(t) === k.id).length;
+      const n = TENTOR.concat(tstore.egna || []).filter(t => tentaKursId(t) === k.id).length;
       return `<button class="dz-kort dz-kurs" data-go="/kurs/${k.id}">
         <div class="dz-kurshuvud"><span>${esc(dzKursEtikett(k) || "Läkarprogrammet")}</span><span class="dz-kommer">Kommer</span></div>
         <span class="dz-titel">${esc(k.titel)}</span>
