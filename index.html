@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261217-0400">
+<meta name="bygg" content="20261216-1200">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1279,6 +1279,59 @@ span.matchruta{cursor:default}
 .ak-cloze .ak-svar{color:var(--accent); font-weight:700}
 .ak-cloze .ak-ctyp{display:inline-block; margin-right:8px; padding:1px 7px; border-radius:999px; font-size:11px; letter-spacing:.04em; text-transform:uppercase; border:1px solid var(--line-strong); color:var(--ink-3); vertical-align:2px}
 .ak-cloze .ak-cextra{margin-top:8px; color:var(--ink-2)}
+
+/* Förklara själv */
+.fs-val{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:24px; align-items:start}
+@media (max-width:820px){.fs-val{grid-template-columns:1fr}}
+.fs-valrad{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px}
+.fs-sublista{padding:0; overflow:hidden}
+.fs-subval,.fs-sumrad{display:flex; align-items:center; gap:14px; padding:14px 18px; border-top:1px solid var(--line); cursor:pointer}
+.fs-sumrad{cursor:default}
+.fs-subval:first-child,.fs-sumrad:first-child{border-top:0}
+.fs-subval input{width:18px; height:18px; accent-color:var(--accent); flex:none}
+.fs-subnr{font-family:var(--mono); font-size:12px; color:var(--ink-3); flex:none; min-width:44px}
+.fs-subtext{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1}
+.fs-subtext span{font-size:13px; color:var(--ink-3)}
+.fs-sumrad .fs-subtext b{font-weight:500; font-size:14px}
+.fs-rep{color:var(--warn); font-weight:600}
+.fs-antal{display:flex; gap:8px; flex-wrap:wrap}
+.fs-antal label{cursor:pointer}
+.fs-antal input{position:absolute; opacity:0; pointer-events:none}
+.fs-antal span{display:inline-block; padding:7px 14px; border:1px solid var(--line-strong); border-radius:99px; font-size:14px}
+.fs-antal input:checked+span{background:var(--accent); border-color:var(--accent); color:#fff}
+.fs-antal input:focus-visible+span{outline:2px solid var(--accent); outline-offset:2px}
+.fs-med{color:var(--err); font-size:13.5px; margin:10px 0 0; min-height:1em}
+.fs-topp{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+.fs-fraga{padding:24px}
+.fs-q{font-size:17px; line-height:1.55; margin:0 0 6px; color:var(--ink)}
+.fs-poanginfo{color:var(--ink-3); margin:0 0 14px}
+#fssvar{width:100%; box-sizing:border-box; font:inherit; font-size:15px; line-height:1.55; padding:12px 14px; border:1px solid var(--line-strong);
+  border-radius:var(--r); background:var(--surface); color:var(--ink); resize:vertical}
+#fssvar:focus{outline:2px solid var(--accent); outline-offset:1px}
+.fs-lage{margin-top:14px; padding:10px 14px; border-radius:var(--r); background:var(--surface-2); font-size:14.5px}
+.fs-ledtradar{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+.fs-ledtradar li{padding:10px 14px; border-left:3px solid var(--warn); background:var(--surface-2); border-radius:0 var(--r) var(--r) 0; font-size:14.5px}
+.fs-ledtradar li span{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--warn); margin-bottom:2px}
+.fs-knappar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px}
+.fs-vantar{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--ink-2)}
+.fs-vantar .srvratt-snurra{width:18px; height:18px; border-width:2px}
+.fs-dittsvar{margin-top:14px; padding:12px 14px; border:1px solid var(--line); border-radius:var(--r)}
+.fs-dittsvar p:last-child{margin:6px 0 0; font-size:14.5px; white-space:normal}
+.fs-resultat{margin-top:14px; padding:12px 14px; border-radius:var(--r); background:var(--surface-2); font-size:15px}
+.fs-resultat.full{background:var(--accent-soft)}
+.fs-resultat span{color:var(--ink-3); font-size:13.5px}
+.fs-saknas{margin:4px 0 0; padding-left:20px; font-size:14px}
+.fs-punkter{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
+.fs-punkter li{display:flex; gap:10px; align-items:flex-start; font-size:14.5px}
+.fs-punkter li svg{color:var(--ok); flex:none; margin-top:4px}
+.fs-punkter li.med{color:var(--ink)}
+.fs-punkter.val label{display:flex; gap:10px; align-items:flex-start; cursor:pointer}
+.fs-punkter.val input{width:17px; height:17px; margin-top:2px; accent-color:var(--accent); flex:none}
+.fs-prick{width:7px; height:7px; border-radius:50%; background:var(--line-strong); flex:none; margin:8px 3px 0}
+.fs-forklaring{margin-top:8px; color:var(--ink-3)}
+.fs-forklaring svg{color:var(--ok)}
+.fs-modell{font-size:15px; line-height:1.6; margin:6px 0 12px}
+#malprosa h3.fs-markerad{background:var(--accent-soft); transition:background .4s}
 </style>
 
 <div class="startskarm" id="startskarm" role="dialog" aria-modal="true" aria-labelledby="startnamn">
@@ -10375,6 +10428,7 @@ function parse() {
   if (p[0] === "kurs" && p[2] === "modul" && p[4] === "sub")
     return { name: "sub", kurs: p[1], modul: +p[3], sub: +p[5] };
   if (p[0] === "kurs" && p[2] === "modul" && p[4] === "kort") return { name: "modulkort", kurs: p[1], modul: +p[3] };
+  if (p[0] === "kurs" && p[2] === "modul" && p[4] === "forklara") return { name: "forklara", kurs: p[1], modul: +p[3] };
   if (p[0] === "kurs" && p[2] === "modul") return { name: "modul", kurs: p[1], modul: +p[3] };
   if (p[0] === "kurs") return { name: "kurs", kurs: p[1] };
   return { name: "hem" };
@@ -34186,6 +34240,7 @@ function render() {
       if (!m) return viewKurs(k);
       if (r.name === "modul") viewModul(k, m);
       else if (r.name === "modulkort") viewModulKort(k, m);
+      else if (r.name === "forklara") viewForklara(k, m);
       else if (r.name === "prov") viewProv(k, m);
       else if (r.name === "provkor") viewProvKor(k, m);
       else if (r.name === "provres") viewProvResultat(k, m, r.nyckel);
@@ -40355,7 +40410,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261217-0400";
+const BYGGID = "20261216-1200";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43611,6 +43666,368 @@ function viewKurs(k) {
 }
 
 /* ---------- modulen ---------- */
+/* =====================================================================
+   FÖRKLARA SJÄLV – korta skrivsvar med ledtrådar
+   Färdiga frågor i tentastil (kurser/<kurs>/forklara.json, hämtas först när
+   fliken öppnas). Varje fråga har nyckelpunkter, 2–3 ledtrådar och ett
+   modellsvar. Svaret kontrolleras först lokalt mot nyckelord (kostar
+   inget). Rättningsservern (/api/grade) anropas högst två gånger per fråga:
+   vid första rättningen och vid den sista. Fungerar inte servern bedömer
+   man själv mot nyckelpunkterna.
+   ===================================================================== */
+const FS_MODULER = { bv5: [9, 10, 11, 12] };
+const FS_BYGG = "20261216-1200";
+const FS_LAGER = "lmb.forklara.v1";
+const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
+const _fsData = {};
+let FS_PASS = null;
+
+function fsHar(k, m) { return !!(k && m && (FS_MODULER[k.id] || []).includes(m.nr)); }
+function fsLadda(kursId) {
+  if (!_fsData[kursId]) {
+    _fsData[kursId] = fetch(`kurser/${kursId}/forklara.json?v=${FS_BYGG}`)
+      .then(r => { if (!r.ok) throw new Error("svar " + r.status); return r.json(); })
+      .catch(e => { delete _fsData[kursId]; throw e; });
+  }
+  return _fsData[kursId];
+}
+
+/* ---------- lokal nyckelordskontroll (samma regler som när frågorna byggdes) ---------- */
+const FS_TECKEN = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+  "⁺": "+", "⁻": "-", "−": "-", "–": "-", "α": "alfa", "β": "beta", "γ": "gamma", "κ": "kappa" };
+function fsNorm(s) {
+  return String(s || "").normalize("NFC").replace(/[₀-₄⁰¹²³⁴⁺⁻−–αβγκ]/g, c => FS_TECKEN[c] || c)
+    .toLowerCase().replace(/\s+/g, " ");
+}
+function fsHarOrd(a, alt) {
+  alt = fsNorm(alt);
+  if (alt.length <= 2) return new RegExp("(^|[^a-zåäö0-9])" + alt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(a);
+  return a.includes(alt);
+}
+function fsTack(a, grupper) { return grupper.every(g => g.some(alt => fsHarOrd(a, alt))); }
+function fsLokala(q, svar) { const a = fsNorm(svar); return q.p.map(p => fsTack(a, p[1])); }
+
+/* ---------- repetition ---------- */
+function fsLagerLas() { try { return JSON.parse(localStorage.getItem(FS_LAGER) || "{}") || {}; } catch (e) { return {}; } }
+function fsLagerSpara(o) { try { localStorage.setItem(FS_LAGER, JSON.stringify(o)); } catch (e) {} }
+function fsId(kursId, q) { return kursId + ":" + q.m + ":" + q.i; }
+function fsNoteraResultat(kursId, q, andel, ledtradar) {
+  const L = fsLagerLas(), id = fsId(kursId, q), r = L[id] || { s: -1, n: 0 };
+  let steg;
+  if (andel >= 1 && ledtradar === 0) steg = r.s + 1;
+  else if (andel >= 1) steg = Math.max(0, r.s);
+  else if (andel >= 0.5) steg = 0;
+  else steg = -1;
+  steg = Math.min(steg, FS_STEG_DAGAR.length - 1);
+  const nu = Date.now();
+  L[id] = { s: steg, n: r.n + 1, b: Math.round(andel * 100) / 100, t: nu,
+    d: steg < 0 ? nu + 10 * 60 * 1000 : nu + FS_STEG_DAGAR[steg] * 86400000 };
+  fsLagerSpara(L);
+}
+function fsStatus(kursId, q, L, nu) {
+  const r = L[fsId(kursId, q)];
+  if (!r) return "ny";
+  return r.d <= nu ? "rep" : "senare";
+}
+function fsValj(kursId, fragor, antal) {
+  const L = fsLagerLas(), nu = Date.now();
+  const rep = [], ny = [], sen = [];
+  fragor.forEach(q => { const st = fsStatus(kursId, q, L, nu); (st === "rep" ? rep : st === "ny" ? ny : sen).push(q); });
+  rep.sort((a, b) => L[fsId(kursId, a)].d - L[fsId(kursId, b)].d);
+  sen.sort((a, b) => L[fsId(kursId, a)].d - L[fsId(kursId, b)].d);
+  return rep.concat(ny, sen).slice(0, antal);
+}
+
+/* ---------- hjälpare ---------- */
+function fsMalRef(k, malId) {
+  for (const m of k.moduler) for (const s of subs(m)) { const g = s.mal.find(x => x.id === malId); if (g) return { m, s, g }; }
+  return null;
+}
+function fsGaTillAvsnitt(k, malId, rubrik) {
+  const ref = fsMalRef(k, malId);
+  if (!ref) return;
+  go(`#/kurs/${k.id}/modul/${ref.m.nr}/sub/${ref.s.nr}/mal/${encodeURIComponent(malId)}`);
+  const t0 = Date.now();
+  const leta = () => {
+    const h = [...document.querySelectorAll("#malprosa h3")].find(x => x.textContent.trim() === rubrik);
+    if (h) {
+      h.scrollIntoView({ behavior: "smooth", block: "start" });
+      h.classList.add("fs-markerad"); setTimeout(() => h.classList.remove("fs-markerad"), 2600);
+    } else if (Date.now() - t0 < 4000) setTimeout(leta, 150);
+  };
+  setTimeout(leta, 120);
+}
+function fsMed(t) { const e = document.getElementById("fsmed"); if (e) e.textContent = t; }
+function fsSubNr(q) { return +String(q.m).split(".")[1]; }
+
+/* ---------- serverrättning (högst två anrop per fråga) ---------- */
+async function fsServerBedom(q, svar) {
+  const ep = await rattEndpoint();
+  if (!ep) throw { message: "ingen rättningsserver" };
+  if (navigator.onLine === false) throw { message: "ingen uppkoppling" };
+  const rubric = "Ge 1 poäng per nyckelpunkt som svaret tar upp. Egna ord räcker; det som avgör är att innehållet är rätt.\n" +
+    q.p.map((p, i) => `${i + 1}. ${p[0]}`).join("\n") + "\nExempel på ett fullständigt svar: " + q.s;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), SRV_TIMEOUT_MS);
+  let r, j = null;
+  try {
+    r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
+      body: JSON.stringify({ questions: [{ id: "1", question: q.q, studentAnswer: svar, rubric, maxScore: q.p.length }] }) });
+    try { j = await r.json(); } catch (e) { j = null; }
+  } catch (e) {
+    throw { message: e && e.name === "AbortError" ? "bedömningen tog för lång tid" : "servern gick inte att nå" };
+  } finally { clearTimeout(timer); }
+  if (r.status === 429) throw { message: "rättningsservern är upptagen just nu", status: 429 };
+  if (!r.ok || !j || !Array.isArray(j.results) || !j.results[0]) throw { message: (j && j.error) || ("servern svarade " + r.status) };
+  const x = j.results[0];
+  const poang = Math.max(0, Math.min(q.p.length, Math.round(Number(x.score))));
+  if (!isFinite(poang)) throw { message: "oläsbart svar från servern" };
+  return { poang, feedback: String(x.feedback || "").slice(0, 900),
+    saknas: (Array.isArray(x.missing) ? x.missing : []).map(s => String(s || "").slice(0, 160)).filter(Boolean).slice(0, 6) };
+}
+
+/* ---------- vy: välj submoduler ---------- */
+function fsKortHtml(k, m) {
+  if (!fsHar(k, m)) return "";
+  return `<div class="dz-kort dz-provkort">
+    <p class="dz-etikett">Skrivträning</p>
+    <h3>Förklara själv</h3>
+    <p class="s">Korta skrivfrågor i tentastil med ledtrådar och modellsvar. Välj en eller flera submoduler.</p>
+    <button class="btn" data-go="/kurs/${k.id}/modul/${m.nr}/forklara">Öva</button>
+  </div>`;
+}
+
+async function viewForklara(k, m) {
+  const topp = crumbs([{ t: "Översikt", href: "/" }, { t: k.titel, href: `/kurs/${k.id}` },
+    { t: "Modul " + m.nr, href: `/kurs/${k.id}/modul/${m.nr}` }, { t: "Förklara själv" }]);
+  if (FS_PASS && FS_PASS.kurs === k.id && FS_PASS.modul === m.nr && !FS_PASS.klart) return fsRitaFraga(k, m);
+  view.innerHTML = `${topp}<p class="eyebrow">Modul ${String(m.nr).padStart(2, "0")} · ${esc(m.titel)}</p>
+    <h1>Förklara själv</h1><p class="lede">Hämtar frågorna…</p>`;
+  let alla;
+  try { alla = await fsLadda(k.id); } catch (e) {
+    view.innerHTML = `${topp}<h1>Förklara själv</h1><div class="note">Frågorna gick inte att hämta. Kontrollera
+      uppkopplingen och försök igen.</div>`;
+    return;
+  }
+  if (parse().name !== "forklara") return;
+  const fragor = alla.filter(q => +String(q.m).split(".")[0] === m.nr);
+  const L = fsLagerLas(), nu = Date.now();
+  const rader = subs(m).map(s => {
+    const qs = fragor.filter(q => fsSubNr(q) === s.nr);
+    if (!qs.length) return "";
+    const rep = qs.filter(q => fsStatus(k.id, q, L, nu) === "rep").length;
+    const ny = qs.filter(q => fsStatus(k.id, q, L, nu) === "ny").length;
+    return `<label class="fs-subval"><input type="checkbox" value="${s.nr}" checked>
+      <span class="fs-subnr">${m.nr}.${s.nr}</span>
+      <span class="fs-subtext"><b>${esc(s.titel)}</b>
+      <span>${qs.length} frågor${ny < qs.length ? ` · ${ny} nya` : ""}${rep ? ` · <b class="fs-rep">${rep} att repetera</b>` : ""}</span></span></label>`;
+  }).join("");
+  const harServer = await rattEndpoint().then(Boolean).catch(() => false);
+  if (parse().name !== "forklara") return;
+  view.innerHTML = `${topp}
+    <p class="eyebrow">Modul ${String(m.nr).padStart(2, "0")} · ${esc(m.titel)}</p>
+    <h1>Förklara själv</h1>
+    <p class="lede">Svara med egna ord, som på en skrivfråga. När du rättar får du veta hur många av
+    nyckelpunkterna du fått med och en ledtråd till det som saknas, men inte svaret. Förbättra svaret
+    och rätta igen. Modellsvaret visas när du har alla punkter eller när ledtrådarna är slut.</p>
+    <div class="rule"></div>
+    <div class="fs-val">
+      <div>
+        <div class="fs-valrad"><h2 class="dz-rubrik" style="margin:0">Submoduler</h2>
+          <button class="lank" id="fsalla">Markera alla</button></div>
+        <div class="dz-kort fs-sublista">${rader}</div>
+      </div>
+      <aside class="dz-kort dz-provkort">
+        <h3 style="margin-top:0">Antal frågor</h3>
+        <div class="fs-antal" role="radiogroup" aria-label="Antal frågor">
+          ${[5, 10, 20, 0].map(n => `<label><input type="radio" name="fsantal" value="${n}"${n === 10 ? " checked" : ""}><span>${n || "Alla"}</span></label>`).join("")}
+        </div>
+        <p class="s" style="margin-top:12px">Frågor som är dags att repetera kommer först, sedan nya.</p>
+        <p class="s" style="margin-top:8px">${harServer ? "Svaren bedöms av rättningsservern högst två gånger per fråga; däremellan kontrolleras de mot nyckelord." :
+          "Rättningsservern nås inte härifrån. Svaren kontrolleras mot nyckelord, och till sist bedömer du själv."}</p>
+        <button class="btn primary" id="fsstart">Starta</button>
+        <p class="fs-med" id="fsmed" role="status"></p>
+      </aside>
+    </div>`;
+  const rutor = () => [...view.querySelectorAll(".fs-subval input")];
+  document.getElementById("fsalla").addEventListener("click", () => {
+    const alla2 = rutor().every(r => r.checked); rutor().forEach(r => { r.checked = !alla2; });
+  });
+  document.getElementById("fsstart").addEventListener("click", () => {
+    const valda = rutor().filter(r => r.checked).map(r => +r.value);
+    if (!valda.length) { fsMed("Välj minst en submodul."); return; }
+    const n = +(view.querySelector("input[name=fsantal]:checked") || {}).value || 0;
+    const pool = fragor.filter(q => valda.includes(fsSubNr(q)));
+    const lista = fsValj(k.id, pool, n || pool.length);
+    FS_PASS = { kurs: k.id, modul: m.nr, lista, i: 0, poster: lista.map(() => ({ svar: "", ledtradar: 0, rattningar: 0, ai: null, aiSvar: null, anrop: 0, klar: false })) };
+    fsRitaFraga(k, m);
+  });
+}
+
+/* ---------- vy: en fråga ---------- */
+function fsRitaFraga(k, m) {
+  const P = FS_PASS, q = P.lista[P.i], post = P.poster[P.i], n = q.p.length;
+  if (post.klar) return fsRitaFacit(k, m);
+  const ref = fsMalRef(k, q.m);
+  const lokal = post.rattningar ? fsLokala(q, post.svar).filter(Boolean).length : 0;
+  const visat = Math.max(lokal, post.ai ? post.ai.poang : 0);
+  view.innerHTML = `${crumbs([{ t: "Översikt", href: "/" }, { t: k.titel, href: `/kurs/${k.id}` },
+      { t: "Modul " + m.nr, href: `/kurs/${k.id}/modul/${m.nr}` }, { t: "Förklara själv", href: `/kurs/${k.id}/modul/${m.nr}/forklara` },
+      { t: `Fråga ${P.i + 1} av ${P.lista.length}` }])}
+    <div class="fs-topp"><p class="eyebrow">Fråga ${P.i + 1} av ${P.lista.length} · ${esc(mvid(q.m))}${ref ? " " + esc(ref.g.titel) : ""}</p>
+      <button class="lank" id="fsavbryt">Avsluta passet</button></div>
+    <div class="dz-kort fs-fraga">
+      <p class="fs-q">${esc(q.q)}</p>
+      <p class="s fs-poanginfo">${n} ${n === 1 ? "nyckelpunkt" : "nyckelpunkter"} · ${q.t === "l" ? "längre svar, några meningar" : "kort svar"}</p>
+      <textarea id="fssvar" rows="${q.t === "l" ? 8 : 5}" placeholder="Skriv ditt svar här…">${esc(post.svar)}</textarea>
+      ${post.rattningar ? `<div class="fs-lage" aria-live="polite"><b>${visat} av ${n}</b> ${n === 1 ? "nyckelpunkt" : "nyckelpunkter"} med.
+        ${visat < n ? "Fyll på svaret och rätta igen." : ""}</div>` : ""}
+      ${post.ledtradar ? `<ol class="fs-ledtradar">${q.h.slice(0, post.ledtradar).map(h => `<li><span>Ledtråd</span>${esc(h)}</li>`).join("")}</ol>` : ""}
+      <div class="fs-knappar">
+        <button class="btn primary" id="fsratta">Rätta</button>
+        <button class="btn" id="fsge">${post.rattningar ? "Visa modellsvaret" : "Hoppa till modellsvaret"}</button>
+        <span class="fs-vantar" id="fsvantar" hidden><span class="srvratt-snurra" aria-hidden="true"></span> Bedömer svaret…</span>
+      </div>
+      <p class="fs-med" id="fsmed" role="status"></p>
+    </div>`;
+  const ta = document.getElementById("fssvar");
+  ta.addEventListener("input", () => { post.svar = ta.value; });
+  document.getElementById("fsavbryt").addEventListener("click", async () => {
+    if (await bekrafta("Avsluta passet? Frågor du redan rättat färdigt är sparade.", "Avsluta")) fsSammanfatta(k, m);
+  });
+  document.getElementById("fsge").addEventListener("click", () => fsSlutbedom(k, m));
+  document.getElementById("fsratta").addEventListener("click", async () => {
+    post.svar = ta.value;
+    if (!post.svar.trim()) { fsMed("Skriv ett svar först."); return; }
+    post.rattningar++;
+    const lok = fsLokala(q, post.svar).filter(Boolean).length;
+    let antal = lok;
+    if (lok < n && post.anrop === 0) {
+      fsVantar(true);
+      post.anrop++;
+      try { post.ai = await fsServerBedom(q, post.svar); post.aiSvar = post.svar; }
+      catch (e) { post.aiFel = e.message; if (e.status === 429) post.anrop = 2; }
+      fsVantar(false);
+      if (parse().name !== "forklara" || FS_PASS !== P) return;
+    }
+    if (post.ai) antal = Math.max(lok, post.ai.poang);
+    if (antal >= n) return fsAvsluta(k, m, antal, post.ai && post.aiSvar === post.svar ? "server" : "lokal");
+    if (post.ledtradar >= q.h.length) return fsSlutbedom(k, m);
+    post.ledtradar++;
+    fsRitaFraga(k, m);
+  });
+}
+function fsVantar(pa) {
+  const v = document.getElementById("fsvantar");
+  if (v) v.hidden = !pa;
+  view.querySelectorAll(".fs-knappar .btn").forEach(b => { b.disabled = pa; });
+}
+
+/* Sista bedömningen: servern (andra anropet) om svaret har ändrats, annars självbedömning. */
+async function fsSlutbedom(k, m) {
+  const P = FS_PASS, q = P.lista[P.i], post = P.poster[P.i], n = q.p.length;
+  const ta = document.getElementById("fssvar");
+  if (ta) post.svar = ta.value;
+  const lok = fsLokala(q, post.svar).filter(Boolean).length;
+  if (!post.svar.trim()) return fsAvsluta(k, m, 0, "tomt");
+  if (lok >= n) return fsAvsluta(k, m, lok, "lokal");
+  if (post.ai && post.aiSvar === post.svar) return fsAvsluta(k, m, Math.max(lok, post.ai.poang), "server");
+  if (post.anrop < 2) {
+    fsVantar(true);
+    post.anrop++;
+    try {
+      post.ai = await fsServerBedom(q, post.svar); post.aiSvar = post.svar;
+      fsVantar(false);
+      return fsAvsluta(k, m, Math.max(lok, post.ai.poang), "server");
+    } catch (e) { post.aiFel = e.message; fsVantar(false); }
+  }
+  post.sjalv = true;
+  fsAvsluta(k, m, null, "sjalv");
+}
+function fsAvsluta(k, m, poang, kalla) {
+  const P = FS_PASS, q = P.lista[P.i], post = P.poster[P.i];
+  post.klar = true; post.kalla = kalla;
+  post.lokala = fsLokala(q, post.svar);
+  if (kalla === "sjalv") post.poang = null;
+  else { post.poang = poang; fsNoteraResultat(P.kurs, q, poang / q.p.length, post.ledtradar); }
+  fsRitaFacit(k, m);
+}
+
+/* ---------- vy: facit för en fråga ---------- */
+function fsRitaFacit(k, m) {
+  const P = FS_PASS, q = P.lista[P.i], post = P.poster[P.i], n = q.p.length;
+  const ref = fsMalRef(k, q.m);
+  const sjalv = post.kalla === "sjalv" && post.poang == null;
+  const kallaTxt = { server: "bedömt av rättningsservern", lokal: "alla nyckelpunkter hittades i svaret", tomt: "inget svar", sjalv: "egen bedömning" }[post.kalla] || "";
+  const aiDel = post.kalla === "server" && post.ai ? `${post.ai.feedback ? `<p>${esc(post.ai.feedback)}</p>` : ""}
+      ${post.ai.saknas.length ? `<p class="s"><b>Saknas:</b></p><ul class="fs-saknas">${post.ai.saknas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}` : "";
+  view.innerHTML = `${crumbs([{ t: "Översikt", href: "/" }, { t: k.titel, href: `/kurs/${k.id}` },
+      { t: "Modul " + m.nr, href: `/kurs/${k.id}/modul/${m.nr}` }, { t: "Förklara själv", href: `/kurs/${k.id}/modul/${m.nr}/forklara` },
+      { t: `Fråga ${P.i + 1} av ${P.lista.length}` }])}
+    <div class="fs-topp"><p class="eyebrow">Fråga ${P.i + 1} av ${P.lista.length} · ${esc(mvid(q.m))}${ref ? " " + esc(ref.g.titel) : ""}</p></div>
+    <div class="dz-kort fs-fraga">
+      <p class="fs-q">${esc(q.q)}</p>
+      <div class="fs-dittsvar"><p class="dz-etikett">Ditt svar</p><p>${post.svar.trim() ? esc(post.svar).replace(/\n/g, "<br>") : "<i>Inget svar</i>"}</p></div>
+      ${sjalv ? `<div class="note fs-sjalvruta">${post.aiFel === "ingen rättningsserver" ? "Rättningsservern nås inte härifrån. " : post.aiFel ? `Rättningsservern kunde inte bedöma svaret (${esc(post.aiFel)}). ` : ""}
+        Bocka för de nyckelpunkter du fick med. Förifyllt där nyckelorden hittades.</div>` :
+        `<div class="fs-resultat${post.poang >= n ? " full" : ""}"><b>${post.poang} av ${n}</b> nyckelpunkter <span>· ${esc(kallaTxt)}${post.ledtradar ? ` · ${post.ledtradar} ${post.ledtradar === 1 ? "ledtråd" : "ledtrådar"}` : ""}</span></div>${aiDel}`}
+      <p class="dz-etikett" style="margin-top:18px">Nyckelpunkter</p>
+      <ul class="fs-punkter${sjalv ? " val" : ""}">${q.p.map((p, i) => sjalv
+        ? `<li><label><input type="checkbox" data-fsp="${i}"${post.lokala[i] ? " checked" : ""}> ${esc(p[0])}</label></li>`
+        : `<li class="${post.lokala[i] ? "med" : ""}">${post.lokala[i] ? TICK : `<span class="fs-prick" aria-hidden="true"></span>`}<span>${esc(p[0])}</span></li>`).join("")}</ul>
+      ${sjalv || !post.lokala.some(Boolean) ? "" : `<p class="s fs-forklaring">${TICK} = nyckelorden finns i ditt svar.</p>`}
+      <p class="dz-etikett" style="margin-top:18px">Modellsvar</p>
+      <p class="fs-modell">${esc(q.s)}</p>
+      ${ref ? `<p class="s">Läs mer: <button class="lank" id="fslas">${esc(q.a)}</button> i ${esc(mvid(q.m))} ${esc(ref.g.titel)}</p>` : ""}
+      <div class="fs-knappar">
+        ${sjalv ? `<button class="btn primary" id="fssjalv">Spara bedömningen</button>` :
+          `<button class="btn primary" id="fsnasta">${P.i + 1 < P.lista.length ? "Nästa fråga" : "Se sammanfattning"}</button>
+           ${post.kalla === "server" ? `<button class="btn" id="fsandra">Bedöm själv i stället</button>` : ""}`}
+      </div>
+    </div>`;
+  const las = document.getElementById("fslas");
+  if (las) las.addEventListener("click", () => fsGaTillAvsnitt(k, q.m, q.a));
+  const nasta = document.getElementById("fsnasta");
+  if (nasta) nasta.addEventListener("click", () => { if (P.i + 1 < P.lista.length) { P.i++; fsRitaFraga(k, m); window.scrollTo({ top: 0 }); } else fsSammanfatta(k, m); });
+  const andra = document.getElementById("fsandra");
+  if (andra) andra.addEventListener("click", () => { post.kalla = "sjalv"; post.poang = null; fsRitaFacit(k, m); });
+  const sj = document.getElementById("fssjalv");
+  if (sj) sj.addEventListener("click", () => {
+    const p = view.querySelectorAll("[data-fsp]:checked").length;
+    post.poang = p; post.kalla = "sjalv";
+    post.lokala = q.p.map((x, i) => !!view.querySelector(`[data-fsp="${i}"]:checked`));
+    fsNoteraResultat(P.kurs, q, p / n, post.ledtradar);
+    fsRitaFacit(k, m);
+  });
+}
+
+/* ---------- vy: sammanfattning ---------- */
+function fsSammanfatta(k, m) {
+  const P = FS_PASS; P.klart = true;
+  const gjorda = P.lista.map((q, i) => ({ q, post: P.poster[i] })).filter(x => x.post.klar && x.post.poang != null);
+  const sum = gjorda.reduce((a, x) => a + x.post.poang, 0), max = gjorda.reduce((a, x) => a + x.q.p.length, 0);
+  const missade = gjorda.filter(x => x.post.poang < x.q.p.length).map(x => x.q);
+  view.innerHTML = `${crumbs([{ t: "Översikt", href: "/" }, { t: k.titel, href: `/kurs/${k.id}` },
+      { t: "Modul " + m.nr, href: `/kurs/${k.id}/modul/${m.nr}` }, { t: "Förklara själv" }])}
+    <p class="eyebrow">Modul ${String(m.nr).padStart(2, "0")} · Förklara själv</p>
+    <h1>${gjorda.length ? `${sum} av ${max} nyckelpunkter` : "Inga frågor rättade"}</h1>
+    <p class="lede">${gjorda.length} av ${P.lista.length} frågor rättade.${missade.length ? " Frågor du inte fick full poäng på kommer tillbaka tidigt nästa gång." : ""}</p>
+    <div class="rule"></div>
+    <div class="dz-kort fs-sublista">${P.lista.map((q, i) => { const p = P.poster[i];
+      return `<div class="fs-sumrad"><span class="fs-subnr">${esc(mvid(q.m))}</span><span class="fs-subtext"><b>${esc(q.q)}</b></span>
+        <span class="dz-antal">${p.klar && p.poang != null ? `${p.poang}/${q.p.length}` : "–"}</span></div>`; }).join("")}</div>
+    <div class="fs-knappar" style="margin-top:18px">
+      ${missade.length ? `<button class="btn primary" id="fsigen">Öva igen på de ${missade.length} missade</button>` : ""}
+      <button class="btn" id="fsnytt">Nytt pass</button>
+    </div>`;
+  const igen = document.getElementById("fsigen");
+  if (igen) igen.addEventListener("click", () => {
+    FS_PASS = { kurs: k.id, modul: m.nr, lista: missade, i: 0, poster: missade.map(() => ({ svar: "", ledtradar: 0, rattningar: 0, ai: null, aiSvar: null, anrop: 0, klar: false })) };
+    fsRitaFraga(k, m);
+  });
+  document.getElementById("fsnytt").addEventListener("click", () => { FS_PASS = null; viewForklara(k, m); });
+}
+
 function viewModul(k, m) {
   const nm = malIModul(m).length, klar = klaraIModul(m);
   const rader = subs(m).map(s => {
@@ -43632,7 +44049,7 @@ function viewModul(k, m) {
     visaAI = harKort && ((post && post.cards && post.cards.length) || harAI() || (jobb && jobb.kor));
   } catch (e) { visaAI = harKort; }
   const ankiAntal = anki ? anki.subs.reduce((a, x) => a + x.mal.reduce((b, y) => b + y.kort.length, 0), 0) : 0;
-  const sido = harQuiz || visaAI || ankiAntal ? `<aside class="dz-sidokol">
+  const sido = harQuiz || visaAI || ankiAntal || fsHar(k, m) ? `<aside class="dz-sidokol">
       ${harQuiz ? `<h2 class="dz-rubrik" style="margin:0">Prova hela modulen</h2>
       <div class="dz-kort dz-provkort">
         <p class="dz-etikett">Alla submoduler</p>
@@ -43646,6 +44063,7 @@ function viewModul(k, m) {
         <p class="s">${provAntal(m, "irat")} frågor · rekommenderad skrivtid ${IRAT_MINUTER} minuter. Balanserat över modulens submoduler.</p>
         <button class="btn" data-go="/kurs/${k.id}/modul/${m.nr}/prov">Starta iRAT-prov</button>
       </div>` : ""}
+      ${fsKortHtml(k, m)}
       ${ankiAntal || visaAI ? `<div class="dz-kort dz-provkort dz-fc">
         <h3 style="margin-top:0">Flashcards för modulen</h3>
         <p class="s">${ankiAntal ? `${ankiAntal} Anki-kort på quiznivå med modulens nyckelbegrepp – bläddra här eller exportera till Anki.`
