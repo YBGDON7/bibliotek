@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261216-1200">
+<meta name="bygg" content="20261216-2330">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -40410,7 +40410,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261216-1200";
+const BYGGID = "20261216-2330";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43676,7 +43676,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261216-1200";
+const FS_BYGG = "20261216-2330";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
@@ -43978,7 +43978,7 @@ function fsRitaFacit(k, m) {
       ${sjalv || !post.lokala.some(Boolean) ? "" : `<p class="s fs-forklaring">${TICK} = nyckelorden finns i ditt svar.</p>`}
       <p class="dz-etikett" style="margin-top:18px">Modellsvar</p>
       <p class="fs-modell">${esc(q.s)}</p>
-      ${ref ? `<p class="s">Läs mer: <button class="lank" id="fslas">${esc(q.a)}</button> i ${esc(mvid(q.m))} ${esc(ref.g.titel)}</p>` : ""}
+      ${ref && q.a ? `<p class="s">Läs mer: <button class="lank" id="fslas">${esc(q.a)}</button> i ${esc(mvid(q.m))} ${esc(ref.g.titel)}</p>` : ref ? `<p class="s">Lärandemål: <button class="lank" id="fslas">${esc(mvid(q.m))} ${esc(ref.g.titel)}</button></p>` : ""}
       <div class="fs-knappar">
         ${sjalv ? `<button class="btn primary" id="fssjalv">Spara bedömningen</button>` :
           `<button class="btn primary" id="fsnasta">${P.i + 1 < P.lista.length ? "Nästa fråga" : "Se sammanfattning"}</button>
