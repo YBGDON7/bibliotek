@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261217-1730">
+<meta name="bygg" content="20261217-1800">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -28268,7 +28268,7 @@ function gxAmnesnedbrytning(fo, t, r, hor) {
   }
   /* samma räkning som totalen (obesvarade ger noll), svagast först */
   const moduler = r.moduler.filter(m => m.testad).map(m => Object.assign({}, m, { vis: resDel(r, x => x.modulNr === m.modul.nr) }))
-    .sort((a, b) => (a.vis.p === null ? 999 : a.vis.p) - (b.vis.p === null ? 999 : b.vis.p) || a.modul.nr - b.modul.nr);
+    .sort((a, b) => a.modul.nr - b.modul.nr);
   if (!moduler.length) return "";
   const VISA = Infinity;
   const kort = moduler.map((m, mi) => {
@@ -28312,7 +28312,7 @@ function gxAmnesnedbrytning(fo, t, r, hor) {
   return `<div class="rule"></div>
     <div class="gx-rubrik"><h2>Per modul</h2>
       ${ankiKnapp}</div>
-    <p class="gx-intro">Svagast först, räknat som totalen: en obesvarad fråga räknas som fel. Tryck på en modul för lärandemålen du missade, med frågorna och länkar direkt till avsnitten.</p>
+    <p class="gx-intro">I modulordning, räknat som totalen: en obesvarad fråga räknas som fel. Tryck på en modul för lärandemålen du missade, med frågorna och länkar direkt till avsnitten.</p>
     <p class="gx-intro gx-teckenrad"><span class="gx-teckn"><i class="ok"></i>minst ${godkantGrans()}&nbsp;%</span><span class="gx-teckn"><i class="nara"></i>upp till 10 under</span><span class="gx-teckn"><i class="lagt"></i>längre under</span></p>
     <div class="gx-grid">${kort}</div>
     ${moduler.length > VISA ? `<button type="button" class="gx-visaalla" data-gx-visaalla>Visa alla ${moduler.length} moduler</button>` : ""}
@@ -40611,7 +40611,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261217-1730";
+const BYGGID = "20261217-1800";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43878,7 +43878,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261217-1730";
+const FS_BYGG = "20261217-1800";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
