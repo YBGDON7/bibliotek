@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261217-1600">
+<meta name="bygg" content="20261217-1730">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1349,6 +1349,11 @@ span.matchruta{cursor:default}
 .qcard.vsa .vsa-ge{margin-top:10px; font-size:13.5px}
 .vsa-facit{display:inline-block; font-weight:600; margin-right:4px}
 .vsa-facit::after{content:"."}
+
+/* fler rätta svar enligt facit */
+.fler-ratta{display:flex; gap:8px; align-items:flex-start; margin:10px 0 0; padding:9px 12px; border-radius:var(--r);
+  background:color-mix(in srgb, var(--ok) 11%, transparent); color:var(--ink); font-size:14px; line-height:1.45}
+.fler-ratta svg{flex:none; margin-top:3px; color:var(--ok)}
 
 /* Om oss */
 .om-ingress{max-width:62ch}
@@ -5525,6 +5530,7 @@ function taOva(kind, key, posArg) {
     const ok = f.s ? null : f.fx.includes(svar);
     fb = `<div class="ta-fb ${ok === null ? "" : ok ? "ok" : "nej"}">
       <p class="ta-fbh">${f.s ? "Frågan ströks av examinatorn – räknas inte." : ok ? "Rätt." : `Fel. Rätt svar: ${f.fx.map(j => L[j] + " – " + esc(f.alt[j] || "")).join(" eller ")}`}</p>
+      ${f.fx.length > 1 && !f.s && ELLER_RATT_RE.test(f.e || "") ? `<p class="fler-ratta">${TICK}<span>${FLER_RATTA_TXT}</span></p>` : ""}
       ${f.e ? `<p class="ta-errata"><b>Officiell rättelse:</b> ${esc(f.e)}</p>` : ""}
       ${f.ok !== true && f.kom ? `<p class="ta-varn"><b>${f.ok === false ? "Troligt facitfel" : "Tvetydig fråga"}:</b> ${esc(f.kom)}</p>` : ""}
       ${(() => { let st = null; try { st = typeof taStruktur === "function" ? taStruktur(f, null, svar) : null; } catch (e) { st = null; }
@@ -11140,6 +11146,25 @@ function ovnLas(a, t, fi) {
   } catch (e) {}
   a.felReg[fi] = true;
 }
+/* Alternativen som ger poäng. En envalsfråga kan enligt facit ha fler alternativ
+   som godtas (examinators rättelse); de visas som rätta, inte som fel. */
+function rattaAlternativ(f) {
+  if (!f) return [];
+  if (f.typ === "flerval") return Array.isArray(f.svar) ? f.svar : [];
+  const ut = typeof f.svar === "number" ? [f.svar] : [];
+  (Array.isArray(f.godtas) ? f.godtas : []).forEach(i => { if (typeof i === "number" && i >= 0 && !ut.includes(i)) ut.push(i); });
+  return ut;
+}
+function flerRatta(f) {
+  return !!f && f.typ !== "flerval" && f.typ !== "matchning" && f.typ !== "text" && rattaAlternativ(f).length > 1;
+}
+const FLER_RATTA_TXT = "Den här frågan hade fler rätta svar. Enligt facit ger alla alternativ som är markerade som rätta poäng.";
+function flerRattaHtml(f) {
+  return flerRatta(f) ? `<p class="fler-ratta">${TICK}<span>${FLER_RATTA_TXT}</span></p>` : "";
+}
+/* officiell rättelse som säger att flera alternativ ger poäng (inte att alla ska kryssas) */
+const ELLER_RATT_RE = /både|också|även|ger rätt|gav rätt|ger poäng|gav poäng|godtas|godkänn/i;
+
 function ovnSvarHtml(f, rad, t) {
   const v = rad.svarat;
   let svar;
@@ -11150,7 +11175,7 @@ function ovnSvarHtml(f, rad, t) {
     svar = matchningsRutnat(f, v, "resultat");
   } else {
     const fler = f.typ === "flerval";
-    const facit = fler ? (Array.isArray(f.svar) ? f.svar : []) : [f.svar];
+    const facit = rattaAlternativ(f);
     const mina = fler ? (Array.isArray(v) ? v : []) : (v === undefined || v === null ? [] : [v]);
     svar = `<div class="insp-alt granska">${f.options.map((o, oi) => {
       const mitt = mina.includes(oi), ratt = (rad.bedombar || rad.struken) && facit.includes(oi);
@@ -11158,7 +11183,7 @@ function ovnSvarHtml(f, rad, t) {
         <span class="${fler ? "insp-ruta" : "insp-radio"}">${fler && mitt ? INSP_IKON.bock : ""}</span>
         <span class="insp-opttext">${altHtml(f, oi, o)}</span>
         <span class="insp-markor">${mitt && !ratt ? INSP_IKON.fel : ratt ? INSP_IKON.ratt : ""}</span></div>`;
-    }).join("")}</div>`;
+    }).join("")}</div>${flerRattaHtml(f)}`;
   }
   const besked = f.typ === "text" ? ""
     : !rad.bedombar ? `<p class="ovn-besked">Frågan saknar facit och kan inte rättas.</p>`
@@ -24340,13 +24365,14 @@ function laddaMoment1() {
         TENTABILD_FILER[bid] = f.fig;
         bilder.push(bid);
       }
-      const fler = f.fx.length > 1;
+      const fler = f.fx.length > 1 && !ELLER_RATT_RE.test(f.e || "");
+      const godtas = !fler && f.fx.length > 1 ? f.fx.slice(1) : [];
       return {
         id: "f" + (i + 1), nr: Number(f.nr) || i + 1, plats: i + 1,
         q: f.q, options: f.alt.map(a => a || "(se bilden)"),
         svar: fler ? f.fx.slice().sort((a, b) => a - b) : f.fx[0], typ: fler ? "flerval" : "sba",
         bilder, mal: f.mal || null, konf: f.mal ? "hög" : null,
-        avsnitt: "", struken: !!f.s,
+        avsnitt: "", struken: !!f.s, godtas,
         facit: f.e ? "Officiell rättelse: " + f.e : ""
       };
     });
@@ -27029,7 +27055,7 @@ function viewTentaGranska(fid, posArg) {
     svar = matchningsRutnat(f, v, "resultat");
   } else {
     const fler = f.typ === "flerval";
-    const facit = fler ? (Array.isArray(f.svar) ? f.svar : []) : [f.svar];
+    const facit = rattaAlternativ(f);
     const mina = fler ? (Array.isArray(v) ? v : []) : (v === undefined || v === null ? [] : [v]);
     svar = `<div class="insp-alt granska">${f.options.map((o, oi) => {
       const mitt = mina.includes(oi), ratt = (rad.bedombar || rad.struken) && facit.includes(oi);
@@ -27038,6 +27064,7 @@ function viewTentaGranska(fid, posArg) {
         <span class="insp-opttext">${altHtml(f, oi, o)}</span>
         <span class="insp-markor">${mitt && !ratt ? INSP_IKON.fel : ratt ? INSP_IKON.ratt : ""}</span></div>`;
     }).join("")}</div>
+    ${flerRattaHtml(f)}
     ${!rad.harSvar ? `<p class="insp-instr">Du svarade inte på frågan.</p>` : ""}`;
   }
 
@@ -27263,7 +27290,7 @@ function taStruktur(g, simF, simSvar) {
     }
   }
   const rattSim = simF
-    ? (Array.isArray(simF.svar) ? simF.svar : (typeof simF.svar === "number" ? [simF.svar] : []))
+    ? (Array.isArray(simF.svar) ? simF.svar : rattaAlternativ(simF))
     : g.fx;
   const ratt = rattSim.length ? rattSim : karta.map((j, i) => g.fx.includes(j) ? i : -1).filter(i => i >= 0);
   /* facit i simulatorn och i Tentaanalysen måste vara överens, annars blir förklaringen fel */
@@ -27272,6 +27299,7 @@ function taStruktur(g, simF, simSvar) {
   const L = i => String.fromCharCode(65 + i);
   return {
     ratt: ratt.map(i => ({ b: L(i), text: opts[i] || "" })),
+    eller: simF ? flerRatta(simF) : (g.fx.length > 1 && ELLER_RATT_RE.test(g.e || "")),
     s: x.s,
     k: Array.isArray(x.k) ? x.k.filter(Boolean) : (x.k ? [x.k] : []),
     fel: opts.map((o, i) => ({ b: L(i), text: o, skal: (x.a || [])[karta[i]] || "", du: mina.includes(i), i }))
@@ -27287,7 +27315,7 @@ function taStrukturHtml(m, opts) {
   };
   opts = opts || {};
   return `${m.obs && !opts.utanObs ? `<p class="gx-obs"><b>Obs!</b> ${esc(m.obs)}</p>` : ""}
-    ${opts.utanRatt ? "" : `<p class="gx-rattsvar"><b>Rätt svar: ${m.ratt.map(r => r.b).join(" och ")}</b>${m.ratt.length === 1 ? " –" + altText(m.ratt[0].b, m.ratt[0].text) : ""}</p>`}
+    ${opts.utanRatt ? "" : `<p class="gx-rattsvar"><b>Rätt svar: ${m.ratt.map(r => r.b).join(m.eller ? " eller " : " och ")}</b>${m.ratt.length === 1 ? " –" + altText(m.ratt[0].b, m.ratt[0].text) : ""}</p>`}
     <p>${esc(m.s)}</p>
     ${m.k.length ? `<div class="gx-rakna"><b>Så räknar du</b><ol>${m.k.map(st => `<li>${esc(st)}</li>`).join("")}</ol></div>` : ""}
     ${m.fel.length ? `<div class="gx-altfel"><b>Därför är de andra alternativen fel</b><ul>${m.fel.map(r =>
@@ -27651,7 +27679,7 @@ function bfNegativ(q) {
 function bfForklaring(f, kursId) {
   if (!f || !f.q || f.typ === "text") return null;
   const opts = f.options || [];
-  const ratt = Array.isArray(f.svar) ? f.svar.filter(i => typeof i === "number") : (typeof f.svar === "number" ? [f.svar] : []);
+  const ratt = Array.isArray(f.svar) ? f.svar.filter(i => typeof i === "number") : rattaAlternativ(f);
   if (opts.length < 2 || !ratt.length || ratt.some(i => i >= opts.length)) return null;
   if (opts.filter(o => GX_GENERISK.test(gxNt(o)) || /^alternativ [a-h]$/i.test(String(o).trim())).length >= opts.length - 1) return null;
   const ix = bfIndex(kursId);
@@ -28242,7 +28270,7 @@ function gxAmnesnedbrytning(fo, t, r, hor) {
   const moduler = r.moduler.filter(m => m.testad).map(m => Object.assign({}, m, { vis: resDel(r, x => x.modulNr === m.modul.nr) }))
     .sort((a, b) => (a.vis.p === null ? 999 : a.vis.p) - (b.vis.p === null ? 999 : b.vis.p) || a.modul.nr - b.modul.nr);
   if (!moduler.length) return "";
-  const VISA = 4;
+  const VISA = Infinity;
   const kort = moduler.map((m, mi) => {
     const felMal = gxFelPerMal(r, m.modul.nr);
     return `<button class="gx-kort" ${mi >= VISA ? "data-gx-extra hidden " : ""}data-gx-modul="${m.modul.nr}" aria-expanded="false" aria-controls="gx-panel-${m.modul.nr}">
@@ -28479,14 +28507,14 @@ async function gxFelTillAnki(fid, vad, knapp) {
             du !== rt ? `<td class="d">${du === null || du === undefined ? "obesvarad" : txt(kol[du])}</td>` : `<td class="r">✓</td>`}</tr>`;
         }).join("")}</table>`;
       } else {
-        const facit = Array.isArray(f.svar) ? f.svar : [f.svar];
+        const facit = rattaAlternativ(f);
         const mina = Array.isArray(x.svarat) ? x.svarat : (x.svarat === null || x.svarat === undefined ? [] : [x.svarat]);
         const altRad = (i, klass, tagg) => `<div class="alt${klass ? " " + klass : ""}"><span class="bok">${bokstav(i)}</span><div class="at">${altText(i)}${tagg || ""}</div></div>`;
         fram += `<div class="alts">${f.options.map((o, i) => altRad(i)).join("")}</div>`;
         /* på baksidan: samma alternativ, med rätt svar grönt och ditt svar rött – som i simulatorn */
         bak = `<div class="alts">${f.options.map((o, i) => facit.includes(i) ? altRad(i, "ratt", ` <span class="tagg r">Rätt svar</span>`)
           : mina.includes(i) ? altRad(i, "du", ` <span class="tagg d">Ditt svar</span>`) : altRad(i, "tyst")).join("")}</div>`;
-        const rattTxt = facit.map(i => `${bokstav(i)}${(() => { const o = String(f.options[i] || "").trim(); return o && !/^Alternativ [A-H]$/.test(o) ? " – " + txt(o) : ""; })()}`).join(" och ");
+        const rattTxt = facit.map(i => `${bokstav(i)}${(() => { const o = String(f.options[i] || "").trim(); return o && !/^Alternativ [A-H]$/.test(o) ? " – " + txt(o) : ""; })()}`).join(flerRatta(f) ? " eller " : " och ");
         svarRad = `<div class="dom ${mina.length ? "fel" : "obes"}">${mina.length ? "Fel" : "Obesvarad"}. Rätt svar: ${rattTxt}</div>`;
         bak = svarRad + bak;
       }
@@ -28627,7 +28655,7 @@ function viewTentaResultat(fid) {
       .filter(x => x !== null && x !== undefined && x !== "")
       .map(x => `${String.fromCharCode(65 + x)}. ${esc(f2.options[x] || "")}`).join("<br>");
     const dittSvar = rad.text ? "" : (rad.harSvar ? svarRad(rad.svarat) : "<i>obesvarad</i>");
-    const rattSvar = rad.text ? "" : (rad.bedombar || (rad.struken && f2.svar !== null && f2.svar !== undefined && !(Array.isArray(f2.svar) && !f2.svar.some(x => x !== null && x !== undefined))) ? svarRad(f2.svar) : "<i>facit saknas</i>");
+    const rattSvar = rad.text ? "" : (rad.bedombar || (rad.struken && f2.svar !== null && f2.svar !== undefined && !(Array.isArray(f2.svar) && !f2.svar.some(x => x !== null && x !== undefined))) ? svarRad(f2.typ === "matchning" ? f2.svar : rattaAlternativ(f2)) : "<i>facit saknas</i>");
     const match = f2.typ === "matchning";
     const delvis = match || f2.typ === "flerval";
     return `
@@ -28664,7 +28692,7 @@ function viewTentaResultat(fid) {
         <dl class="res-svar">
           <div><dt>Ditt svar</dt><dd${rad.bedombar && rad.harSvar && !rad.ratt ? ' class="fel"' : ""}>${dittSvar}</dd></div>
           <div><dt>Rätt svar</dt><dd class="ratt">${rattSvar}</dd></div>
-        </dl>`}
+        </dl>${flerRattaHtml(f2)}`}
         ${(() => { const h = gxForklaringHtml(rad, t, hor, "res"); return h
           ? `<details class="gx-fold"><summary><span class="gx-fold-t">Förklaring</span><span class="gx-fold-k">${resKallaKort(h)}</span></summary>${h}</details>` : ""; })()}
       </div>`;
@@ -29301,7 +29329,7 @@ function duellTenta(u) {
       }
       const flerval = q.ty === "flerval";
       const ratta = flerval ? new Set((q.s || []).map(Number)) : null;
-      const par = q.o.map((t, ix) => ({ t, r: flerval ? ratta.has(ix) : ix === q.s }));
+      const par = q.o.map((t, ix) => ({ t, r: flerval ? ratta.has(ix) : ix === q.s, g: !flerval && Array.isArray(q.g) && q.g.includes(ix) }));
       for (let j = par.length - 1; j > 0; j--) {
         const kk = Math.floor(rnd() * (j + 1));
         const tmp = par[j]; par[j] = par[kk]; par[kk] = tmp;
@@ -29311,7 +29339,8 @@ function duellTenta(u) {
         options: par.map(x => x.t),
         svar: flerval
           ? par.map((x, ix) => x.r ? ix : -1).filter(ix => ix >= 0)
-          : par.findIndex(x => x.r)
+          : par.findIndex(x => x.r),
+        godtas: flerval ? [] : par.map((x, ix) => x.g ? ix : -1).filter(ix => ix >= 0)
       });
     });
     return normaliseraTenta({
@@ -29385,6 +29414,7 @@ function tentaSomBank(t) {
       /* mr = matchningens radetiketter. Utan dem blir rutnätet bara kolumner
          i den delade tentan, och frågan går inte att svara på. */
       mr: f.typ === "matchning" ? (f.matchrader || []).slice() : undefined,
+      g: f.typ !== "flerval" && Array.isArray(f.godtas) && f.godtas.length ? f.godtas.slice() : undefined,
       fa: f.typ === "text" ? String(f.facit || "").slice(0, 4000) : "",
       fr: f.typ === "text" ? String(f.facitrubrik || "") : "",
       po: Number(f.poang) > 0 ? Number(f.poang) : 1,
@@ -31756,7 +31786,7 @@ function liveFacitLista(u, id) {
       ? rattaMatchning(mitt, f.svar, 1).allt
       : f.typ === "flerval"
         ? rattaFlerval(mitt, f.svar, 1).allt
-        : mitt === f.svar);
+        : rattaAlternativ(f).includes(mitt));
     const ref = f.mal ? malRef(f.mal) : null;
     return `
       <div class="qcard tres" data-status="${!forsok ? "obedomd" : ratt ? "ratt" : "fel"}" style="max-width:none">
@@ -31771,7 +31801,7 @@ function liveFacitLista(u, id) {
         <div class="opts${f.typ === "flerval" ? " flerval" : ""}"${f.typ === "matchning" ? " hidden" : ""}>
           ${f.options.map((o, oi) => {
             const flerval = f.typ === "flerval";
-            const arRatt = flerval ? (Array.isArray(f.svar) && f.svar.includes(oi)) : oi === f.svar;
+            const arRatt = rattaAlternativ(f).includes(oi);
             const mittVal = svarade && (flerval ? (Array.isArray(mitt) && mitt.includes(oi)) : oi === mitt);
             return `<div class="opt${arRatt ? " correct" : ""}"
               style="cursor:default${mittVal && !arRatt ? "; border-color:var(--err)" : ""}">
@@ -32224,9 +32254,10 @@ function taBank(id) {
       const f = D.fragor[k];
       const b = [];
       if (f.fig) { const bid = "ta-" + k.replace(/[^A-Za-z0-9]+/g, "-"); b.push(bid); fig.push({ bid, data: f.fig }); }
-      const fler = f.fx.length > 1;
+      const fler = f.fx.length > 1 && !ELLER_RATT_RE.test(f.e || "");
+      const godtas = !fler && f.fx.length > 1 ? f.fx.slice(1) : [];
       return { q: f.q, o: f.alt.map(a => a || "(se bilden)"), s: fler ? f.fx.slice() : f.fx[0], ty: fler ? "flerval" : "",
-        m: f.mal || "", po: 1, n: Number(f.nr) || i + 1, p: i + 1, b };
+        m: f.mal || "", po: 1, n: Number(f.nr) || i + 1, p: i + 1, b, g: godtas.length ? godtas : undefined };
     });
     /* Figurerna finns i varje kopia av biblioteket. De läggs i det lokala
        mediebiblioteket så att frågorna visar dem precis som i simulatorn. */
@@ -40580,7 +40611,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261217-1600";
+const BYGGID = "20261217-1730";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43847,7 +43878,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261217-1600";
+const FS_BYGG = "20261217-1730";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
