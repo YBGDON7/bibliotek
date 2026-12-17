@@ -1,10 +1,5 @@
 {
   "functions": {
-    "api/grade.js": {
-      "maxDuration": 60
-    },
-    "api/forklara.js": {
-      "maxDuration": 60
-    }
+    "api/grade.js": { "maxDuration": 60 }
   }
 }
