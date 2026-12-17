@@ -262,4 +262,4 @@ async function handler(req, res) {
 
 module.exports = handler;
 module.exports.default = handler;
-module.exports._intern = { validera, tolka, ratta, rensaJson, MODELLER };
+module.exports._intern = { validera, tolka, ratta, rensaJson, MODELLER, SYSTEM };
