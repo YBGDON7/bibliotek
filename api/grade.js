@@ -28,7 +28,7 @@ const STANDARD_URSPRUNG = ["https://ybgdon7.github.io"];
 const MAX_FRAGOR = 60;
 const MAX_TECKEN = { question: 4000, studentAnswer: 6000, rubric: 4000, id: 80 };
 const MAX_BODY = 250000;
-const TAKT = { fonster: 10 * 60000, max: 30 };      // per IP och instans
+const TAKT = { fonster: 10 * 60000, max: 300 };     // per IP och instans (många delar IP på KI:s nät)
 const _takt = new Map();
 
 const SYSTEM = `Du är en svensk universitetsexaminator inom medicin. Du rättar skrivfrågor så nära den bedömningsmall (facit) som följer med varje fråga som möjligt.
