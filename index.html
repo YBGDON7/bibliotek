@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261217-1500">
+<meta name="bygg" content="20261217-1600">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1349,6 +1349,24 @@ span.matchruta{cursor:default}
 .qcard.vsa .vsa-ge{margin-top:10px; font-size:13.5px}
 .vsa-facit{display:inline-block; font-weight:600; margin-right:4px}
 .vsa-facit::after{content:"."}
+
+/* Om oss */
+.om-ingress{max-width:62ch}
+.om-ingress p{font-size:17px; line-height:1.6; color:var(--ink-2); margin:0 0 14px}
+.om-ingress p:first-child{font-size:19px; color:var(--ink)}
+.om-rub{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin:30px 0 12px}
+.om-team{display:flex; flex-direction:column; gap:10px; max-width:520px}
+.om-person{display:flex; align-items:center; gap:12px; padding:14px 16px; border:1px solid var(--line); border-radius:var(--r);
+  background:var(--surface); color:var(--ink); text-decoration:none; transition:border-color .15s, background .15s}
+.om-person:hover{border-color:var(--accent); background:var(--accent-soft)}
+.om-person:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.om-av{flex:none; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px;
+  background:var(--accent-soft); color:var(--accent-ink); letter-spacing:.02em}
+.om-namn{display:flex; flex-direction:column; min-width:0; flex:1}
+.om-namn b{font-size:16px}
+.om-namn small{font-size:13px; color:var(--ink-3)}
+.om-li{flex:none; display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:var(--accent-ink)}
+.om-li svg{width:16px; height:16px}
 </style>
 
 <div class="startskarm" id="startskarm" role="dialog" aria-modal="true" aria-labelledby="startnamn">
@@ -10378,6 +10396,7 @@ function parse() {
   const h = location.hash.replace(/^#\/?/, "");
   if (!h) return { name: "hem" };
   const p = h.split("/");
+  if (p[0] === "om") return { name: "om" };
   if (p[0] === "installningar") return { name: "installningar" };
   if (p[0] === "historik") return { name: "historik" };
   if (p[0] === "pass") return { name: "pass" };
@@ -10512,6 +10531,7 @@ function merOppna() {
   const inst = installLage();
   a.querySelector(".merark-kort").innerHTML = `
     <div class="merhandtag" aria-hidden="true"></div>
+    ${rad("/om", OM_IKON, "Om oss", "Vilka som står bakom appen och hur du når oss")}
     ${rad("/tentaanalys", I.analys, "Tentaanalys", "Gamla tentor sorterade per tema")}
     ${rad("/felbank", I.felbank, "Felbanken", "Öva på frågor du har missat")}
     ${rad("/laget", I.lage, "Läget och studieplan", "Svaga lärandemål och vad du ska göra härnäst")}
@@ -11862,6 +11882,35 @@ function synkTipsKoppla() {
 }
 
 /* ---------- inställningar ---------- */
+/* ---------- Om oss ---------- */
+const OM_IKON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.3c2.6.1 4.3 1.9 4.8 4.7"/></svg>`;
+const OM_LI = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>`;
+const OM_TEAM = [
+  { namn: "YBG", init: "YBG", url: "https://www.linkedin.com/in/osei-k-ampomah-9b25b82a5/" },
+  { namn: "Laziar Osman", init: "LO", url: "https://www.linkedin.com/in/laziar-osman-bb44a4382/" },
+  { namn: "Shu-Che Yu", init: "SY", url: "https://www.linkedin.com/in/shu-che-yu-668842285/" }
+];
+function viewOmOss() {
+  view.innerHTML = `
+    ${crumbs([{ t: "Översikt", href: "/" }, { t: "Om oss" }])}
+    <p class="eyebrow">Om oss</p>
+    <h1>Vi bakom biblioteket</h1>
+    <div class="rule"></div>
+    <div class="om-ingress">
+      <p>Vi är YBG, Laziar Osman och Shu-Che Yu – ambitiösa och seriösa läkarstudenter på termin 3. Vi började på läkarprogrammet hösten 2025.</p>
+      <p>Vi har ett stort intresse för pedagogik och vill främja lärande och hjälpa våra medstudenter. Vårt mål är att driva utvecklingen av kunskapsfrämjandet för framtidens generation av läkare.</p>
+      <p>Har du frågor eller funderingar är du välkommen att kontakta oss på LinkedIn.</p>
+    </div>
+    <p class="om-rub">Kontakta oss</p>
+    <div class="om-team">${OM_TEAM.map(p => `
+      <a class="om-person" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.namn)} på LinkedIn (öppnas i ny flik)">
+        <span class="om-av" aria-hidden="true">${esc(p.init)}</span>
+        <span class="om-namn"><b>${esc(p.namn)}</b><small>Läkarstudent, termin 3</small></span>
+        <span class="om-li">${OM_LI}LinkedIn</span>
+      </a>`).join("")}
+    </div>`;
+}
+
 function viewInstallningar() {
   const st = psStatus();
   const synkText = {
@@ -34314,6 +34363,7 @@ function render() {
   }
   if (r.name !== "chatt") chattSluta();
   if (r.name === "historik") viewHistorik();
+  else if (r.name === "om") viewOmOss();
   else if (r.name === "installningar") viewInstallningar();
   else if (r.name === "pass") viewPass();
   else if (r.name === "felbank") viewFelbank();
@@ -40530,7 +40580,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261217-1500";
+const BYGGID = "20261217-1600";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43499,6 +43549,7 @@ function dzSidomeny() {
       <span><b>Lärandemål</b><small>KI · Läkarprogrammet</small></span>
     </button>
     <nav class="dz-nav" aria-label="Sidomeny">
+      ${knapp("/om", OM_IKON, "Om oss", "", nu("/om"))}
       ${knapp("/", DZ_IKON.oversikt, "Översikt", "", nu("/"))}
       ${k ? knapp("/kurs/" + k.id, DZ_IKON.kurs, k.titel, "", kursAktiv) : ""}
       ${knapp("/tenta", DZ_IKON.tenta, "Tentasimulator", "", nu("/tenta"))}
@@ -43796,7 +43847,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261217-1500";
+const FS_BYGG = "20261217-1600";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
