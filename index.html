@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261219-2300">
+<meta name="bygg" content="20261219-2330">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1354,6 +1354,8 @@ span.matchruta{cursor:default}
 .fler-ratta{display:flex; gap:8px; align-items:flex-start; margin:10px 0 0; padding:9px 12px; border-radius:var(--r);
   background:color-mix(in srgb, var(--ok) 11%, transparent); color:var(--ink); font-size:14px; line-height:1.45}
 .fler-ratta svg{flex:none; margin-top:3px; color:var(--ok)}
+
+.ai-disclaimer{font-size:12.5px; color:var(--ink-3); margin:8px 0 0; line-height:1.5}
 
 /* Om oss */
 .om-ingress{max-width:62ch}
@@ -25417,6 +25419,7 @@ function bedomningsPanel(rad, bed, vantar) {
       ${kalla === "lokal" && !motor && !(typeof serverAktiv === "function" && serverAktiv()) ? `<p style="font-size:12.5px; color:var(--ink-3); margin:6px 0 0">
         Poängen är satt genom att jämföra orden i ditt svar med facit, eftersom rättningsservern inte
         gick att nå. Den ser ord, inte resonemang — ändra poängen nedan om den blev fel.</p>` : ""}
+      ${kalla === "server" || kalla === "ai" || kalla === "nod" ? `<p class="ai-disclaimer">AI-bedömningen är en uppskattning och kan skilja sig något från hur en lärare rättar. Ändra poängen nedan om du tycker att den blev fel.</p>` : ""}
       <details style="margin-top:10px">
         <summary style="cursor:pointer; font-size:13px; color:var(--ink-3)">Ändra poängen</summary>
         ${poangRad(rad, satt, false)}
@@ -40611,7 +40614,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261219-2300";
+const BYGGID = "20261219-2330";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43878,7 +43881,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261219-2300";
+const FS_BYGG = "20261219-2330";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
@@ -44172,7 +44175,7 @@ function fsRitaFacit(k, m) {
       <div class="fs-dittsvar"><p class="dz-etikett">Ditt svar</p><p>${post.svar.trim() ? esc(post.svar).replace(/\n/g, "<br>") : "<i>Inget svar</i>"}</p></div>
       ${sjalv ? `<div class="note fs-sjalvruta">${post.aiFel === "ingen rättningsserver" ? "Rättningsservern nås inte härifrån. " : post.aiFel ? `Rättningsservern kunde inte bedöma svaret (${esc(post.aiFel)}). ` : ""}
         Bocka för de nyckelpunkter du fick med. Förifyllt där nyckelorden hittades.</div>` :
-        `<div class="fs-resultat${post.poang >= n ? " full" : ""}"><b>${post.poang} av ${n}</b> nyckelpunkter <span>· ${esc(kallaTxt)}${post.ledtradar ? ` · ${post.ledtradar} ${post.ledtradar === 1 ? "ledtråd" : "ledtrådar"}` : ""}</span></div>${aiDel}`}
+        `<div class="fs-resultat${post.poang >= n ? " full" : ""}"><b>${post.poang} av ${n}</b> nyckelpunkter <span>· ${esc(kallaTxt)}${post.ledtradar ? ` · ${post.ledtradar} ${post.ledtradar === 1 ? "ledtråd" : "ledtrådar"}` : ""}</span></div>${aiDel}${post.kalla === "server" ? `<p class="ai-disclaimer">AI-bedömningen är en uppskattning och kan skilja sig något från hur en lärare rättar.</p>` : ""}`}
       <p class="dz-etikett" style="margin-top:18px">Nyckelpunkter</p>
       <ul class="fs-punkter${sjalv ? " val" : ""}">${q.p.map((p, i) => sjalv
         ? `<li><label><input type="checkbox" data-fsp="${i}"${post.lokala[i] ? " checked" : ""}> ${esc(p[0])}</label></li>`
