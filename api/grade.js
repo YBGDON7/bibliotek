@@ -4,7 +4,13 @@
    API-route om filen läggs i pages/api/grade.js.
 
    Miljövariabler (sätts i Vercels projektinställningar, aldrig i koden):
-     GEMINI_API_KEY   – Google AI Studio-nyckel (obligatorisk)
+     GEMINI_API_KEY    – Google AI Studio-nyckel (gratiskvoten, provas först)
+     ANTHROPIC_API_KEY – Claude-nyckel (valfri). Reserv när alla Gemini-modeller
+                         svarar 429, timeout eller fel. Betald, så den används
+                         bara när Gemini viker sig; nästa rättning börjar med Gemini igen.
+     CLAUDE_MODELL     – valfri, standard "claude-haiku-5-5" (t.ex. "claude-sonnet-5-5")
+     RATT_FORST        – valfri. "claude" provar Claude före Gemini (för test,
+                         eller om Gemini ligger nere länge). Kräver ny deploy.
      ALLOWED_ORIGINS  – kommaseparerade webbadresser som får anropa,
                         t.ex. "https://ybgdon7.github.io" (valfri; standard nedan)
 
@@ -23,6 +29,13 @@ const API_BAS = process.env.GEMINI_BASE_URL || "https://generativelanguage.googl
 const FORSOK_TIMEOUT_MS = 15000;   // en hel tenta ska hinna skrivas klart
 const TOTAL_BUDGET_MS = 55000;   // Vercel-funktionen får 60 s (vercel.json)
 const STANDARD_URSPRUNG = ["https://ybgdon7.github.io"];
+
+/* Claude som reserv */
+const CLAUDE_MODELL = process.env.CLAUDE_MODELL || "claude-haiku-5-5";
+const CLAUDE_URL = process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com/v1/messages";
+const CLAUDE_VERSION = "2026-10-21";
+const CLAUDE_TIMEOUT_MS = 25000;
+const CLAUDE_RESERV_MS = CLAUDE_TIMEOUT_MS + 1000;   // tid som sparas åt reserven när Gemini provas först
 
 /* gränser mot missbruk av gratiskvoten */
 const MAX_FRAGOR = 60;
@@ -191,10 +204,66 @@ async function anropa(modell, fragor, nyckel, medThinking) {
   } finally { clearTimeout(timer); }
 }
 
+/* ---------- Claude (reserv) ---------- */
+function claudeKropp(fragor, enkel) {
+  const k = {
+    model: CLAUDE_MODELL,
+    max_tokens: 8192,
+    system: SYSTEM,
+    messages: [{ role: "user", content: anvandarText(fragor) + "\n\nSvara ENDAST med JSON-arrayen, utan kodblock eller annan text." }]
+  };
+  /* Rättning mot facit behöver inget långt resonemang: snabbare och billigare utan */
+  if (!enkel) { k.thinking = { type: "disabled" }; k.output_config = { effort: "low" }; }
+  return k;
+}
+async function anropaClaude(fragor, nyckel, enkel, timeoutMs) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const svar = await fetch(CLAUDE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": nyckel, "anthropic-version": CLAUDE_VERSION },
+      body: JSON.stringify(claudeKropp(fragor, enkel)),
+      signal: ctl.signal
+    });
+    const text = await svar.text();
+    if (!svar.ok) return { status: svar.status, fel: text.slice(0, 300) };
+    let j; try { j = JSON.parse(text); } catch (e) { return { status: 502, fel: "ogiltigt svar från Claude" }; }
+    const ut = (Array.isArray(j.content) ? j.content : []).filter(b => b && b.type === "text").map(b => b.text || "").join("");
+    if (!ut.trim()) return { status: 502, fel: "tomt svar (" + (j.stop_reason || "okänt") + ")" };
+    return { status: 200, text: ut };
+  } catch (e) {
+    if (e && e.name === "AbortError") return { status: "timeout", fel: "timeout" };
+    return { status: "natverk", fel: String(e && e.message || e) };
+  } finally { clearTimeout(timer); }
+}
+async function rattaClaude(fragor, nyckel, slut) {
+  const forlopp = [];
+  let enkel = false;
+  for (let forsok = 0; forsok < 2; forsok++) {
+    const tid = Math.min(CLAUDE_TIMEOUT_MS, slut - Date.now() - 300);
+    if (tid < 5000) return { fel: [`${CLAUDE_MODELL}: tiden slut`], forlopp };
+    const t0 = Date.now();
+    const r = await anropaClaude(fragor, nyckel, enkel, tid);
+    forlopp.push({ modell: CLAUDE_MODELL, status: r.status, ms: Date.now() - t0, fel: r.status === 200 ? undefined : String(r.fel || "").slice(0, 160) });
+    if (r.status === 200) {
+      try { return { resultat: tolka(r.text, fragor), modell: CLAUDE_MODELL, forlopp }; }
+      catch (e) { return { fel: [`${CLAUDE_MODELL}: ${e.message}`], forlopp }; }
+    }
+    /* 400 kan betyda att en inställning (thinking/effort) inte stöds: ett försök till utan dem */
+    if (r.status === 400 && !enkel) { enkel = true; continue; }
+    if ((r.status === 529 || r.status === 500 || r.status === 503) && forsok === 0) { await vanta(jitter()); continue; }
+    return { fel: [`${CLAUDE_MODELL}: ${r.status}`], forlopp };
+  }
+  return { fel: [`${CLAUDE_MODELL}: misslyckades`], forlopp };
+}
+
 /* ---------- modellkedjan ---------- */
-async function ratta(fragor, nyckel, logg) {
-  const start = Date.now();
-  const kvar = () => TOTAL_BUDGET_MS - (Date.now() - start);
+async function ratta(fragor, nyckel, logg, opt) {
+  opt = opt || {};
+  const slut = opt.slut || (Date.now() + TOTAL_BUDGET_MS);
+  const reserv = opt.reservMs || 0;
+  const kvar = () => slut - Date.now() - reserv;
   const spar = [], forlopp = [];
   for (const modell of MODELLER) {
     let medThinking = true, omforsok = 0;
@@ -225,6 +294,31 @@ async function ratta(fragor, nyckel, logg) {
   return { fel: spar, forlopp };
 }
 
+/* Gemini först (gratis); Claude bara om hela Gemini-kedjan misslyckas.
+   Varje rättning börjar om med Gemini, så Gemini tar över igen när kvoten är tillbaka. */
+async function rattaAlla(fragor, geminiNyckel, claudeNyckel) {
+  const slut = Date.now() + TOTAL_BUDGET_MS;
+  const claudeForst = !!claudeNyckel && (/^(claude|haiku|sonnet|anthropic)$/i.test(String(process.env.RATT_FORST || "").trim()) || !geminiNyckel);
+  const fel = [], forlopp = [];
+  const samla = r => { if (r.fel) fel.push(...r.fel); forlopp.push(...(r.forlopp || [])); };
+  if (claudeForst) {
+    const c = await rattaClaude(fragor, claudeNyckel, slut);
+    if (c.resultat) return c;
+    samla(c);
+  }
+  if (geminiNyckel) {
+    const g = await ratta(fragor, geminiNyckel, null, { slut, reservMs: claudeNyckel && !claudeForst ? CLAUDE_RESERV_MS : 0 });
+    if (g.resultat) return { ...g, forlopp: forlopp.concat(g.forlopp) };
+    samla(g);
+  }
+  if (claudeNyckel && !claudeForst) {
+    const c = await rattaClaude(fragor, claudeNyckel, slut);
+    if (c.resultat) return { ...c, forlopp: forlopp.concat(c.forlopp) };
+    samla(c);
+  }
+  return { fel, forlopp };
+}
+
 async function lasBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
   if (typeof req.body === "string") return JSON.parse(req.body);
@@ -245,7 +339,8 @@ async function handler(req, res) {
   if (!tillaten) return skicka(403, { error: "ursprunget är inte tillåtet" });
   if (req.method !== "POST") return skicka(405, { error: "använd POST" });
   const nyckel = process.env.GEMINI_API_KEY;
-  if (!nyckel) return skicka(500, { error: "GEMINI_API_KEY saknas på servern" });
+  const claudeNyckel = process.env.ANTHROPIC_API_KEY;
+  if (!nyckel && !claudeNyckel) return skicka(500, { error: "GEMINI_API_KEY saknas på servern" });
   const ip = String(req.headers["x-forwarded-for"] || (req.socket && req.socket.remoteAddress) || "okänd").split(",")[0].trim();
   if (!taktOk(ip)) return skicka(429, { error: "för många rättningar på kort tid, vänta en stund" });
 
@@ -255,11 +350,11 @@ async function handler(req, res) {
   const v = validera(body);
   if (v.fel) return skicka(400, { error: v.fel });
 
-  const r = await ratta(v.fragor, nyckel);
+  const r = await rattaAlla(v.fragor, nyckel, claudeNyckel);
   if (r.resultat) return skicka(200, { results: r.resultat, model: r.modell, attempts: r.forlopp });
   return skicka(503, { error: "AI-rättningen är tillfälligt överbelastad. Försök igen om en stund.", details: r.fel, attempts: r.forlopp });
 }
 
 module.exports = handler;
 module.exports.default = handler;
-module.exports._intern = { validera, tolka, ratta, rensaJson, MODELLER };
+module.exports._intern = { validera, tolka, ratta, rattaAlla, rattaClaude, claudeKropp, rensaJson, MODELLER };
