@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261220-0100">
+<meta name="bygg" content="20261220-0200">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1356,6 +1356,40 @@ span.matchruta{cursor:default}
 .fler-ratta svg{flex:none; margin-top:3px; color:var(--ok)}
 
 .ai-disclaimer{font-size:12.5px; color:var(--ink-3); margin:8px 0 0; line-height:1.5}
+
+/* Dela material */
+.dela-knappar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px}
+.dela-kurser{display:flex; flex-direction:column; gap:8px; max-width:640px}
+.dela-kurs{display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:14px 16px; border:1px solid var(--line);
+  border-radius:var(--r); background:var(--surface); color:var(--ink); font:inherit; cursor:pointer}
+.dela-kurs:hover{border-color:var(--accent); background:var(--accent-soft)}
+.dela-kursid{font-family:var(--mono); font-weight:700; font-size:13px; color:var(--accent-ink); min-width:38px}
+.dela-kursnamn{flex:1; font-weight:600}
+.dela-antal{font-size:13px; color:var(--ink-3)}
+.dela-sek{margin-top:26px; max-width:760px}
+.dela-sek h2{font-size:19px; margin:0 0 10px}
+.dela-lista{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.dela-rad{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 14px; border:1px solid var(--line); border-radius:var(--r); background:var(--surface)}
+.dela-radtext{flex:1; min-width:180px; display:flex; flex-direction:column; gap:2px}
+.dela-radtext span{font-size:13px; color:var(--ink-3)}
+.dela-ladda{text-decoration:none}
+.dela-lank{background:none; border:0; padding:4px 2px; font:inherit; font-size:12.5px; color:var(--ink-3); cursor:pointer; text-decoration:underline}
+.dela-rapportform{display:flex; gap:8px; flex-wrap:wrap; padding:0 4px 4px}
+.dela-rapportform input,.dela-orsak{flex:1; min-width:160px; padding:8px 10px; font:inherit; font-size:14px; border:1px solid var(--line-strong); border-radius:8px; background:var(--paper); color:var(--ink)}
+.dela-form{display:flex; flex-direction:column; gap:14px; max-width:560px; margin-top:16px}
+.dela-form label{display:flex; flex-direction:column; gap:5px; font-weight:600; font-size:14px}
+.dela-form input,.dela-form select,.dela-form textarea{padding:10px 12px; font:inherit; font-weight:400; font-size:16px; border:1px solid var(--line-strong);
+  border-radius:9px; background:var(--paper); color:var(--ink)}
+.dela-form fieldset{border:0; margin:0; padding:0; display:flex; gap:16px; flex-wrap:wrap}
+.dela-form legend{font-weight:600; font-size:14px; margin-bottom:6px; padding:0}
+.dela-form .dela-val{flex-direction:row; align-items:center; gap:7px; font-weight:400; font-size:15px}
+.dela-tva{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:520px){ .dela-tva{grid-template-columns:1fr} }
+.dela-fel{color:var(--err); font-size:13.5px}
+.dela-fel:empty{display:none}
+.dela-klar{margin-top:18px; padding:16px 18px; border-radius:var(--r); background:color-mix(in srgb, var(--ok) 11%, transparent)}
+.dela-granska{padding:14px 16px; border:1px solid var(--line); border-radius:var(--r); background:var(--surface); margin-bottom:10px}
+.dela-kommentar{font-style:italic}
 
 /* Om oss */
 .om-ingress{max-width:62ch}
@@ -10404,6 +10438,7 @@ function parse() {
   const h = location.hash.replace(/^#\/?/, "");
   if (!h) return { name: "hem" };
   const p = h.split("/");
+  if (p[0] === "dela") return { name: "dela", del: decodeURIComponent(p[1] || "") };
   if (p[0] === "om") return { name: "om" };
   if (p[0] === "installningar") return { name: "installningar" };
   if (p[0] === "historik") return { name: "historik" };
@@ -10541,6 +10576,7 @@ function merOppna() {
     <div class="merhandtag" aria-hidden="true"></div>
     ${rad("/om", OM_IKON, "Om oss", "Vilka som står bakom appen och hur du når oss")}
     ${rad("/tentaanalys", I.analys, "Tentaanalys", "Gamla tentor sorterade per tema")}
+    ${rad("/dela", DELA_IKON, "Dela material" + (delaAdmin() && DELA.vantar ? ` · ${DELA.vantar} att granska` : ""), "Sammanfattningar och Anki-kort av studenter")}
     ${rad("/felbank", I.felbank, "Felbanken", "Öva på frågor du har missat")}
     ${rad("/laget", I.lage, "Läget och studieplan", "Svaga lärandemål och vad du ska göra härnäst")}
     ${rad("", I.fraga, "Fråga om avsnittet", "Ställ en fråga om det du läser just nu", 'id="merfraga"')}
@@ -11909,6 +11945,333 @@ function synkTipsKoppla() {
 }
 
 /* ---------- inställningar ---------- */
+/* =====================================================================
+   DELA MATERIAL – sammanfattningar (PDF) och Anki-kortlekar av studenter
+   Man ansöker med en delningslänk (Drive, OneDrive/SharePoint, Dropbox).
+   Inget syns förrän en admin godkänt det; då syns det direkt för alla.
+   Firestore: material/{id} { kurs, typ, titel, termin, namn, lank, kommentar,
+   uid, status: vantar|godkand|avbojd, orsak, klient, skapad, granskad }
+   och materialrapport/{id} { materialId, titel, orsak, uid, klient }.
+   Behörigheten styrs av databasreglerna; knapparna här är bara gränssnittet.
+   ===================================================================== */
+const DELA_ADMIN = new Set(["CbizBKkvXDdrtsg0IHP8ElJ6pY02"]);
+const DELA_MAX_VANTANDE = 5;
+const DELA_TYPER = { sammanfattning: "Sammanfattningar", anki: "Anki-kortlekar" };
+const DELA_IKON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 13.5v4A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-4"/></svg>`;
+const DELA = { vantar: 0, sedda: null, stoppa: null, startad: false };
+
+function delaAdmin() { return !!(SYNK && SYNK.uid && SYNK.google && DELA_ADMIN.has(SYNK.uid)); }
+function delaKurser() {
+  return KURSER.filter(k => /^bv\d$/.test(k.id)).sort((a, b) => a.id.localeCompare(b.id));
+}
+function delaKursTitel(id) { const k = kursById(id); return k ? k.titel : id.toUpperCase(); }
+function delaGiltigLank(s) {
+  let u; try { u = new URL(String(s || "").trim()); } catch (e) { return false; }
+  if (u.protocol !== "https:") return false;
+  const h = u.hostname.toLowerCase();
+  return ["drive.google.com", "docs.google.com", "onedrive.live.com", "1drv.ms", "dropbox.com", "www.dropbox.com"].includes(h)
+    || /(^|\.)sharepoint\.com$/.test(h);
+}
+function delaTermin(s) {
+  const m = String(s || "").trim().toUpperCase().replace(/\s+/g, "").match(/^(HT|VT)(20)?(\d{2})$/);
+  return m ? m[1] + m[3] : "";
+}
+async function delaDb() {
+  if (SYNK.lage !== "pa" && !iViewer) { try { await synkStarta(); } catch (e) {} }
+  return SYNK.lage === "pa" ? SYNK.db : null;
+}
+function delaRad(d) { const v = d.data() || {}; return { id: d.id, ...v }; }
+function delaSortera(lista) { return lista.sort((a, b) => (b.klient || 0) - (a.klient || 0)); }
+function delaCrumbs(extra) { return crumbs([{ t: "Översikt", href: "/" }, { t: "Dela material", href: "/dela" }].concat(extra || [])); }
+const DELA_TEXT = "Material av studenter.";
+
+/* ---------- admin: siffra i menyn och notis när något nytt kommer in ---------- */
+function delaAdminStarta() {
+  if (DELA.startad || !delaAdmin() || !SYNK.db) return;
+  DELA.startad = true;
+  try {
+    DELA.stoppa = SYNK.db.collection("material").where("status", "==", "vantar").onSnapshot(snap => {
+      const ids = snap.docs.map(d => d.id);
+      DELA.vantar = ids.length;
+      if (DELA.sedda) {
+        const nya = snap.docs.filter(d => !DELA.sedda.has(d.id));
+        if (nya.length) {
+          const v = nya[0].data() || {};
+          try { notisVisa("Nytt material att granska", `${(v.kurs || "").toUpperCase()} · ${v.titel || ""}`, "#/dela/granska", "dela"); } catch (e) {}
+        }
+      }
+      DELA.sedda = new Set(ids);
+      try { if (typeof dzSidomeny === "function") dzSidomeny(); } catch (e) {}
+      if (/^#\/dela/.test(location.hash) && typeof _kontoLyssnare === "function") _kontoLyssnare();
+    }, () => {});
+  } catch (e) { DELA.startad = false; }
+}
+setInterval(() => { try { if (SYNK.lage === "pa") delaAdminStarta(); } catch (e) {} }, 4000);
+
+/* ---------- vyer ---------- */
+function viewDela(del) {
+  if (del === "ny" || (del && del.startsWith("ny:"))) return viewDelaNy(del.startsWith("ny:") ? del.slice(3) : "");
+  if (del === "mina") return viewDelaMina();
+  if (del === "granska") return viewDelaGranska();
+  if (del) return viewDelaKurs(del);
+  view.innerHTML = `
+    ${crumbs([{ t: "Översikt", href: "/" }, { t: "Dela material" }])}
+    <p class="eyebrow">Dela material</p>
+    <h1>Sammanfattningar och Anki-kort</h1>
+    <p class="lede">${DELA_TEXT}</p>
+    <div class="dela-knappar">
+      <button class="btn primary" data-go="/dela/ny">Lägg upp material</button>
+      <button class="btn" data-go="/dela/mina">Mina inskick</button>
+      ${delaAdmin() ? `<button class="btn" data-go="/dela/granska">Granska${DELA.vantar ? ` <span class="dz-badge">${DELA.vantar}</span>` : ""}</button>` : ""}
+    </div>
+    <div class="rule"></div>
+    <div class="dela-kurser" id="delakurser">${delaKurser().map(k => `
+      <button class="dela-kurs" data-go="/dela/${k.id}">
+        <span class="dela-kursid">${esc(k.id.toUpperCase())}</span>
+        <span class="dela-kursnamn">${esc(k.titel)}</span>
+        <span class="dela-antal" data-antal="${k.id}">…</span>
+      </button>`).join("")}</div>`;
+  (async () => {
+    const db = await delaDb();
+    const satt = (id, t) => { const el = document.querySelector(`[data-antal="${id}"]`); if (el) el.textContent = t; };
+    if (!db) { delaKurser().forEach(k => satt(k.id, "")); return; }
+    try {
+      const snap = await db.collection("material").where("status", "==", "godkand").get();
+      const per = {};
+      snap.docs.forEach(d => { const v = d.data() || {}; per[v.kurs] = (per[v.kurs] || 0) + 1; });
+      delaKurser().forEach(k => satt(k.id, per[k.id] ? `${per[k.id]} st` : "Inget ännu"));
+    } catch (e) { delaKurser().forEach(k => satt(k.id, "")); }
+  })();
+}
+
+function delaRadHtml(m, admin) {
+  const meta = [m.namn ? esc(m.namn) : "Anonym", m.termin ? esc(m.termin) : ""].filter(Boolean).join(" · ");
+  return `<li class="dela-rad">
+    <div class="dela-radtext"><b>${esc(m.titel || "Utan titel")}</b><span>${meta}</span></div>
+    <span class="chip">${m.typ === "anki" ? "Anki" : "PDF"}</span>
+    <a class="btn primary dela-ladda" href="${esc(m.lank)}" target="_blank" rel="noopener noreferrer">Ladda ner</a>
+    ${admin ? `<button class="dela-lank" data-delatabort="${esc(m.id)}">Ta bort</button>`
+      : `<button class="dela-lank" data-delarapport="${esc(m.id)}" data-titel="${esc(m.titel || "")}">Rapportera</button>`}
+  </li>`;
+}
+
+function viewDelaKurs(kurs) {
+  if (!delaKurser().some(k => k.id === kurs)) { go("#/dela"); return; }
+  view.innerHTML = `
+    ${delaCrumbs([{ t: kurs.toUpperCase() }])}
+    <p class="eyebrow">Dela material · ${esc(kurs.toUpperCase())}</p>
+    <h1>${esc(delaKursTitel(kurs))}</h1>
+    <p class="lede">${DELA_TEXT}</p>
+    <div class="dela-knappar"><button class="btn primary" data-go="/dela/ny:${esc(kurs)}">Lägg upp material</button></div>
+    <div id="delalista"><p class="s">Hämtar…</p></div>`;
+  (async () => {
+    const host = document.getElementById("delalista");
+    const db = await delaDb();
+    if (!host) return;
+    if (!db) { host.innerHTML = kravInloggning("delat material"); return; }
+    let lista = [];
+    try { lista = delaSortera((await db.collection("material").where("status", "==", "godkand").where("kurs", "==", kurs).get()).docs.map(delaRad)); }
+    catch (e) { host.innerHTML = `<div class="empty"><b>Kunde inte hämta materialet</b>${esc(e && e.message || "")}</div>`; return; }
+    const admin = delaAdmin();
+    host.innerHTML = Object.entries(DELA_TYPER).map(([typ, rubrik]) => {
+      const del = lista.filter(m => m.typ === typ);
+      return `<section class="dela-sek"><h2>${rubrik}</h2>${del.length
+        ? `<ul class="dela-lista">${del.map(m => delaRadHtml(m, admin)).join("")}</ul>`
+        : `<p class="s">Inget ännu. Har du något att dela?</p>`}</section>`;
+    }).join("");
+  })();
+}
+
+function viewDelaNy(forvald) {
+  view.innerHTML = `
+    ${delaCrumbs([{ t: "Lägg upp" }])}
+    <p class="eyebrow">Dela material</p>
+    <h1>Lägg upp material</h1>
+    <div id="delany"></div>`;
+  const rita = () => {
+    const h = document.getElementById("delany");
+    if (!h) { _kontoLyssnare = null; return; }
+    if (!inloggad()) {
+      h.innerHTML = `<p class="lede">Dela en sammanfattning eller en Anki-kortlek med kursen. Det syns när det har granskats.</p>`
+        + kravInloggning("att lägga upp material");
+      kopplaInloggning();
+      return;
+    }
+    const namn = (KONTO.profil && KONTO.profil.namn) || (dstore.jag && dstore.jag.namn) || "";
+    h.innerHTML = `
+      <p class="lede">Ladda upp filen i din Google Drive, OneDrive eller Dropbox, dela den så att alla med länken kan se den,
+        och klistra in länken här. Det syns för alla när det har granskats.</p>
+      <form class="dela-form" id="delaform" autocomplete="off">
+        <label>Kurs<select name="kurs">${delaKurser().map(k => `<option value="${k.id}"${k.id === (forvald || aktivKursId()) ? " selected" : ""}>${esc(k.id.toUpperCase())} · ${esc(k.titel)}</option>`).join("")}</select></label>
+        <fieldset><legend>Typ</legend>
+          <label class="dela-val"><input type="radio" name="typ" value="sammanfattning" checked> Sammanfattning (PDF)</label>
+          <label class="dela-val"><input type="radio" name="typ" value="anki"> Anki-kortlek (.apkg)</label>
+        </fieldset>
+        <label>Titel<input name="titel" maxlength="100" required placeholder="t.ex. Modul 9 – Homeostas"></label>
+        <div class="dela-tva">
+          <label>Termin<input name="termin" maxlength="6" required placeholder="t.ex. HT25"></label>
+          <label>Namn<input name="namn" maxlength="40" value="${esc(namn)}" placeholder="Lämna tomt för anonym"></label>
+        </div>
+        <label>Delningslänk<input name="lank" type="url" required placeholder="https://drive.google.com/…"></label>
+        <label>Kommentar till granskaren <span class="s">(valfritt)</span><textarea name="kommentar" maxlength="500" rows="3"></textarea></label>
+        <div class="dela-fel" id="delafel" role="alert"></div>
+        <button class="btn primary" type="submit">Skicka in</button>
+      </form>`;
+    document.getElementById("delaform").addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = e.target, fel = document.getElementById("delafel"), knapp = f.querySelector('button[type="submit"]');
+      const v = Object.fromEntries(new FormData(f).entries());
+      const termin = delaTermin(v.termin);
+      if (!String(v.titel || "").trim()) { fel.textContent = "Skriv en titel."; return; }
+      if (!termin) { fel.textContent = "Skriv terminen som HT eller VT följt av året, t.ex. HT25."; return; }
+      if (!delaGiltigLank(v.lank)) { fel.textContent = "Länken måste vara en https-länk till Google Drive, OneDrive/SharePoint eller Dropbox."; return; }
+      knapp.disabled = true; knapp.textContent = "Skickar…"; fel.textContent = "";
+      try {
+        const db = await delaDb();
+        if (!db) throw new Error("Ingen kontakt med databasen just nu.");
+        const mina = (await db.collection("material").where("uid", "==", SYNK.uid).get()).docs.map(delaRad);
+        if (mina.filter(m => m.status === "vantar").length >= DELA_MAX_VANTANDE)
+          throw new Error(`Du har redan ${DELA_MAX_VANTANDE} inskick som väntar på granskning. Vänta tills de är granskade.`);
+        await db.collection("material").add({
+          kurs: v.kurs, typ: v.typ === "anki" ? "anki" : "sammanfattning",
+          titel: String(v.titel).trim().slice(0, 100), termin,
+          namn: String(v.namn || "").trim().slice(0, 40), lank: String(v.lank).trim().slice(0, 500),
+          kommentar: String(v.kommentar || "").trim().slice(0, 500),
+          uid: SYNK.uid, status: "vantar", klient: Date.now(),
+          skapad: window.firebase && firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : Date.now()
+        });
+        h.innerHTML = `<div class="dela-klar"><b>Tack, det är inskickat!</b> Det syns för alla när det har granskats.
+          <div class="dela-knappar"><button class="btn" data-go="/dela/mina">Mina inskick</button><button class="btn" data-go="/dela">Till Dela material</button></div></div>`;
+      } catch (err) {
+        knapp.disabled = false; knapp.textContent = "Skicka in";
+        fel.textContent = (err && err.message) || "Det gick inte att skicka in.";
+      }
+    });
+  };
+  _kontoLyssnare = rita;
+  rita();
+}
+
+function viewDelaMina() {
+  view.innerHTML = `
+    ${delaCrumbs([{ t: "Mina inskick" }])}
+    <p class="eyebrow">Dela material</p>
+    <h1>Mina inskick</h1>
+    <div id="delamina"><p class="s">Hämtar…</p></div>`;
+  const rita = async () => {
+    const h = document.getElementById("delamina");
+    if (!h) { _kontoLyssnare = null; return; }
+    if (!inloggad()) { h.innerHTML = kravInloggning("dina inskick"); kopplaInloggning(); return; }
+    const db = await delaDb();
+    if (!db) { h.innerHTML = kravInloggning("dina inskick"); return; }
+    let lista = [];
+    try { lista = delaSortera((await db.collection("material").where("uid", "==", SYNK.uid).get()).docs.map(delaRad)); } catch (e) {}
+    const st = { vantar: ["Väntar på granskning", "accent"], godkand: ["Godkänd", "done"], avbojd: ["Avböjd", ""] };
+    h.innerHTML = !lista.length ? `<div class="empty"><b>Inga inskick ännu</b>Det du lägger upp visas här tills det är granskat.
+        <div class="dela-knappar"><button class="btn primary" data-go="/dela/ny">Lägg upp material</button></div></div>`
+      : `<ul class="dela-lista">${lista.map(m => `<li class="dela-rad">
+        <div class="dela-radtext"><b>${esc(m.titel)}</b><span>${esc((m.kurs || "").toUpperCase())} · ${esc(DELA_TYPER[m.typ] ? (m.typ === "anki" ? "Anki" : "PDF") : "")} · ${esc(m.termin || "")}${m.status === "avbojd" && m.orsak ? ` · Orsak: ${esc(m.orsak)}` : ""}</span></div>
+        <span class="chip ${(st[m.status] || ["", ""])[1]}">${(st[m.status] || [m.status])[0]}</span>
+        ${m.status === "vantar" ? `<button class="dela-lank" data-delaangra="${esc(m.id)}">Dra tillbaka</button>` : ""}
+      </li>`).join("")}</ul>`;
+  };
+  _kontoLyssnare = rita;
+  rita();
+}
+
+function viewDelaGranska() {
+  view.innerHTML = `
+    ${delaCrumbs([{ t: "Granska" }])}
+    <p class="eyebrow">Dela material · admin</p>
+    <h1>Granska</h1>
+    <div id="delagr"><p class="s">Hämtar…</p></div>`;
+  const rita = async () => {
+    const h = document.getElementById("delagr");
+    if (!h) { _kontoLyssnare = null; return; }
+    if (!inloggad()) { h.innerHTML = kravInloggning("granskningen"); kopplaInloggning(); return; }
+    if (!delaAdmin()) { h.innerHTML = `<div class="empty"><b>Bara för admin</b>Den här sidan är till för den som granskar materialet.</div>`; return; }
+    const db = await delaDb();
+    if (!db) { h.innerHTML = kravInloggning("granskningen"); return; }
+    let vantar = [], rapporter = [];
+    try { vantar = delaSortera((await db.collection("material").where("status", "==", "vantar").get()).docs.map(delaRad)).reverse(); } catch (e) {}
+    try { rapporter = delaSortera((await db.collection("materialrapport").get()).docs.map(delaRad)); } catch (e) {}
+    h.innerHTML = `
+      <section class="dela-sek"><h2>Väntar på granskning (${vantar.length})</h2>
+      ${!vantar.length ? `<p class="s">Inget att granska just nu.</p>` : vantar.map(m => `
+        <div class="dela-granska" data-id="${esc(m.id)}">
+          <div class="dela-radtext"><b>${esc(m.titel)}</b>
+            <span>${esc((m.kurs || "").toUpperCase())} · ${m.typ === "anki" ? "Anki-kortlek" : "Sammanfattning"} · ${esc(m.termin || "")} · ${m.namn ? esc(m.namn) : "Anonym"}</span>
+            ${m.kommentar ? `<span class="dela-kommentar">”${esc(m.kommentar)}”</span>` : ""}
+          </div>
+          <div class="dela-knappar">
+            <a class="btn" href="${esc(m.lank)}" target="_blank" rel="noopener noreferrer">Öppna länken</a>
+            <button class="btn primary" data-delagodkann="${esc(m.id)}">Godkänn</button>
+            <input class="dela-orsak" placeholder="Orsak (valfritt)" maxlength="200" data-orsak="${esc(m.id)}">
+            <button class="btn" data-delaavboj="${esc(m.id)}">Avböj</button>
+          </div>
+        </div>`).join("")}</section>
+      <section class="dela-sek"><h2>Rapporter (${rapporter.length})</h2>
+      ${!rapporter.length ? `<p class="s">Inga rapporter.</p>` : `<ul class="dela-lista">${rapporter.map(r => `<li class="dela-rad">
+        <div class="dela-radtext"><b>${esc(r.titel || r.materialId)}</b><span>${esc(r.orsak || "Ingen orsak angiven")}</span></div>
+        <button class="btn" data-delatabort="${esc(r.materialId)}" data-rapport="${esc(r.id)}">Ta bort materialet</button>
+        <button class="dela-lank" data-delaavfarda="${esc(r.id)}">Avfärda</button>
+      </li>`).join("")}</ul>`}</section>
+      <p class="s">Godkänt material tar du bort direkt i kurslistan.</p>`;
+  };
+  _kontoLyssnare = rita;
+  rita();
+}
+
+/* ---------- knappar ---------- */
+document.addEventListener("click", async e => {
+  const t = e.target.closest && e.target.closest("[data-delagodkann],[data-delaavboj],[data-delatabort],[data-delarapport],[data-delarapportskicka],[data-delaangra],[data-delaavfarda]");
+  if (!t) return;
+  const db = await delaDb();
+  if (!db) return;
+  const ref = id => db.collection("material").doc(id);
+  const nu = { granskad: Date.now() };
+  try {
+    if (t.dataset.delagodkann) { t.disabled = true; await ref(t.dataset.delagodkann).update({ status: "godkand", ...nu }); }
+    else if (t.dataset.delaavboj) {
+      const id = t.dataset.delaavboj, inp = document.querySelector(`[data-orsak="${id}"]`);
+      t.disabled = true; await ref(id).update({ status: "avbojd", orsak: String((inp && inp.value) || "").trim().slice(0, 200), ...nu });
+    }
+    else if (t.dataset.delatabort) {
+      if (!(await bekrafta("Ta bort materialet? Det försvinner för alla och går inte att ångra.", "Ta bort", true))) return;
+      await ref(t.dataset.delatabort).delete();
+      if (t.dataset.rapport) await db.collection("materialrapport").doc(t.dataset.rapport).delete().catch(() => {});
+    }
+    else if (t.dataset.delaavfarda) { await db.collection("materialrapport").doc(t.dataset.delaavfarda).delete(); }
+    else if (t.dataset.delaangra) {
+      if (!(await bekrafta("Dra tillbaka inskicket? Det tas bort och granskas inte.", "Dra tillbaka", true))) return;
+      await ref(t.dataset.delaangra).delete();
+    }
+    else if (t.dataset.delarapport) {
+      const li = t.closest(".dela-rad");
+      if (!li || li.nextElementSibling && li.nextElementSibling.classList.contains("dela-rapportform")) return;
+      li.insertAdjacentHTML("afterend", `<li class="dela-rapportform"><input maxlength="300" placeholder="Vad är fel? T.ex. trasig länk, fel kurs eller upphovsrätt">
+        <button class="btn" data-delarapportskicka="${esc(t.dataset.delarapport)}" data-titel="${esc(t.dataset.titel || "")}">Skicka</button></li>`);
+      const inp = li.nextElementSibling.querySelector("input"); if (inp) inp.focus();
+      return;
+    }
+    else if (t.dataset.delarapportskicka) {
+      const rad = t.closest(".dela-rapportform"), inp = rad && rad.querySelector("input");
+      t.disabled = true;
+      await db.collection("materialrapport").add({ materialId: t.dataset.delarapportskicka, titel: String(t.dataset.titel || "").slice(0, 100),
+        orsak: String((inp && inp.value) || "").trim().slice(0, 300), uid: SYNK.uid || "", klient: Date.now() });
+      if (rad) rad.innerHTML = `<span class="s">Tack, rapporten är skickad.</span>`;
+      return;
+    }
+  } catch (err) {
+    t.disabled = false;
+    const fel = document.createElement("span");
+    fel.className = "dela-fel"; fel.textContent = "Det gick inte: " + ((err && err.message) || err);
+    t.insertAdjacentElement("afterend", fel);
+    return;
+  }
+  render();
+});
+
 /* ---------- Om oss ---------- */
 const OM_IKON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.3c2.6.1 4.3 1.9 4.8 4.7"/></svg>`;
 const OM_LI = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>`;
@@ -12346,7 +12709,7 @@ function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--
 
 /* =====================================================================
    VERY SHORT ANSWER i träningsquizen (lärandemål och submodulernas slutquiz)
-   Frågor vars svar är ett eller två ord skrivs i stället för att väljas.
+   Frågor vars svar är ett till fyra ord skrivs i stället för att väljas.
    Rättas lokalt (ingen AI): normaliserad text mot godtagna svar, med
    tolerans för små stavfel men aldrig mot ett av felalternativen.
    Fel 1 → ledtråd 1, fel 2 → ledtråd 2, fel 3 → svaret visas.
@@ -12500,7 +12863,7 @@ function vsaKort(card, f, qi, tot, besvarad) {
     <div class="qnum">Fråga ${qi + 1} av ${tot} <span class="vsa-typ">Skriv svaret</span></div>
     <div class="qtext">${esc(v.q)}</div>
     <form class="vsa-rad" autocomplete="off">
-      <input type="text" class="vsa-in" aria-label="Ditt svar" placeholder="Ett eller två ord" autocapitalize="off" spellcheck="false">
+      <input type="text" class="vsa-in" aria-label="Ditt svar" placeholder="${v.k ? "Några ord" : "Ett eller två ord"}" autocapitalize="off" spellcheck="false">
       <button class="btn primary" type="submit">Svara</button>
     </form>
     <div class="vsa-lage" aria-live="polite"></div>
@@ -34422,6 +34785,7 @@ function render() {
   }
   if (r.name !== "chatt") chattSluta();
   if (r.name === "historik") viewHistorik();
+  else if (r.name === "dela") viewDela(r.del);
   else if (r.name === "om") viewOmOss();
   else if (r.name === "installningar") viewInstallningar();
   else if (r.name === "pass") viewPass();
@@ -40639,7 +41003,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261220-0100";
+const BYGGID = "20261220-0200";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43612,6 +43976,7 @@ function dzSidomeny() {
       ${knapp("/", DZ_IKON.oversikt, "Översikt", "", nu("/"))}
       ${k ? knapp("/kurs/" + k.id, DZ_IKON.kurs, k.titel, "", kursAktiv) : ""}
       ${knapp("/tenta", DZ_IKON.tenta, "Tentasimulator", "", nu("/tenta"))}
+      ${knapp("/dela", DELA_IKON, "Dela material", delaAdmin() && DELA.vantar ? `<span class="dz-badge">${DELA.vantar}</span>` : "", nu("/dela"))}
       ${knapp("/felbank", DZ_IKON.felbank, "Felbank", fel ? `<span class="dz-badge">${fel}</span>` : "", nu("/felbank"))}
       ${knapp("/kalender", DZ_IKON.kalender, "Kalender", "", nu("/kalender"))}
       ${knapp("/chatt", DZ_IKON.chatt, "Chatt & Duell", olasta ? `<span class="dz-prick" aria-label="Olästa"></span>` : "",
@@ -43906,7 +44271,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261220-0100";
+const FS_BYGG = "20261220-0200";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
