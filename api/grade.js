@@ -255,7 +255,20 @@ async function anropaClaude(fragor, nyckel, enkel, timeoutMs) {
     return { status: "natverk", fel: String(e && e.message || e) };
   } finally { clearTimeout(timer); }
 }
+/* En hel tenta delas i bitar om högst 5 frågor som rättas samtidigt: ett stort anrop
+   med punktvis bedömning hann inte klart på 20 s, fem små gör det på några sekunder. */
+const CLAUDE_BIT = 5;
 async function rattaClaude(fragor, nyckel, slut) {
+  if (fragor.length <= CLAUDE_BIT) return rattaClaudeDel(fragor, nyckel, slut);
+  const bitar = [];
+  for (let i = 0; i < fragor.length; i += CLAUDE_BIT) bitar.push(fragor.slice(i, i + CLAUDE_BIT));
+  const svar = await Promise.all(bitar.map(b => rattaClaudeDel(b, nyckel, slut)));
+  const forlopp = svar.flatMap(x => x.forlopp || []);
+  const misslyckade = svar.filter(x => !x.resultat);
+  if (misslyckade.length) return { fel: misslyckade.flatMap(x => x.fel || []), forlopp };
+  return { resultat: svar.flatMap(x => x.resultat), modell: CLAUDE_MODELL, forlopp };
+}
+async function rattaClaudeDel(fragor, nyckel, slut) {
   const forlopp = [];
   let enkel = false;
   for (let forsok = 0; forsok < 2; forsok++) {
