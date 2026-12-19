@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261217-1800">
+<meta name="bygg" content="20261219-2300">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -40611,7 +40611,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261217-1800";
+const BYGGID = "20261219-2300";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43878,7 +43878,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261217-1800";
+const FS_BYGG = "20261219-2300";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
@@ -43974,7 +43974,7 @@ async function fsServerBedom(q, svar) {
   let r, j = null;
   try {
     r = await fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
-      body: JSON.stringify({ questions: [{ id: "1", question: q.q, studentAnswer: svar, rubric, maxScore: q.p.length }] }) });
+      body: JSON.stringify({ snabb: true, questions: [{ id: "1", question: q.q, studentAnswer: svar, rubric, maxScore: q.p.length }] }) });
     try { j = await r.json(); } catch (e) { j = null; }
   } catch (e) {
     throw { message: e && e.name === "AbortError" ? "bedömningen tog för lång tid" : "servern gick inte att nå" };

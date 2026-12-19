@@ -25,8 +25,15 @@ const MODELLER = [
   "gemini-3.1-flash-lite",
   "gemma-4-31b-it"            // sista reserv
 ];
+/* Skrivträningen (snabbläget) börjar med 3.6 Flash: en fråga i taget behöver inte
+   den största modellen, och 3.8 Flash har varit långsam att svara. */
+const MODELLER_SNABB = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it"];
 const API_BAS = process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com/v1beta";
 const FORSOK_TIMEOUT_MS = 15000;   // en hel tenta ska hinna skrivas klart
+/* Skrivträningen (en fråga i taget, body.snabb) väntar kortare på Gemini:
+   8 s per modell och högst 9 s totalt innan Claude tar över. */
+const SNABB_FORSOK_MS = 8000;
+const SNABB_GEMINI_MS = 9000;
 const TOTAL_BUDGET_MS = 55000;   // Vercel-funktionen får 60 s (vercel.json)
 const STANDARD_URSPRUNG = ["https://ybgdon7.github.io"];
 
@@ -34,8 +41,19 @@ const STANDARD_URSPRUNG = ["https://ybgdon7.github.io"];
 const CLAUDE_MODELL = process.env.CLAUDE_MODELL || "claude-haiku-5-5";
 const CLAUDE_URL = process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com/v1/messages";
 const CLAUDE_VERSION = "2026-10-21";
-const CLAUDE_TIMEOUT_MS = 25000;
-const CLAUDE_RESERV_MS = CLAUDE_TIMEOUT_MS + 1000;   // tid som sparas åt reserven när Gemini provas först
+const CLAUDE_TIMEOUT_MS = 20000;
+/* Tid som sparas åt reserven när Gemini provas först. Lagom stor för att Gemini ska
+   hinna med två modeller (2 × 15 s) innan Claude tar över: 55 − 21 = 34 s. */
+const CLAUDE_RESERV_MS = CLAUDE_TIMEOUT_MS + 1000;
+/* Claude bedömer först punkt för punkt och sätter poängen sist, så att poängen
+   stämmer med bedömningen (utan det kunde poäng och feedback säga emot varandra). */
+const CLAUDE_TILLAGG = `
+
+Arbeta så här för varje fråga, i den här ordningen i JSON-objektet:
+1. "bedomning": gå kort igenom facits punkter en i taget och skriv för varje punkt om den finns i svaret (rätt / delvis / saknas / fel) och hur många poäng den ger.
+2. "feedback" och "missing" enligt reglerna ovan.
+3. "score": summan av punkterna i "bedomning". Poängen måste stämma med bedömningen och feedbacken: säger du att svaret är fel eller saknar något får det inte full poäng.
+Objekten ska alltså ha fälten {"id","bedomning","feedback","missing","score","maxScore"}.`;
 
 /* gränser mot missbruk av gratiskvoten */
 const MAX_FRAGOR = 60;
@@ -181,9 +199,9 @@ function kropp(modell, fragor, medThinking) {
     generationConfig: gc
   };
 }
-async function anropa(modell, fragor, nyckel, medThinking) {
+async function anropa(modell, fragor, nyckel, medThinking, timeoutMs) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), FORSOK_TIMEOUT_MS);
+  const timer = setTimeout(() => ctl.abort(), timeoutMs || FORSOK_TIMEOUT_MS);
   try {
     const svar = await fetch(`${API_BAS}/models/${encodeURIComponent(modell)}:generateContent`, {
       method: "POST",
@@ -209,7 +227,7 @@ function claudeKropp(fragor, enkel) {
   const k = {
     model: CLAUDE_MODELL,
     max_tokens: 8192,
-    system: SYSTEM,
+    system: SYSTEM + CLAUDE_TILLAGG,
     messages: [{ role: "user", content: anvandarText(fragor) + "\n\nSvara ENDAST med JSON-arrayen, utan kodblock eller annan text." }]
   };
   /* Rättning mot facit behöver inget långt resonemang: snabbare och billigare utan */
@@ -263,14 +281,15 @@ async function ratta(fragor, nyckel, logg, opt) {
   opt = opt || {};
   const slut = opt.slut || (Date.now() + TOTAL_BUDGET_MS);
   const reserv = opt.reservMs || 0;
+  const forsokMs = opt.forsokMs || FORSOK_TIMEOUT_MS;
   const kvar = () => slut - Date.now() - reserv;
   const spar = [], forlopp = [];
-  for (const modell of MODELLER) {
+  for (const modell of (opt.modeller || MODELLER)) {
     let medThinking = true, omforsok = 0;
     while (true) {
-      if (kvar() < FORSOK_TIMEOUT_MS + 300) { spar.push(`${modell}: tiden slut`); return { fel: spar, forlopp }; }
+      if (kvar() < forsokMs + 300) { spar.push(`${modell}: tiden slut`); return { fel: spar, forlopp }; }
       const t0 = Date.now();
-      const r = await anropa(modell, fragor, nyckel, medThinking);
+      const r = await anropa(modell, fragor, nyckel, medThinking, forsokMs);
       forlopp.push({ modell, status: r.status, ms: Date.now() - t0, fel: r.status === 200 ? undefined : String(r.fel || "").slice(0, 160) });
       if (logg) logg(modell, r.status);
       if (r.status === 200) {
@@ -282,7 +301,7 @@ async function ratta(fragor, nyckel, logg, opt) {
       /* En modell som inte svarat på 15 s är överbelastad: nästa modell direkt i stället
          för att vänta 15 s till. 503 kommer snabbt och får en ny chans efter en kort paus. */
       const tillfalligt = r.status === 503 || r.status === 500 || r.status === 502 || r.status === 504 || r.status === "natverk";
-      if (tillfalligt && omforsok < 1 && kvar() > FORSOK_TIMEOUT_MS + 2000) {
+      if (tillfalligt && omforsok < 1 && kvar() > forsokMs + 2000) {
         omforsok++;
         await vanta(jitter());
         continue;
@@ -296,7 +315,8 @@ async function ratta(fragor, nyckel, logg, opt) {
 
 /* Gemini först (gratis); Claude bara om hela Gemini-kedjan misslyckas.
    Varje rättning börjar om med Gemini, så Gemini tar över igen när kvoten är tillbaka. */
-async function rattaAlla(fragor, geminiNyckel, claudeNyckel) {
+async function rattaAlla(fragor, geminiNyckel, claudeNyckel, opt) {
+  opt = opt || {};
   const slut = Date.now() + TOTAL_BUDGET_MS;
   const claudeForst = !!claudeNyckel && (/^(claude|haiku|sonnet|anthropic)$/i.test(String(process.env.RATT_FORST || "").trim()) || !geminiNyckel);
   const fel = [], forlopp = [];
@@ -307,7 +327,11 @@ async function rattaAlla(fragor, geminiNyckel, claudeNyckel) {
     samla(c);
   }
   if (geminiNyckel) {
-    const g = await ratta(fragor, geminiNyckel, null, { slut, reservMs: claudeNyckel && !claudeForst ? CLAUDE_RESERV_MS : 0 });
+    const reservMs = claudeNyckel && !claudeForst ? CLAUDE_RESERV_MS : 0;
+    /* snabbläget: Gemini får bara ett kort fönster när Claude finns som reserv */
+    const g = await ratta(fragor, geminiNyckel, null, opt.snabb && reservMs
+      ? { slut: Math.min(slut, Date.now() + SNABB_GEMINI_MS + reservMs), reservMs, forsokMs: SNABB_FORSOK_MS, modeller: MODELLER_SNABB }
+      : { slut, reservMs, modeller: opt.snabb ? MODELLER_SNABB : MODELLER });
     if (g.resultat) return { ...g, forlopp: forlopp.concat(g.forlopp) };
     samla(g);
   }
@@ -350,7 +374,7 @@ async function handler(req, res) {
   const v = validera(body);
   if (v.fel) return skicka(400, { error: v.fel });
 
-  const r = await rattaAlla(v.fragor, nyckel, claudeNyckel);
+  const r = await rattaAlla(v.fragor, nyckel, claudeNyckel, { snabb: !!(body && body.snabb === true) });
   if (r.resultat) return skicka(200, { results: r.resultat, model: r.modell, attempts: r.forlopp });
   return skicka(503, { error: "AI-rättningen är tillfälligt överbelastad. Försök igen om en stund.", details: r.fel, attempts: r.forlopp });
 }
