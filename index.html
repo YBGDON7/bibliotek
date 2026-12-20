@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261220-0200">
+<meta name="bygg" content="20261220-1200">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -11972,6 +11972,28 @@ function delaGiltigLank(s) {
   return ["drive.google.com", "docs.google.com", "onedrive.live.com", "1drv.ms", "dropbox.com", "www.dropbox.com"].includes(h)
     || /(^|\.)sharepoint\.com$/.test(h);
 }
+/* Drive- och Dropbox-länkar görs om till direkt nedladdning, så att filen laddas ner
+   på en gång (och kan öppnas i Anki med ett tryck) i stället för att visa en förhandsvisning. */
+function delaNerLank(s) {
+  let u; try { u = new URL(String(s || "").trim()); } catch (e) { return s; }
+  const h = u.hostname.toLowerCase();
+  if (h === "drive.google.com") {
+    const m = u.pathname.match(/^\/file\/d\/([\w-]+)/);
+    const id = m ? m[1] : (/^\/(open|uc)$/.test(u.pathname) ? u.searchParams.get("id") : null);
+    if (id) return "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(id);
+    return u.href;
+  }
+  if (h === "docs.google.com") {
+    const m = u.pathname.match(/^\/(document|presentation|spreadsheets)\/d\/([\w-]+)/);
+    if (m) return `https://docs.google.com/${m[1]}/d/${m[2]}/export?format=${m[1] === "spreadsheets" ? "xlsx" : "pdf"}`;
+    return u.href;
+  }
+  if (h === "dropbox.com" || h === "www.dropbox.com") {
+    u.searchParams.set("dl", "1");
+    return u.href;
+  }
+  return u.href;
+}
 function delaTermin(s) {
   const m = String(s || "").trim().toUpperCase().replace(/\s+/g, "").match(/^(HT|VT)(20)?(\d{2})$/);
   return m ? m[1] + m[3] : "";
@@ -12049,7 +12071,7 @@ function delaRadHtml(m, admin) {
   return `<li class="dela-rad">
     <div class="dela-radtext"><b>${esc(m.titel || "Utan titel")}</b><span>${meta}</span></div>
     <span class="chip">${m.typ === "anki" ? "Anki" : "PDF"}</span>
-    <a class="btn primary dela-ladda" href="${esc(m.lank)}" target="_blank" rel="noopener noreferrer">Ladda ner</a>
+    <a class="btn primary dela-ladda" href="${esc(delaNerLank(m.lank))}" target="_blank" rel="noopener noreferrer">Ladda ner</a>
     ${admin ? `<button class="dela-lank" data-delatabort="${esc(m.id)}">Ta bort</button>`
       : `<button class="dela-lank" data-delarapport="${esc(m.id)}" data-titel="${esc(m.titel || "")}">Rapportera</button>`}
   </li>`;
@@ -41003,7 +41025,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261220-0200";
+const BYGGID = "20261220-1200";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -44271,7 +44293,7 @@ function viewKurs(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261220-0200";
+const FS_BYGG = "20261220-1200";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
