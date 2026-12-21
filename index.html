@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261221-2200">
+<meta name="bygg" content="20261221-2230">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -2820,6 +2820,9 @@ button.rd-stat:hover{border-color:var(--line-strong)}
 .rd-vknapp.primar{background:var(--accent); border-color:var(--accent); color:#fff}
 .rd-vknapp.primar:hover{filter:brightness(1.12); color:#fff}
 .rd-vknapp.bred{width:100%}
+.rd-momentrub{margin:4px 2px 12px}
+.rd-modgrid + .rd-momentrub{margin-top:28px}
+.rd-momentrub span{font-weight:600; letter-spacing:.04em; text-transform:none}
 .rd-modgrid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px}
 .rd-modruta{display:flex; flex-direction:column; text-align:left; padding:22px 22px 20px; border-radius:16px; border:1px solid var(--line);
   background:var(--surface); box-shadow:var(--shadow); cursor:pointer; font:inherit; color:var(--ink); min-height:150px; min-width:0}
@@ -41617,7 +41620,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261221-2200";
+const BYGGID = "20261221-2230";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -44989,7 +44992,7 @@ function viewKurs(k) {
   const ref = dzSenasteRef();
   const aktivMod = ref && ref.kurs === k ? ref.modul : null;
   const ton = rdModTon(k);
-  const mods = k.moduler.map(m => {
+  const modHtml = m => {
     const ns = subs(m).length, nm = malIModul(m).length;
     const klar = klaraIModul(m);
     const full = nm > 0 && klar === nm;
@@ -45003,7 +45006,7 @@ function viewKurs(k) {
         <span class="rd-bar"><i style="width:${pct(klar, nm)}%"></i></span>`
           : `<span class="rd-modfot"><span>${ns ? `${ns} submoduler · inga lärandemål ännu` : "Inga submoduler inlagda ännu"}</span></span>`}
       </button>`;
-  }).join("");
+  };
   const namn = { "/pass": "Dagens pass", "/laget": "Studieplan" };
   const ikon = { "/pass": RD_IKON.spela, "/tenta": DZ_IKON.tenta, "/felbank": RD_IKON.felbank, "/laget": RD_IKON.kal };
   const ordning = ["/pass", "/tenta", "/felbank", "/laget"];
@@ -45028,7 +45031,18 @@ function viewKurs(k) {
     <div class="rd-verktyg">${knappar}</div>
     <div class="rd-sektionsrad"><h2 class="rd-sektion">Moduler</h2>
       <button class="rd-lank" data-rdsok><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Sök</button></div>
-    <div class="rd-modgrid">${mods}</div>`;
+    ${rdModulerPerMoment(k, modHtml)}`;
+}
+/* Modulkorten grupperas per moment när kursen har moment (BV5: 1–8 och 9–12). */
+function rdModulerPerMoment(k, modHtml) {
+  const mm = typeof KURS_MOMENT !== "undefined" ? KURS_MOMENT[k.id] : null;
+  if (!mm) return `<div class="rd-modgrid">${k.moduler.map(modHtml).join("")}</div>`;
+  const utan = k.moduler.filter(m => !mm.some(x => m.nr >= x.fran && m.nr <= x.till));
+  return mm.map(x => {
+    const ms = k.moduler.filter(m => m.nr >= x.fran && m.nr <= x.till);
+    return ms.length ? `<p class="rd-terminrub rd-momentrub">${esc(x.namn)}<span> · modul ${x.fran}–${x.till}</span></p>
+      <div class="rd-modgrid">${ms.map(modHtml).join("")}</div>` : "";
+  }).join("") + (utan.length ? `<div class="rd-modgrid" style="margin-top:18px">${utan.map(modHtml).join("")}</div>` : "");
 }
 document.addEventListener("click", e => {
   if (!e.target.closest || !e.target.closest("[data-rdsok]")) return;
@@ -45638,7 +45652,7 @@ function viewKurs_v1(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261221-2200";
+const FS_BYGG = "20261221-2230";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
