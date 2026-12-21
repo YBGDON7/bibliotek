@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261221-2230">
+<meta name="bygg" content="20261221-2300">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1417,19 +1417,41 @@ span.matchruta{cursor:default}
 .om-ingress{max-width:62ch}
 .om-ingress p{font-size:17px; line-height:1.6; color:var(--ink-2); margin:0 0 14px}
 .om-ingress p:first-child{font-size:19px; color:var(--ink)}
-.om-rub{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin:30px 0 12px}
-.om-team{display:flex; flex-direction:column; gap:10px; max-width:520px}
-.om-person{display:flex; align-items:center; gap:12px; padding:14px 16px; border:1px solid var(--line); border-radius:var(--r);
-  background:var(--surface); color:var(--ink); text-decoration:none; transition:border-color .15s, background .15s}
-.om-person:hover{border-color:var(--accent); background:var(--accent-soft)}
-.om-person:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-.om-av{flex:none; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px;
-  background:var(--accent-soft); color:var(--accent-ink); letter-spacing:.02em}
-.om-namn{display:flex; flex-direction:column; min-width:0; flex:1}
-.om-namn b{font-size:16px}
-.om-namn small{font-size:13px; color:var(--ink-3)}
-.om-li{flex:none; display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:var(--accent-ink)}
+.om-rub{font-family:var(--body); font-weight:700; font-size:11.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); margin:34px 0 14px}
+.om-grupp{display:flex; justify-content:center; margin:8px 0 4px}
+.om-grupp svg{width:min(260px, 64vw); height:auto; overflow:visible}
+.om-fig{cursor:pointer; fill:color-mix(in srgb, var(--accent) 28%, var(--surface)); transition:fill .2s, transform .2s; transform-origin:center; transform-box:fill-box}
+.om-fig:hover{fill:color-mix(in srgb, var(--accent) 55%, var(--surface))}
+.om-fig.pa{fill:var(--accent)}
+.om-fig:focus-visible{outline:none; fill:color-mix(in srgb, var(--accent) 70%, var(--surface))}
+.om-fignamn{display:flex; justify-content:center; gap:10px; margin:6px 0 0}
+.om-fignamn button{background:none; border:0; padding:4px 8px; font:inherit; font-size:13px; font-weight:600; color:var(--ink-3); cursor:pointer; border-radius:8px}
+.om-fignamn button.pa{color:var(--accent-ink); background:var(--accent-soft)}
+.om-karusellram{position:relative; margin-top:14px}
+.om-karusell{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:6px calc(50% - min(200px, 41%)) 14px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.om-karusell::-webkit-scrollbar{display:none}
+.om-kort{flex:0 0 min(400px, 82%); scroll-snap-align:center; display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px;
+  padding:28px 22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow);
+  opacity:.55; transform:scale(.94); transition:opacity .25s, transform .25s}
+.om-kort.pa{opacity:1; transform:none}
+.om-kortfigur{width:84px; height:84px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
+.om-kortfigur svg{width:54px; height:54px}
+.om-kort b{font-family:var(--serif, inherit); font-size:26px; font-weight:500; line-height:1.15}
+.om-kort small{font-size:13.5px; color:var(--ink-2); margin-top:-4px}
+.om-li{display:inline-flex; align-items:center; gap:8px; margin-top:8px; padding:10px 18px; border-radius:9px; background:var(--accent); color:#fff;
+  font-size:14px; font-weight:700; text-decoration:none}
+.om-li:hover{filter:brightness(1.12)}
 .om-li svg{width:16px; height:16px}
+.om-pil{position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:99px; border:1px solid var(--line-strong);
+  background:var(--surface); color:var(--ink); display:grid; place-items:center; cursor:pointer; box-shadow:var(--shadow); z-index:2}
+.om-pil svg{width:18px; height:18px}
+.om-pil.vanster{left:0} .om-pil.hoger{right:0}
+.om-pil:disabled{opacity:.35; cursor:default}
+.om-prickar{display:flex; justify-content:center; gap:8px; margin-top:4px}
+.om-prickar button{width:8px; height:8px; border-radius:99px; border:0; padding:0; background:var(--line-strong); cursor:pointer; transition:width .2s, background .2s}
+.om-prickar button.pa{width:22px; background:var(--accent)}
+@media (max-width:600px){ .om-pil{display:none} }
 </style>
 
 <div class="startskarm" id="startskarm" role="dialog" aria-modal="true" aria-labelledby="startnamn">
@@ -12804,12 +12826,14 @@ document.addEventListener("click", async e => {
 });
 
 /* ---------- Om oss ---------- */
-const OM_IKON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.3 6-5.3s5.4 2 6 5.3"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.3c2.6.1 4.3 1.9 4.8 4.7"/></svg>`;
+const OM_IKON = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="12" cy="7.3" r="3.1"/><circle cx="5.7" cy="9.5" r="2.15"/><circle cx="18.3" cy="9.5" r="2.15"/><path d="M6.9 13.2c-1.9 0-3.9.7-3.9 2.8v2.5c0 .5.4.9.9.9h2.5v-3.6c0-1 .2-1.9.5-2.6z"/><path d="M17.1 13.2c1.9 0 3.9.7 3.9 2.8v2.5c0 .5-.4.9-.9.9h-2.5v-3.6c0-1-.2-1.9-.5-2.6z"/><path d="M12 11.7c-3.3 0-5 2-5 4.5v3.6c0 .6.5 1 1 1h8c.6 0 1-.4 1-1v-3.6c0-2.5-1.7-4.5-5-4.5z"/></svg>`;
+const OM_PERSON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.2" r="4"/><path d="M12 12.6c-4.3 0-6.6 2.6-6.6 5.9v1.9c0 .7.6 1.3 1.3 1.3h10.6c.7 0 1.3-.6 1.3-1.3v-1.9c0-3.3-2.3-5.9-6.6-5.9z"/></svg>`;
 const OM_LI = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>`;
+/* Ordning som i gruppbilden: Shu-Che till vänster, YBG i mitten, Laziar till höger */
 const OM_TEAM = [
-  { namn: "YBG", init: "YBG", url: "https://www.linkedin.com/in/osei-k-ampomah-9b25b82a5/" },
-  { namn: "Laziar Osman", init: "LO", url: "https://www.linkedin.com/in/laziar-osman-bb44a4382/" },
-  { namn: "Shu-Che Yu", init: "SY", url: "https://www.linkedin.com/in/shu-che-yu-668842285/" }
+  { namn: "Shu-Che Yu", url: "https://www.linkedin.com/in/shu-che-yu-668842285/" },
+  { namn: "YBG", url: "https://www.linkedin.com/in/osei-k-ampomah-9b25b82a5/" },
+  { namn: "Laziar Osman", url: "https://www.linkedin.com/in/laziar-osman-bb44a4382/" }
 ];
 function viewOmOss() {
   view.innerHTML = `
@@ -12823,14 +12847,74 @@ function viewOmOss() {
       <p>Har du frågor eller funderingar är du välkommen att kontakta oss på LinkedIn.</p>
     </div>
     <p class="om-rub">Kontakta oss</p>
-    <div class="om-team">${OM_TEAM.map(p => `
-      <a class="om-person" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.namn)} på LinkedIn (öppnas i ny flik)">
-        <span class="om-av" aria-hidden="true">${esc(p.init)}</span>
-        <span class="om-namn"><b>${esc(p.namn)}</b><small>Läkarstudent, termin 3</small></span>
-        <span class="om-li">${OM_LI}LinkedIn</span>
-      </a>`).join("")}
-    </div>`;
+    <div class="om-grupp">
+      <svg viewBox="0 0 240 150" role="group" aria-label="Välj person">
+        <g class="om-fig" data-omfig="0" tabindex="0" role="button" aria-label="Shu-Che Yu"><circle cx="50" cy="56" r="22"/><path d="M62 92c-17 0-38 6-38 27v20c0 5 4 9 9 9h26v-36c0-8 1-14 3-20z"/></g>
+        <g class="om-fig" data-omfig="2" tabindex="0" role="button" aria-label="Laziar Osman"><circle cx="190" cy="56" r="22"/><path d="M178 92c17 0 38 6 38 27v20c0 5-4 9-9 9h-26v-36c0-8-1-14-3-20z"/></g>
+        <g class="om-fig" data-omfig="1" tabindex="0" role="button" aria-label="YBG"><circle cx="120" cy="36" r="30"/><path d="M120 80c-31 0-47 18-47 42v20c0 5 4 9 9 9h76c5 0 9-4 9-9v-20c0-24-16-42-47-42z"/></g>
+      </svg>
+    </div>
+    <div class="om-fignamn">${OM_TEAM.map((p, i) => `<button data-omfig="${i}">${esc(p.namn)}</button>`).join("")}</div>
+    <div class="om-karusellram">
+      <button class="om-pil vanster" data-ompil="-1" aria-label="Föregående">${RD_IKON.hoger.replace("m9 5 7 7-7 7", "m15 5-7 7 7 7")}</button>
+      <div class="om-karusell" id="omkarusell" aria-label="Vi bakom biblioteket">${OM_TEAM.map((p, i) => `
+        <div class="om-kort" data-omkort="${i}">
+          <span class="om-kortfigur">${OM_PERSON}</span>
+          <b>${esc(p.namn)}</b>
+          <small>Läkarstudent, termin 3</small>
+          <a class="om-li" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.namn)} på LinkedIn (öppnas i ny flik)">${OM_LI}LinkedIn</a>
+        </div>`).join("")}</div>
+      <button class="om-pil hoger" data-ompil="1" aria-label="Nästa">${RD_IKON.hoger}</button>
+    </div>
+    <div class="om-prickar">${OM_TEAM.map((p, i) => `<button data-omfig="${i}" aria-label="${esc(p.namn)}"></button>`).join("")}</div>`;
+  omKarusellStarta();
 }
+/* Karusellen: börjar på YBG i mitten; figuren, namnet och pricken följer med när man scrollar. */
+function omMarkera(i) {
+  document.querySelectorAll("[data-omfig]").forEach(el => el.classList.toggle("pa", Number(el.dataset.omfig) === i));
+  document.querySelectorAll("[data-omkort]").forEach(el => el.classList.toggle("pa", Number(el.dataset.omkort) === i));
+  const v = document.querySelector('[data-ompil="-1"]'), h = document.querySelector('[data-ompil="1"]');
+  if (v) v.disabled = i <= 0;
+  if (h) h.disabled = i >= OM_TEAM.length - 1;
+}
+function omGaTill(i, mjukt) {
+  const k = document.getElementById("omkarusell");
+  const kort = k && k.querySelector(`[data-omkort="${i}"]`);
+  if (!kort) return;
+  k.scrollTo({ left: kort.offsetLeft - (k.clientWidth - kort.offsetWidth) / 2, behavior: mjukt ? "smooth" : "auto" });
+  omMarkera(i);
+}
+function omAktuell() {
+  const k = document.getElementById("omkarusell");
+  if (!k) return 1;
+  const mitt = k.scrollLeft + k.clientWidth / 2;
+  let bast = 0, avst = Infinity;
+  k.querySelectorAll("[data-omkort]").forEach(el => {
+    const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mitt);
+    if (d < avst) { avst = d; bast = Number(el.dataset.omkort); }
+  });
+  return bast;
+}
+function omKarusellStarta() {
+  const k = document.getElementById("omkarusell");
+  if (!k) return;
+  const s = k.style.scrollBehavior; k.style.scrollBehavior = "auto";
+  omGaTill(1, false);
+  k.style.scrollBehavior = s;
+  let t = null;
+  k.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => omMarkera(omAktuell()), 60); }, { passive: true });
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest) return;
+  const f = e.target.closest("[data-omfig]");
+  if (f && document.getElementById("omkarusell")) { omGaTill(Number(f.dataset.omfig), true); return; }
+  const p = e.target.closest("[data-ompil]");
+  if (p) omGaTill(Math.max(0, Math.min(OM_TEAM.length - 1, omAktuell() + Number(p.dataset.ompil))), true);
+});
+document.addEventListener("keydown", e => {
+  const f = e.target.closest && e.target.closest("g[data-omfig]");
+  if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); omGaTill(Number(f.dataset.omfig), true); }
+});
 
 function viewInstallningar() {
   const st = psStatus();
@@ -41620,7 +41704,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261221-2230";
+const BYGGID = "20261221-2300";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -45652,7 +45736,7 @@ function viewKurs_v1(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261221-2230";
+const FS_BYGG = "20261221-2300";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
