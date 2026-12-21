@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261221-2100">
+<meta name="bygg" content="20261221-2200">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -6259,6 +6259,14 @@ const KURSER = [KURS];
 /* Läkarprogrammet vid KI (utbildningsplan 2LA21): termin och högskolepoäng per kurs.
    Examensarbetet och de valbara kurserna är inte med. */
 const LP_PROGRAM = [{"id": "bv1", "kort": "BV1", "titel": "Basvetenskap 1", "namn": "Grundläggande basvetenskap, läkaryrket och lärande", "t": 1, "hp": "12"}, {"id": "bv2", "kort": "BV2", "titel": "Basvetenskap 2", "namn": "Cellbiologi, matsmältning och ämnesomsättning", "t": 1, "hp": "18"}, {"id": "bv3", "kort": "BV3", "titel": "Basvetenskap 3", "namn": "Anatomi, histologi och basal klinisk konsultation och undersökning", "t": 2, "hp": "18"}, {"id": "bv4", "kort": "BV4", "titel": "Basvetenskap 4", "namn": "Neurovetenskap, neurofarmakologi och endokrinologi", "t": 2, "hp": "12"}, {"id": "bv5", "kort": "BV5", "titel": "Basvetenskap 5", "namn": "Funktion och dysfunktion", "t": 3, "hp": "30"}, {"id": "bv6", "kort": "BV6", "titel": "Basvetenskap 6", "namn": "Mikrobiologi och infektionsimmunologi", "t": 4, "hp": "7,5"}, {"id": "md", "kort": "MD", "titel": "Medicinsk diagnostik med basvetenskaplig integrering", "namn": "", "t": 4, "hp": "22,5"}, {"id": "km1", "kort": "KM1", "titel": "Klinisk medicin 1", "namn": "Invärtesmedicinsk inriktning", "t": 5, "hp": "30"}, {"id": "km2", "kort": "KM2", "titel": "Klinisk medicin 2", "namn": "Invärtesmedicinsk fördjupning och breddning", "t": 6, "hp": "25,5"}, {"id": "mvt", "kort": "MVT", "titel": "Medicinsk vetenskaplig teori och metod", "namn": "", "t": 6, "hp": "4,5"}, {"id": "km3", "kort": "KM3", "titel": "Klinisk medicin 3", "namn": "Kirurgisk inriktning", "t": 7, "hp": "30"}, {"id": "km4", "kort": "KM4", "titel": "Klinisk medicin 4", "namn": "Neuro, sinnen och psyke", "t": 9, "hp": "30"}, {"id": "km5", "kort": "KM5", "titel": "Klinisk medicin 5", "namn": "Barn- och ungdomsmedicin", "t": 10, "hp": "15"}, {"id": "km6", "kort": "KM6", "titel": "Klinisk medicin 6", "namn": "Obstetrik och gynekologi", "t": 10, "hp": "9"}, {"id": "km7", "kort": "KM7", "titel": "Klinisk medicin 7", "namn": "Cancer och palliativ medicin", "t": 10, "hp": "6"}, {"id": "km8", "kort": "KM8", "titel": "Klinisk medicin 8", "namn": "Medicinsk handlingsförmåga", "t": 11, "hp": "12"}, {"id": "lvs", "kort": "LVS", "titel": "Läkarrollen i vård och samhälle", "namn": "", "t": 11, "hp": "3"}, {"id": "km9", "kort": "KM9", "titel": "Klinisk medicin 9", "namn": "Klinisk träning inför legitimation", "t": 12, "hp": "30"}];
+/* Modulindelning för kurser som ännu saknar lärandemål (moment 1 och 2). */
+const LP_MODULER = {
+  bv2: [
+    { nr: 1, titel: "Genetik", moment: 1 }, { nr: 2, titel: "Cellen", moment: 1 }, { nr: 3, titel: "Utvecklingsbiologi", moment: 1 },
+    { nr: 4, titel: "Näringsämnen och digestion", moment: 2 }, { nr: 5, titel: "Metabolism I", moment: 2 },
+    { nr: 6, titel: "Metabolism II", moment: 2 }, { nr: 7, titel: "Integrativ metabolism", moment: 2 }
+  ]
+};
 LP_PROGRAM.filter(p => p.id !== "bv4" && p.id !== "bv5").forEach(p =>
   KURSER.push({ id: p.id, kod: "", titel: p.titel, termin: "", moduler: [], utanMaterial: true }));
 
@@ -19450,6 +19458,9 @@ KURSER.forEach(k => {
   if (i < 0) return;
   const p = LP_PROGRAM[i];
   Object.assign(k, { kort: p.kort, namn: p.namn, terminNr: p.t, termin: "Termin " + p.t, hp: p.hp, ordning: i });
+  /* Kurser där modulerna är bestämda men lärandemål och material kommer senare */
+  const mods = LP_MODULER[k.id];
+  if (mods && !k.moduler.length) k.moduler = mods.map(x => ({ nr: x.nr, titel: x.titel, moment: x.moment, submoduler: [] }));
 });
 
 /* ---------- inbäddad modul ---------- */
@@ -25224,9 +25235,11 @@ function facitSumma(fragor) {
 function allaTentor() { return allaTentorRa().map(snyggaTenta); }
 /* Kurser som är uppdelade i moment: varje moment har sina moduler och sina tentor. */
 const KURS_MOMENT = {
-  bv5: [{ nr: 1, namn: "Moment 1", fran: 1, till: 8 }, { nr: 2, namn: "Moment 2", fran: 9, till: 12 }]
+  bv5: [{ nr: 1, namn: "Moment 1", fran: 1, till: 8 }, { nr: 2, namn: "Moment 2", fran: 9, till: 12 }],
+  bv2: [{ nr: 1, namn: "Moment 1", fran: 1, till: 3 }, { nr: 2, namn: "Moment 2", fran: 4, till: 7 }]
 };
-function kursMoment(kursId) { return KURS_MOMENT[kursId] || null; }
+/* Moment används först när kursen har lärandemål, eftersom tentorna sorteras till moment via målkopplingen. */
+function kursMoment(kursId) { const mm = KURS_MOMENT[kursId]; if (!mm) return null; try { return kursHarMaterial(kursById(kursId)) ? mm : null; } catch (e) { return mm; } }
 /* Vilket moment en tenta hör till: angivet för de inbyggda, annars efter vilka
    moduler frågorna är kopplade till (flest frågor avgör). */
 function tentaMoment(t) {
@@ -41604,7 +41617,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261221-2100";
+const BYGGID = "20261221-2200";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43115,6 +43128,19 @@ document.addEventListener("click", e => {
 /* Kort på startsidan för en kurs som ännu saknar kursmaterial. */
 
 
+/* Modulerna i en kurs som ännu saknar lärandemål, per moment. */
+function lpModulerHtml(k) {
+  if (!k || !k.moduler.length || kursHarMaterial(k)) return "";
+  const per = new Map();
+  k.moduler.forEach(m => { const x = m.moment || 0; if (!per.has(x)) per.set(x, []); per.get(x).push(m); });
+  return `<h2 class="rd-sektion" style="margin:30px 0 4px">Moduler</h2>
+    ${[...per.entries()].map(([mom, ms]) => `${mom ? `<p class="rd-terminrub">Moment ${mom}<span style="font-weight:600; letter-spacing:.04em; text-transform:none"> · modul ${ms[0].nr}–${ms[ms.length - 1].nr}</span></p>` : ""}
+      <div class="rd-lista">${ms.map(m => `<div class="rd-kursrad liten">
+        <span class="rd-kurskort">${String(m.nr).padStart(2, "0")}</span>
+        <span class="rd-kurstext"><b>${esc(m.titel)}</b><span>Lärandemål och material kommer</span></span>
+        <span class="rd-kommer">Kommer</span></div>`).join("")}</div>`).join("")}`;
+}
+
 /* Kursens sida när lärandemål och material inte lagts in ännu. */
 function viewKursTom(k) {
   const tentor = allaTentor().filter(t => tentaKursId(t) === k.id);
@@ -43128,6 +43154,7 @@ function viewKursTom(k) {
       fungerar redan – tentor du laddar upp här hör till ${esc(k.titel)}.</p>
     <div class="rule"></div>
     ${kursVerktygHtml(k)}
+    ${lpModulerHtml(k)}
     <div class="panel kurskommer" style="margin-top:22px">
       <h4>Kursmaterial kommer</h4>
       <p style="margin:0; font-size:14px; color:var(--ink-2)">När lärandemålen och föreläsningarna läggs in får kursen
@@ -44887,7 +44914,7 @@ function rdProgramRad(k) {
   let n = 0; try { n = TENTOR.concat(tstore.egna || []).filter(t => tentaKursId(t) === k.id).length; } catch (e) {}
   return `<button class="rd-kursrad liten" data-go="/kurs/${k.id}">
     <span class="rd-kurskort">${esc(k.kort || "")}</span>
-    <span class="rd-kurstext"><b>${esc(k.titel)}</b><span>${k.namn ? esc(k.namn) + "<i>·</i>" : ""}<span class="rd-nw">${esc(k.hp || "")} hp</span>${n ? `<i>·</i>${n} ${n === 1 ? "tenta" : "tentor"}` : ""}</span></span>
+    <span class="rd-kurstext"><b>${esc(k.titel)}</b><span>${k.namn ? esc(k.namn) + "<i>·</i>" : ""}<span class="rd-nw">${esc(k.hp || "")} hp</span>${k.moduler.length ? `<i>·</i>${k.moduler.length} moduler` : ""}${n ? `<i>·</i>${n} ${n === 1 ? "tenta" : "tentor"}` : ""}</span></span>
     <span class="rd-kommer">Kommer</span>
     <span class="rd-chev">${RD_IKON.hoger}</span>
   </button>`;
@@ -45611,7 +45638,7 @@ function viewKurs_v1(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12] };
-const FS_BYGG = "20261221-2100";
+const FS_BYGG = "20261221-2200";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
