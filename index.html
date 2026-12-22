@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261223-0400">
+<meta name="bygg" content="20261223-0700">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -432,7 +432,7 @@ button.ghost:hover{border-color:var(--accent); color:var(--ink-2)}
   font-size:13px; color:var(--ink-3); max-width:420px;
 }
 
-/* ---------- vänner och chatt ---------- */
+/* ---------- vänner och katalograder ---------- */
 .avbild{
   display:inline-grid; place-items:center; flex:none; border-radius:99px;
   background:var(--surface-2); border:1px solid var(--line); line-height:1;
@@ -487,33 +487,7 @@ button.ghost:hover{border-color:var(--accent); color:var(--ink-2)}
 }
 .chattrad:hover{border-color:var(--accent)}
 .chattnamn{font-family:var(--display); font-size:17px; font-weight:600; display:flex; align-items:center; gap:8px}
-.chattprick{width:8px; height:8px; border-radius:99px; background:var(--accent); flex:none}
 .chattsist{font-size:13.5px; color:var(--ink-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.chatthuvud{display:flex; align-items:flex-start; gap:12px; margin-bottom:14px}
-.chattruta{
-  border:1px solid var(--line); border-radius:var(--r); background:var(--surface);
-  padding:16px; height:min(56vh, 520px); overflow-y:auto;
-}
-.chattdag{
-  text-align:center; font-size:12px; color:var(--ink-3); margin:14px 0 10px;
-  font-family:var(--mono); letter-spacing:.06em;
-}
-.chattmedd{display:flex; gap:9px; align-items:flex-end; margin:3px 0}
-.chattmedd.jag{flex-direction:row-reverse}
-.chattbubbla{
-  max-width:min(74%, 460px); background:var(--surface-2); border-radius:14px 14px 14px 4px;
-  padding:8px 12px; display:flex; flex-direction:column; gap:2px;
-}
-.chattmedd.jag .chattbubbla{background:var(--accent-soft); border-radius:14px 14px 4px 14px}
-.chattfran{font-size:12.5px; font-weight:700; color:var(--accent-ink)}
-.chatttext{font-size:14.5px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere}
-.chatttid{font-family:var(--mono); font-size:10.5px; color:var(--ink-3); align-self:flex-end}
-.chattfot{display:flex; gap:8px; align-items:flex-end; margin-top:12px}
-.chattfot textarea{
-  flex:1; resize:none; font:inherit; font-size:15px; line-height:1.45;
-  padding:10px 13px; border-radius:12px; border:1px solid var(--line-strong);
-  background:var(--paper); color:var(--ink); max-height:120px; min-height:42px;
-}
 
 /* ---------- egna kurser ---------- */
 .course.egen .banner{background:linear-gradient(150deg, var(--teal), var(--accent))}
@@ -3077,6 +3051,198 @@ button.rd-stat:hover{border-color:var(--line-strong)}
 .stm-lediga legend i{font-style:normal; font-weight:400; color:var(--ink-3)}
 .stm-prov{margin:16px 0 0; font-size:15px; color:var(--ink-2)} .stm-prov b{color:var(--ink)}
 .stm-prov.fel{color:var(--err)}
+
+/* ---------- renare gränssnitt 2026-12 ---------- */
+.dz-inst.nu{color:var(--accent-ink)}
+.dz-inst svg{width:17px; height:17px}
+.dz-fot{gap:10px}
+.dz-nav svg{width:18px; height:18px}
+
+/* veckan, målet, tentan */
+.ren-lage{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin:0 0 34px; padding:0 0 22px; border-bottom:1px solid var(--line)}
+.ren-lagesruta{display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; padding:4px 24px; border:0; border-left:1px solid var(--line); background:none; font:inherit; text-align:left; color:var(--ink); cursor:pointer}
+.ren-lagesruta:first-child{padding-left:4px; border-left:0}
+.ren-lagesruta span, .ren-lagesruta small{max-width:100%; font-size:13.5px; color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ren-lagesruta b{font-size:18px; font-weight:700}
+.ren-lagesruta:hover b{color:var(--accent-ink)}
+.ren-lagesruta small.gor{color:var(--accent-ink); font-weight:600}
+.ren-dagar{display:flex; gap:5px; margin-top:6px}
+.ren-dagar u{width:22px; height:5px; border-radius:3px; background:var(--line-strong); text-decoration:none}
+.ren-dagar u.pa{background:var(--accent)}
+.ren-dagar u.idag:not(.pa){background:color-mix(in srgb, var(--accent) 38%, var(--surface))}
+
+/* kursraderna med Klar */
+.ren-kurslista{margin-bottom:8px}
+.ren-kurs{display:flex; align-items:center; border-top:1px solid var(--line)}
+.ren-kurs:first-child{border-top:0}
+.ren-kurs .rd-kursrad{flex:1; min-width:0; border-top:0; padding-right:14px}
+.ren-kurs .rd-chev{display:none}
+.ren-klar{display:inline-flex; align-items:center; gap:7px; flex:none; margin-right:18px; padding:9px 13px; border:1px solid var(--line-strong); border-radius:9px; background:none; font:inherit; font-size:13.5px; font-weight:600; color:var(--ink-2); cursor:pointer; white-space:nowrap}
+.ren-klar:hover{border-color:var(--accent); color:var(--accent-ink)}
+.ren-klar svg{width:13px; height:13px}
+.ren-fortsatt{display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 6px; width:100%; padding:0 22px 18px 82px; margin-top:-8px; border:0; background:none; font:inherit; font-size:14px; color:var(--ink-2); text-align:left; cursor:pointer}
+.ren-fortsatt b{font-weight:600; color:var(--accent-ink)}
+.ren-fortsatt:hover b{text-decoration:underline; text-underline-offset:3px}
+.ren-fortsatt span{color:var(--ink-3)}
+.ren-fortsatt span::before{content:"· "}
+.ren-tom{margin:0 0 18px; padding:18px 4px; color:var(--ink-2); font-size:15px}
+
+/* hopfällda rader */
+.ren-vik{border-bottom:1px solid var(--line)}
+.ren-vik > summary{display:flex; align-items:baseline; gap:12px; padding:17px 4px; cursor:pointer; list-style:none; font-size:15px}
+.ren-vik > summary::-webkit-details-marker{display:none}
+.ren-vik > summary span{min-width:0; font-size:14px; color:var(--ink-2)}
+.ren-vik > summary em{margin-left:auto; flex:none; font-style:normal; font-weight:600; font-size:14px; color:var(--accent-ink)}
+.ren-vik > summary em::before{content:"Visa"}
+.ren-vik[open] > summary em::before{content:"Dölj"}
+.ren-vik > summary:hover b{color:var(--accent-ink)}
+.ren-vikin{padding:2px 0 22px}
+.ren-vikin > p:not([class]){max-width:68ch; margin:0 4px 14px; font-size:14.5px; line-height:1.55; color:var(--ink-2)}
+.ren-vikin > .panel:first-child{margin-top:0 !important}
+.ren-vik + .dz-extra{margin-top:26px}
+.ren-grans{display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:0 4px; font-size:14px; color:var(--ink-2)}
+.ren-grans input{width:96px; text-align:center; font-size:17px !important}
+.ren-grans span{flex:1; min-width:220px; max-width:56ch}
+
+.instkort{background:var(--surface); border-color:var(--line)}
+
+/* ångra-brödet */
+.ren-brod{position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom, 0px)); z-index:300; transform:translateX(-50%); display:flex; align-items:center; gap:16px; max-width:calc(100vw - 32px); padding:13px 18px;
+  border-radius:11px; background:var(--ink); color:var(--paper); font-size:14.5px; box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.ren-brod button{flex:none; border:0; padding:4px 0; background:none; font:inherit; font-weight:700; color:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+
+/* kurs- och modulsidan */
+.rd-verktyg{align-items:center; gap:6px 4px}
+.rd-verktyg .rd-vknapp{margin-right:10px}
+.ren-verktyg{display:inline-flex; align-items:center; gap:8px; padding:11px 12px; border:0; border-radius:9px; background:none; font:inherit; font-size:14.5px; font-weight:600; color:var(--ink-2); cursor:pointer}
+.ren-verktyg svg{width:17px; height:17px; flex:none}
+.ren-verktyg:hover{background:var(--surface-2); color:var(--ink)}
+.ren-kursklar{display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; margin:34px 2px 0; padding-top:18px; border-top:1px solid var(--line); font-size:14px; color:var(--ink-2)}
+.ren-tommod{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; margin:0 0 6px; padding:14px 2px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:14.5px; color:var(--ink-2)}
+.ren-tommod b{color:var(--ink)}
+.ren-tommod em{margin-left:auto; font-style:normal; font-size:13.5px; color:var(--ink-3)}
+.rd-modgrid + .ren-tommod{margin-top:18px}
+.rd-modgrid + .rd-momentrub, .ren-tommod + .rd-momentrub{margin-top:30px}
+.ren-ova{padding:20px 20px 8px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow)}
+.ren-ovanot{margin:10px 2px 14px; font-size:13.5px; line-height:1.5; color:var(--ink-2)}
+.ren-ovarad{display:flex; align-items:center; gap:14px; width:100%; padding:14px 2px; border:0; border-top:1px solid var(--line); background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer}
+.ren-ova > .ren-ovarad:first-child, .ren-ova > .ren-ovaanki:first-child .ren-ovarad{border-top:0}
+.ren-ovarad > svg{width:19px; height:19px; flex:none; color:var(--accent-ink)}
+.ren-ovarad > span:nth-of-type(1){flex:1; min-width:0}
+.ren-ovarad b{display:block; font-size:15px; font-weight:700}
+.ren-ovarad small{display:block; margin-top:2px; font-size:13.5px; color:var(--ink-2)}
+.ren-ovarad:hover b{color:var(--accent-ink)}
+.ren-ovaanki .rd-lank{margin:0 0 14px 35px; font-size:13.5px}
+.ren-ova .dz-mkp{border-top:1px solid var(--line); padding:4px 0 12px}
+
+/* kursväljaren */
+.ren-h1{margin:6px 0 16px}
+.ren-kursval{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 18px}
+.ren-kursval button{min-width:64px; padding:9px 16px; border:1px solid var(--line-strong); border-radius:9px; background:var(--surface); font:inherit; font-size:14.5px; font-weight:700; color:var(--ink-2); cursor:pointer}
+.ren-kursval button:hover{border-color:var(--accent); color:var(--accent-ink)}
+.ren-kursval button.nu{background:var(--accent); border-color:var(--accent); color:#fff}
+#view .ren-kursval select{min-width:0; max-width:150px; padding:9px 10px; border:1px solid transparent; border-radius:9px; background:transparent; font:inherit; font-size:14px; color:var(--ink-2); cursor:pointer}
+.ren-kursval select:hover{border-color:var(--line-strong)}
+.ren-kursval select option{color:#241a1f; background:#fff}
+.kursval{max-width:100%}
+.kursval select{min-width:0; max-width:100%}
+.mom-knapp.nu{box-shadow:none; background:var(--accent-soft)}
+
+/* tentorna */
+.grid-modules .mod{min-height:0; padding:16px 52px 16px 18px; border-radius:12px; gap:3px; box-shadow:none}
+.grid-modules .mod .t{font-size:16.5px; font-weight:700}
+.grid-modules .mod .n{padding:0; font-family:var(--body); font-size:13.5px; font-weight:400; letter-spacing:0; text-transform:none; color:var(--ink-2)}
+.grid-modules .mod .foot{margin:0; padding:0}
+.grid-modules .mod .foot .c{font-size:13.5px}
+.grid-modules .th-bock{top:50%; right:16px; transform:translateY(-50%)}
+.ren-lankrad{display:flex; flex-wrap:wrap; gap:10px 26px; margin:26px 4px 12px}
+.ren-vikin .mo-panel{margin-bottom:0 !important}
+.ren-vikin .mo-panel > h4{display:none}
+.merikon svg{width:21px; height:21px}
+.ak-grid.ren-ak{display:block; margin-top:20px; border:1px solid var(--line); border-radius:16px; background:var(--surface); overflow:hidden; margin-bottom:18px}
+#view .ren-ak .ak-modul{display:grid; grid-template-columns:86px minmax(0, 1fr) auto; align-items:center; gap:2px 14px; padding:15px 20px; border:0; border-top:1px solid var(--line); border-radius:0; background:none}
+#view .ren-ak .ak-modul:first-child{border-top:0}
+#view .ren-ak .ak-nr{grid-row:1 / span 2; font-family:var(--body); font-size:13.5px; font-weight:600; letter-spacing:0; color:var(--ink-2)}
+#view .ren-ak .ak-modul h3{margin:0; font-family:var(--body); font-size:16px; font-weight:700}
+#view .ren-ak .ak-meta{margin:0; grid-column:2; font-size:13.5px; color:var(--ink-2)}
+#view .ren-ak .ak-knappar{grid-column:3; grid-row:1 / span 2; margin:0}
+#view .ren-ak .ak-knappar .btn{padding:8px 13px; font-size:13.5px}
+#view .ren-ak + .ren-tommod{border:0; padding:2px 4px 14px}
+
+/* duellen */
+.ren-ruta{margin:20px 0 18px; padding:20px 20px 16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow)}
+.dv-lista{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 208px), 1fr)); gap:8px}
+.dv-rad{display:flex; flex-direction:column; gap:2px; min-width:0; padding:11px 14px; border:1px solid var(--line); border-radius:10px; background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer}
+.dv-rad b{font-size:14.5px; font-weight:700}
+.dv-rad span{font-size:13px; color:var(--ink-2)}
+.dv-rad span span{display:inline-block; white-space:nowrap}
+#view h1 + .srvbanner{margin-top:16px}
+.dv-rad i{margin:0 5px; font-style:normal}
+.dv-rad:hover{border-color:var(--accent)}
+.dv-rad.nu{border-color:var(--accent); background:var(--accent-soft)}
+.dv-moduler{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
+.dv-modul{padding:8px 13px; border:1px solid var(--line-strong); border-radius:99px; background:none; font:inherit; font-size:13.5px; color:var(--ink-2); cursor:pointer}
+.dv-modul.nu{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); font-weight:600}
+.dv-not{margin:12px 2px 0; max-width:72ch; font-size:13.5px; line-height:1.55; color:var(--ink-2)}
+.dv-ladda{margin-top:12px}
+.dv-ladda > summary{display:inline-block; padding:8px 2px; font-size:14px; font-weight:600; color:var(--accent-ink); cursor:pointer}
+.dv-lagen, .dv-knappar{display:flex; flex-wrap:wrap; gap:10px 12px; margin:0 0 14px}
+.dv-knappar{margin-bottom:0}
+.snabb-lage:disabled{opacity:.45; cursor:default}
+.dv-start{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px}
+.dv-start .w-ctrl{width:130px}
+.dv-start input{width:100%}
+
+@media (max-width:760px){
+  .ren-lage{grid-template-columns:minmax(0, 1fr); margin-bottom:26px; padding-bottom:4px}
+  .ren-lagesruta, .ren-lagesruta:first-child{display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:baseline; gap:2px 12px; padding:12px 2px; border-left:0; border-top:1px solid var(--line)}
+  .ren-lagesruta:first-child{border-top:0; padding-top:0}
+  .ren-lagesruta b{font-size:15.5px}
+  .ren-lagesruta small{grid-column:1 / -1}
+  .ren-lagesruta .ren-dagar{grid-column:1 / -1}
+  .ren-lagesruta .ren-dagar u{flex:1}
+  .ren-lagesruta small.gor{grid-column:1 / -1}
+}
+@media (max-width:600px){
+  .rd-hero{margin-bottom:22px}
+  .rd-herobild{min-height:0; height:150px}
+  .rd-herotext{padding:24px 22px 26px}
+  .ren-kurs .rd-kursrad{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; gap:6px 12px; padding:15px 0 15px 16px}
+  .ren-kurs .rd-kursikon{grid-row:1 / span 2}
+  .ren-kurs .rd-kursbar{order:0; grid-column:2; align-self:center; width:100%; margin:0}
+  .ren-kurs .rd-kurspct{order:0; grid-column:3; grid-row:2; width:auto; font-size:13px; line-height:1}
+  .ren-md{display:none}
+  .ren-kurs .rd-kurstext{grid-column:2 / span 2}
+  .ren-klar{margin:0 14px 0 12px; padding:9px 11px}
+  .ren-fortsatt{padding:0 16px 15px 70px; margin-top:-4px}
+  .rd-verktyg .rd-vknapp{flex:1 1 100%; margin:0 0 4px}
+  .rd-verktyg{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .rd-verktyg .rd-vknapp{grid-column:1 / -1}
+  .ren-verktyg{padding:10px 6px}
+  .ren-tommod em{margin-left:0}
+  .rd-modgrid{gap:10px}
+  .rd-modruta{padding:15px 17px 16px; border-radius:13px; box-shadow:none}
+  .rd-modruta .rd-modtitel{margin-top:6px}
+  .rd-modruta .rd-modfot{padding-top:10px}
+  .grid-modules{gap:0; border:1px solid var(--line); border-radius:14px; background:var(--surface); overflow:hidden}
+  .grid-modules .mod{display:grid; grid-template-columns:minmax(0, 1fr); padding:13px 56px 13px 16px; border:0; border-top:1px solid var(--line); border-radius:0; background:none}
+  .grid-modules .mod:first-child{border-top:0}
+  #view .ren-ak .ak-modul{grid-template-columns:minmax(0, 1fr); gap:3px; padding:15px 16px}
+  #view .ren-ak .ak-nr, #view .ren-ak .ak-meta, #view .ren-ak .ak-knappar{grid-column:1; grid-row:auto}
+  #view .ren-ak .ak-knappar{margin-top:9px}
+  .ren-ruta{padding:16px 14px 12px}
+  .dv-lista{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .dv-rad{padding:10px 11px}
+  .dv-rad span{display:flex; flex-direction:column}
+  .dv-rad i{display:none}
+  .dv-knappar{display:contents}
+  .dv-knappar .btn{display:block; width:100%; margin-bottom:10px}
+  .dv-knappar .btn.primary{position:sticky; bottom:calc(68px + env(safe-area-inset-bottom, 0px)); z-index:5; box-shadow:0 10px 22px -10px rgba(60,20,40,.55)}
+  .ren-brod{bottom:calc(84px + env(safe-area-inset-bottom, 0px)); width:max-content}
+}
+
+.ren-essarub{margin:14px 0 4px; font-size:13.5px; font-weight:700; color:var(--ink-2)}
+.ren-essatext{white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6}
 </style>
 <aside id="sidomeny" aria-label="Sidomeny"></aside>
 <main id="view"></main>
@@ -11035,7 +11201,8 @@ function parse() {
     if (p[1] === "k") return { name: "duellkod", kod: decodeURIComponent(p.slice(2).join("/")) };
     if (p[1] === "m") return { name: "duellmatch", seed: decodeURIComponent(p[2] || "") };
     if (p[1] === "live") return { name: "duelllive", id: decodeURIComponent(p[2] || ""),
-      grupp: p[3] === "g" ? decodeURIComponent(p[4] || "").toUpperCase() : "" };
+      grupp: p[3] === "g" ? decodeURIComponent(p[4] || "").toUpperCase() : "",
+      kurs: p[5] === "k" ? decodeURIComponent(p[6] || "") : "" };
     if (p[1] === "dela") return { name: "duelldela", id: decodeURIComponent(p[2] || "") };
     if (p[1] === "nollstall") return { name: "duellnollstall" };
     if (p[1] === "rensa") return { name: "duellrensa" };
@@ -11045,11 +11212,8 @@ function parse() {
   if (p[0] === "kalender") return { name: "kalender" };
   if (p[0] === "studiemal") return { name: "studiemal", lage: p[1] || "", id: p[1] === "andra" ? decodeURIComponent(p[2] || "") : "", kurs: p[1] === "ny" ? p[2] || "" : "", modul: p[1] === "ny" ? Number(p[3]) || 0 : 0 };
   if (p[0] === "vanner") return { name: "vanner" };
-  if (p[0] === "chatt") {
-    if (!p[1]) return { name: "chattlista" };
-    if (p[1] === "ny") return { name: "chattny" };
-    return { name: "chatt", id: decodeURIComponent(p[1]) };
-  }
+  /* Chatten är borttagen. Gamla länkar och notiser går till duellsidan. */
+  if (p[0] === "chatt") { try { history.replaceState(null, "", "#/duell"); } catch (e) {} return { name: "duell" }; }
   if (p[0] === "egen") {
     if (!p[1]) return { name: "hem" };
     if (p[1] === "ny") return { name: "egenny" };
@@ -11140,21 +11304,20 @@ function merOppna() {
   const inst = installLage();
   a.querySelector(".merark-kort").innerHTML = `
     <div class="merhandtag" aria-hidden="true"></div>
-    ${rad("/om", OM_IKON, "Om oss", "Vilka som står bakom appen och hur du når oss")}
-    ${rad("/tentaanalys", I.analys, "Tentaanalys", "Gamla tentor sorterade per tema")}
-    ${rad("/dela", DELA_IKON, "Dela material" + (delaAdmin() && DELA.vantar ? ` · ${DELA.vantar} att granska` : ""), "Sammanfattningar och Anki-kort av studenter")}
     ${rad("/felbank", I.felbank, "Felbanken", "Öva på frågor du har missat")}
-    ${rad("/laget", I.lage, "Läget och studieplan", "Svaga lärandemål och vad du ska göra härnäst")}
-    ${rad("", I.fraga, "Fråga om avsnittet", "Ställ en fråga om det du läser just nu", 'id="merfraga"')}
     ${rad("/kalender", I.kalender, "Kalender", "Tentadatum och nedräkning")}
     ${rad("/studiemal", RD_IKON.flagga, "Studiemål", "Slutdatum för en modul, med takt och prognos")}
-    ${rad("/chatt", I.chatt, "Chatt" + (olasta ? ` · ${olasta} olästa` : ""), "Skriv med dina vänner")}
-    ${rad("/vanner", I.vanner, "Vänner", "Lägg till och utmana vänner")}
+    ${rad("/laget", I.lage, "Läget och studieplan", "Svaga lärandemål och vad du ska göra härnäst")}
+    ${rad("/tentaanalys", I.analys, "Tentaanalys", "Gamla tentor sorterade per tema")}
+    ${rad("/historik", I.tenta, "Historik", "Alla tentor och dueller")}
+    ${rad("", I.fraga, "Fråga om avsnittet", "Ställ en fråga om det du läser just nu", 'id="merfraga"')}
+    ${rad("/dela", DELA_IKON, "Dela material" + (delaAdmin() && DELA.vantar ? ` · ${DELA.vantar} att granska` : ""), "Sammanfattningar och Anki-kort av studenter")}
     ${rad("/delat", I.katalog, "Katalog", "Kurser och tentor som andra delat")}
+    ${rad("/vanner", I.vanner, "Vänner" + (olasta ? ` · ${olasta} ny förfrågan` : ""), "Lägg till och utmana vänner")}
+    ${rad("", I.tema, "Ljust eller mörkt läge", "Byt utseende", 'id="mertema"')}
     ${inst !== "installerad" ? rad("", I.ladda, "Installera appen", "Egen ikon, startar direkt och fungerar utan nät", 'id="merinstall"') : ""}
-    ${rad("/historik", I.tenta, "Historik", "Alla tentor och dueller – resultat, förlorade och radera")}
     ${rad("/installningar", I.kugg, "Inställningar", "Synk mellan enheter, notiser och appen")}
-    ${rad("", I.tema, "Ljust eller mörkt läge", "Byt utseende", 'id="mertema"')}`;
+    ${rad("/om", OM_IKON, "Om oss", "Vilka som står bakom appen och hur du når oss")}`;
   a.hidden = false;
   const k = document.getElementById("merknapp"); if (k) k.setAttribute("aria-expanded", "true");
   const f = document.getElementById("merfraga");
@@ -12220,6 +12383,7 @@ const PS_DOK = {
       const m = { pass: { moduler: p.moduler, nya: p.nya, dag: p.dag, nyaIdag: p.nyaIdag, fragorDag: p.fragorDag }, senast: senastLas() };
       (kalstore.tentor || []).forEach(t => { if (t && t.id) m["kal:" + t.id] = t; });
       (stmstore.mal || []).forEach(p => { if (p && p.id) m["stm:" + p.id] = p; });
+      Object.keys(kursKlara).forEach(id => { m["kk:" + id] = kursKlara[id]; });
       return m;
     },
     skriv(m) {
@@ -12229,6 +12393,9 @@ const PS_DOK = {
       kalsave();
       stmstore.mal = Object.keys(m).filter(n => n.indexOf("stm:") === 0).map(n => m[n]).filter(p => p && p.id && p.omf);
       stmSpara();
+      kursKlara = {};
+      Object.keys(m).filter(n => n.indexOf("kk:") === 0).forEach(n => { kursKlara[n.slice(3)] = m[n]; });
+      kursKlarSpara();
     }
   }
 };
@@ -12428,11 +12595,11 @@ function psVakta() {
 
 /* ---------- notiser ----------
    Utan en server går det inte att väcka en stängd app. Notiserna visas därför
-   när appen är igång men ligger i bakgrunden: nytt chattmeddelande, ny duell
+   när appen är igång men ligger i bakgrunden: ny duell
    eller livematch i gruppen och ny vänförfrågan. Appikonen får dessutom en
    siffra för det som väntar. */
 const NOTIS_KEY = "bib-notis-v1";
-const NOTIS = { start: Date.now(), chatt: {}, utm: {}, live: {}, van: {}, timer: null };
+const NOTIS = { start: Date.now(), utm: {}, live: {}, van: {}, timer: null };
 function notisStod() { return "Notification" in window; }
 function notisPa() {
   try { return notisStod() && Notification.permission === "granted" && localStorage.getItem(NOTIS_KEY) === "1"; } catch (e) { return false; }
@@ -12457,14 +12624,6 @@ async function notisVisa(titel, text, url, tag) {
 }
 function notisKolla() {
   try {
-    const jag = (KONTO.profil && KONTO.profil.namn) || (dstore.jag && dstore.jag.namn) || "";
-    const sedd = typeof seddaChattar === "function" ? seddaChattar() : {};
-    (KONTO.chattar || []).forEach(c => {
-      if (!c.senast || !c.senastNamn || c.senastNamn === jag) return;
-      if (c.senast <= (sedd[c.id] || 0) || c.senast <= (NOTIS.chatt[c.id] || NOTIS.start)) return;
-      NOTIS.chatt[c.id] = c.senast;
-      notisVisa(c.senastNamn + (c.namn ? " i " + c.namn : ""), c.senastText || "Nytt meddelande", "#/chatt/" + encodeURIComponent(c.id), "chatt-" + c.id);
-    });
     (SYNK.utmaningar || []).forEach(u => {
       if (u.egen || !u.skapad || u.skapad <= NOTIS.start || NOTIS.utm[u.seed]) return;
       NOTIS.utm[u.seed] = 1;
@@ -12481,7 +12640,7 @@ function notisKolla() {
       notisVisa("Ny vänförfrågan", `${v.namn} vill bli vän med dig.`, "#/vanner", "van-" + v.uid);
     });
     if ("setAppBadge" in navigator) {
-      const n = (typeof olastaTotalt === "function" ? olastaTotalt() : 0) + (KONTO.inkomna || []).length;
+      const n = olastaTotalt();
       if (n) navigator.setAppBadge(n).catch(() => {}); else navigator.clearAppBadge().catch(() => {});
     }
   } catch (e) {}
@@ -13031,7 +13190,7 @@ function viewInstallningar() {
 
     <section class="instsek">
       <h2>Notiser <span class="instmark ${nl === "pa" ? "pa" : nl === "nekad" || nl === "saknas" ? "varn" : ""}">${{ pa: "På", av: "Av", nekad: "Blockerade", saknas: "Stöds inte" }[nl]}</span></h2>
-      <p>Du får en notis vid nytt chattmeddelande, ny duell eller livematch i gruppen och ny vänförfrågan.
+      <p>Du får en notis vid ny duell eller livematch i gruppen och ny vänförfrågan.
         Notiserna kommer när appen är igång i bakgrunden. En helt stängd app kan inte ta emot dem.</p>
       ${nl === "nekad" ? `<p class="instfin">Notiser är blockerade för den här sidan i webbläsaren. Tillåt dem i webbläsarens inställningar för sidan och ladda om.</p>` : ""}
       ${nl === "saknas" ? `<p class="instfin">Den här webbläsaren stöder inte notiser. På iPhone fungerar de först när appen är tillagd på hemskärmen.</p>` : ""}
@@ -13049,6 +13208,16 @@ function viewInstallningar() {
       <div class="instknappar">
         ${inst !== "installerad" && inst !== "fil" ? `<button class="btn primary" id="instNu">${inst === "knapp" ? "Installera" : "Visa hur"}</button>` : ""}
         <button class="btn" id="instTema">Byt ljust eller mörkt läge</button>
+      </div>
+    </section>
+
+    <section class="instsek">
+      <h2>Fler sidor</h2>
+      <div class="instknappar">
+        <button class="btn" data-go="/historik">Historik</button>
+        <button class="btn" data-go="/vanner">Vänner</button>
+        <button class="btn" data-go="/delat">Katalog</button>
+        <button class="btn" data-go="/om">Om oss</button>
       </div>
     </section>`;
   const b = id => document.getElementById(id);
@@ -13122,6 +13291,7 @@ function duellMitt(seed, liveId) {
   if (!r && !mitt) return tom;
   const procent = r ? r.totalProcent : mitt.procent;
   const godk = arGodkand(procent) === true;
+  if (r && duellVantar(fo, t)) return { fo, procent: null, kort: duellVantarKort(fo), moduler: "" };
   if (r) {
     const fid = encodeURIComponent(fo.id);
     const mina = r.moduler.filter(m => m.grundbara > 0).map(m => [m.modul.nr, m.ratt, m.grundbara]);
@@ -26689,7 +26859,7 @@ function lamnaIn(auto) {
     /* Skrivfrågor i duell rättas av den som skapade matchen, mot samma facit
        för alla. Alla skickar in sina fritextsvar; hosten hämtar dem. */
     try {
-      if (duellSkrivfragor(t).length) {
+      if (rattServerSaknas() && duellSkrivfragor(t).length) {
         duellSkickaSvar(forsok, t, forsok.duell).then(() => {
           if (arDuellHost(forsok.duell)) duellHostRatta(forsok.duell, t);
         });
@@ -26949,6 +27119,7 @@ async function bedomForsokMedAI(forsokId, ritaOm) {
   if (!aiAktiv() || _aiBedomd[forsokId] === "kör" || _aiBedomd[forsokId] === "klar") return;
   const post = forsokById(forsokId);
   if (!post) return;
+  if (post.duell && !rattServerSaknas()) return;          // essäsvar i duell rättas av servern
   const tenta = forsokTenta(post);
   if (!tenta) return;
   /* I en duell äger hosten bedömningen av skrivfrågorna. Skulle varje gäst
@@ -27532,8 +27703,8 @@ function viewTentaHub() {
       <button class="mod${klar ? " th-klar" : ""}" data-go="/tenta/${encodeURIComponent(t.id)}">
         <span class="th-bock${klar ? " pa" : ""}" role="checkbox" tabindex="0" aria-checked="${klar}" data-tentaklar="${esc(t.id)}"
           title="${klar ? "Klar – tryck för att ta bort bocken" : "Markera som klar"}">${klar ? TICK : ""}</span>
-        <span class="n">${t.inbyggd && /^(Ordinarie|Rest)\b/.test(t.titel) ? (t.titel.startsWith("Rest") ? "Omtenta" : "Ordinarie") + (t.datum ? " · " + esc(t.datum) : "") : (t.inbyggd ? "Inbyggd" : "Egen") + " · " + t.tid + " min"}</span>
         <span class="t">${esc(t.titel)}</span>
+        ${t.inbyggd && !t.datum ? "" : `<span class="n">${t.inbyggd ? esc(t.datum) : "Egen tenta · " + t.tid + " min"}</span>`}
         <span class="foot">
           <span class="c">${(() => { const es = t.fragor.filter(f => f.typ === "text").length;
             return es ? `${t.fragor.length - es} kryssfrågor · ${es} essäfrågor` : `${t.fragor.length} frågor${bedombara < t.fragor.length ? ` · ${bedombara} med facit` : ""}`; })()}${gjorda.length ? ` · ${gjorda.length} försök, bäst ${bast} %` : ""}</span>
@@ -27568,16 +27739,10 @@ function viewTentaHub() {
     </div>` : "";
 
   view.innerHTML = `
-    ${crumbs([{ t: "Översikt", href: "/" }, { t: aktivKurs().titel, href: "/kurs/" + aktivKursId() }, { t: "Tentamenssimulator" }])}
-    <p class="eyebrow">Tentamenssimulator · ${esc(aktivKurs().titel)}</p>
-    ${kursValjareHtml()}
+    ${crumbs([{ t: "Översikt", href: "/" }, { t: aktivKurs().titel, href: "/kurs/" + aktivKursId() }, { t: "Tentasimulator" }])}
+    <h1 class="ren-h1">Tentasimulator</h1>
+    ${renKursval()}
     ${tentaFlikarHtml("tentor")}
-    <h1>Skriv en tenta på tid</h1>
-    <p class="lede">Ladda upp tentans PDF, sätt tiden och skriv av. Efteråt rättas den automatiskt
-    och resultatet bryts ned per modul, så att du ser vilka som håller och vilka du behöver gå
-    tillbaka till. Målet är <b>minst ${godkantGrans()} % i varje modul</b>, inte bara totalt.
-    Resultatet sparas först när du själv trycker Spara.</p>
-
     ${a ? `
       <div class="note" style="margin-top:20px">
         <b>Du har ett pågående försök:</b> ${esc(a.titel)} —
@@ -27589,36 +27754,25 @@ function viewTentaHub() {
         </div>
       </div>` : ""}
 
-    <div class="rule"></div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px">
-      <button class="btn primary" data-go="/tenta/ny">Ladda upp tenta (PDF)</button>
-      <button class="btn" data-go="/duell">Duell mot kursen</button>
-      <button class="btn" data-go="/historik">Historik – gjorda tentor</button>
-    </div>
-
     ${momentValjareHtml(aktivKursId())}
-    ${!_mom || _mom === 1 ? moPanelHtml() : ""}
-
-    <div class="panel" style="margin-bottom:22px">
-      <h4>Godkäntgräns</h4>
-      <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center">
-        <input id="thgrans" type="number" min="1" max="100" step="1" value="${godkantGrans()}"
-          aria-label="Godkäntgräns i procent"
-          style="${INPSTIL}; width:110px; font-size:18px; text-align:center">
-        <p style="font-size:13px; color:var(--ink-2); margin:0; max-width:60ch; flex:1; min-width:240px">
-          Procent som krävs för godkänt. Gäller överallt — tentaresultat, modultabellen,
-          topplistan och dueller — och sparas i den här webbläsaren.</p>
-      </div>
-    </div>
-
     ${tentor.length ? `<p class="th-antal">${tentor.filter(tentaKlar).length} av ${tentor.length} tentor klara</p>` : ""}
     ${tentor.length
       ? `<div class="grid-modules">${kort}</div>`
       : `<div class="empty">
            <b>Inga tentor inlagda ännu</b>
            Ladda upp tentans PDF med facit i, så läses frågorna och rätt svar ut automatiskt.
+           <div style="margin-top:12px"><button class="btn primary" data-go="/tenta/ny">Ladda upp tenta</button></div>
          </div>`}
-    ${historik}`;
+    <div class="ren-lankrad">
+      <button class="rd-lank" data-go="/historik">Historik</button>
+      <button class="rd-lank" data-go="/duell">Tävla på en tenta</button>
+    </div>
+    ${historik}
+    ${(() => { const mo = !_mom || _mom === 1 ? moPanelHtml() : ""; return mo ? renVikrad("mo", "Öva per modul", "tentafrågor sorterade på modul", mo) : ""; })()}
+    ${renVikrad("grans", "Godkäntgräns och rättning", `${godkantGrans()} %`, `
+      <p>Tentan rättas automatiskt när du lämnar in, och resultatet delas upp per modul så att du ser vad som håller. Målet är minst ${godkantGrans()} % i varje modul. Resultatet sparas först när du trycker Spara.</p>
+      <label class="ren-grans"><input id="thgrans" type="number" min="1" max="100" step="1" value="${godkantGrans()}" aria-label="Godkäntgräns i procent" style="${INPSTIL}">
+        <span>Procent som krävs för godkänt. Gäller även modultabellen, topplistan och dueller, i den här webbläsaren.</span></label>`)}`;
 
   const av = document.getElementById("avbrytForsok");
   if (av) av.addEventListener("click", () => {
@@ -30770,7 +30924,7 @@ function viewTentaResultat(fid) {
   const post = forsokById(f.id);
   if (post) {
     /* Hostens rättning kan komma in när som helst medan man tittar på sidan. */
-    if (post.duell && !arDuellHost(post.duell)) {
+    if (post.duell && rattServerSaknas() && !arDuellHost(post.duell)) {
       try {
         duellLyssnaBedomning(post.duell, t, post, () => {
           const rr = parse();
@@ -31088,11 +31242,6 @@ function duellPool() {
   return per;
 }
 function duellModuler() { return [...duellPool().keys()].sort((a, b) => a - b); }
-function duellAntalFragor(moduler) {
-  let n = 0;
-  duellPool().forEach((v, nr) => { if (!moduler || !moduler.length || moduler.includes(nr)) n += v.length; });
-  return n;
-}
 /* Tom lista eller alla moduler betyder hela biblioteket. */
 function normaliseraModuler(moduler) {
   const finns = duellModuler();
@@ -31160,7 +31309,7 @@ function duellTenta(u) {
         id: "d" + (i + 1), q: q.q,
         nr: Number(q.n) > 0 ? Number(q.n) : i + 1,
         plats: Number(q.p) > 0 ? Number(q.p) : (Number(q.n) > 0 ? Number(q.n) : i + 1),
-        bilder: Array.isArray(q.b) ? q.b.slice() : [],
+        bilder: Array.isArray(q.b) ? q.b.slice() : [], bildPlats: q.bp || [],
         poang: Number(q.po) > 0 ? Number(q.po) : 1,
         mal: q.m || null, konf: q.m ? "hög" : null,
         kalla: bank.titel || "Uppladdad tenta"
@@ -31182,7 +31331,7 @@ function duellTenta(u) {
       }
       const flerval = q.ty === "flerval";
       const ratta = flerval ? new Set((q.s || []).map(Number)) : null;
-      const par = q.o.map((t, ix) => ({ t, r: flerval ? ratta.has(ix) : ix === q.s, g: !flerval && Array.isArray(q.g) && q.g.includes(ix) }));
+      const par = q.o.map((t, ix) => ({ t, bi: (q.ab || [])[ix] || "", ae: (q.ae || [])[ix] || false, r: flerval ? ratta.has(ix) : ix === q.s, g: !flerval && Array.isArray(q.g) && q.g.includes(ix) }));
       for (let j = par.length - 1; j > 0; j--) {
         const kk = Math.floor(rnd() * (j + 1));
         const tmp = par[j]; par[j] = par[kk]; par[kk] = tmp;
@@ -31190,6 +31339,7 @@ function duellTenta(u) {
       fragor.push({ ...gemensamt,
         typ: flerval ? "flerval" : "sba",
         options: par.map(x => x.t),
+        altBilder: q.ab ? par.map(x => x.bi) : [], altErsatt: q.ae ? par.map(x => x.ae) : [],
         svar: flerval
           ? par.map((x, ix) => x.r ? ix : -1).filter(ix => ix >= 0)
           : par.findIndex(x => x.r),
@@ -31198,7 +31348,7 @@ function duellTenta(u) {
     });
     return normaliseraTenta({
       id: "duell-" + u.seed, titel: duellTitel(u),
-      kurs: (KURSER[0] || {}).id, tid: u.minuter, ordning: "fast", fragor
+      kurs: bank.kurs || aktivKursId(), tid: u.minuter, ordning: "fast", fragor
     });
   }
 
@@ -31276,7 +31426,11 @@ function tentaSomBank(t) {
          står tryckt på frågan. Äldre delade tentor saknar p och faller tillbaka
          på n, precis som förut. */
       p: Number(f.plats) > 0 ? Number(f.plats) : i + 1,
-      b: fragansBilder(f).filter(x => !arDataUrl(x))
+      b: fragansBilder(f).filter(x => !arDataUrl(x)),
+      /* bp = var i texten figurerna sitter, ab/ae = figurer i alternativen */
+      bp: Array.isArray(f.bildPlats) && f.bildPlats.length ? f.bildPlats : undefined,
+      ab: Array.isArray(f.altBilder) && f.altBilder.some(x => x && !arDataUrl(x)) ? f.altBilder.map(x => x && !arDataUrl(x) ? x : "") : undefined,
+      ae: Array.isArray(f.altErsatt) && f.altErsatt.some(Boolean) ? f.altErsatt.map(x => x || false) : undefined
     }));
 }
 function lokalTentaBank(id) {
@@ -31305,7 +31459,7 @@ async function synkPubliceraTenta(t, grupp) {
     /* Figurerna måste följa med, annars ser den som går in i duellen en
        fråga utan sin bild. De läggs ett dokument per bild och delas i bitar
        om de skulle vara större än Firestores gräns på 1 MB per dokument. */
-    const bildIds = [...new Set(fragor.flatMap(f => f.b || []))];
+    const bildIds = [...new Set(fragor.flatMap(f => (f.b || []).concat((f.ab || []).filter(Boolean))))];
     let bilder = 0;
     for (const mid of bildIds) {
       const m = await mediaHamta(mid);
@@ -31353,7 +31507,7 @@ async function synkHamtaTenta(id, grupp) {
 
     /* Figurerna hämtas hem och läggs i det lokala mediebiblioteket, så att
        resten av appen kan visa dem precis som en egen uppladdad tenta. */
-    const bildIds = [...new Set(fragor.flatMap(f => f.b || []))];
+    const bildIds = [...new Set(fragor.flatMap(f => (f.b || []).concat((f.ab || []).filter(Boolean))))];
     const saknas = [];
     for (const mid of bildIds) if (!await mediaHamta(mid)) saknas.push(mid);
     if (saknas.length) {
@@ -31413,6 +31567,7 @@ function skapaUtmaning(typ, antal, minuter, moduler, tenta) {
     pid: jag.id,
     bank: bankAvtryck(),
     skapad: Date.now(),
+    kurs: aktivKursId(),
     egen: true
   };
 }
@@ -31434,6 +31589,7 @@ function utmaningFranKod(kod) {
   return u;
 }
 function sparaUtmaning(u) {
+  if (!u.kurs) u.kurs = aktivKursId();
   const i = dstore.utmaningar.findIndex(x => x.seed === u.seed);
   if (i >= 0) dstore.utmaningar[i] = { ...dstore.utmaningar[i], ...u, egen: dstore.utmaningar[i].egen || u.egen };
   else dstore.utmaningar.unshift(u);
@@ -31476,8 +31632,10 @@ function resultatFranKod(kod) {
   return r;
 }
 
-/* Registrerar mitt eget resultat när ett duellförsök lämnats in. */
+/* Registrerar mitt eget resultat när ett duellförsök lämnats in. Finns det essäsvar
+   som inte är rättade än väntar resultatet tills de är det. */
 function duellRegistrera(forsok, res, duell) {
+  if (duellVantar(forsok)) return null;
   const jag = jagId();
   const r = {
     seed: duell.seed, typ: duell.typ, titel: duell.titel || "",
@@ -31488,6 +31646,7 @@ function duellRegistrera(forsok, res, duell) {
     grupp: (duell.grupp || dstore.grupp || "").toUpperCase(),
     nar: Date.now(), jagsjalv: true
   };
+  r.kurs = kursById(forsok.kurs) ? forsok.kurs : aktivKursId();
   r.delad = null;                       /* ännu okänt */
   laggResultat(r);
   synkSkrivResultat(r).then(gick => {
@@ -31574,13 +31733,13 @@ function toppLista() {
 /* Gruppens svagaste moduler — underlaget för "det här behöver ni träna på". */
 function gruppensModuler() {
   const per = new Map();
-  resultatAlla().filter(iMinGrupp).forEach(r => (r.moduler || []).forEach(([nr, ratt, av]) => {
+  resultatAlla().filter(r => iMinGrupp(r) && (!r.kurs || r.kurs === aktivKursId())).forEach(r => (r.moduler || []).forEach(([nr, ratt, av]) => {
     const m = per.get(nr) || { nr, ratt: 0, av: 0, personer: new Set(), svaga: new Set() };
     m.ratt += ratt; m.av += av; m.personer.add(r.pid);
     if (av > 0 && Math.round(ratt / av * 100) < godkantGrans()) m.svaga.add(r.pid);
     per.set(nr, m);
   }));
-  const k = KURSER[0];
+  const k = aktivKurs();
   return [...per.values()].map(m => ({
     nr: m.nr,
     modul: k ? k.moduler.find(x => x.nr === m.nr) : null,
@@ -31637,89 +31796,49 @@ function kopplaKopiering(rot) {
 function viewDuellHub() {
   const jag = jagId();
   const minaResultat = resultatAlla();
-  const oppna = utmaningarAlla().filter(u => !minaResultat.some(r => r.seed === u.seed && r.pid === jag.id));
+  const ejRaknade = utmaningarAlla().filter(u => !minaResultat.some(r => r.seed === u.seed && r.pid === jag.id));
+  const rattas = ejRaknade.filter(u => !arSnabb(u.seed) && duellVantarForsok(u.seed));
+  const oppna = ejRaknade.filter(u => !rattas.includes(u));
   const gjorda = utmaningarAlla().filter(u => minaResultat.some(r => r.seed === u.seed && r.pid === jag.id));
   const topp = toppLista();
   const svaga = gruppensModuler().filter(m => m.procent !== null && m.procent < godkantGrans());
-  const bankTom = duellAntalFragor() === 0;
-
-  view.innerHTML = `
-    ${crumbs([{ t: "Översikt", href: "/" }, { t: "Duell" }])}
-    <p class="eyebrow">Duell</p>
-    <h1>Tävla med kursen</h1>
-    <p class="lede">Skapa en utmaning, skicka koden i gruppchatten och se vem som får bäst.
-    Frågorna hämtas ur bibliotekets egen frågebank och bestäms av koden, så alla får
-    <b>exakt samma frågor i samma ordning</b> — inget skickas till någon server, och det
-    fungerar även i den nedladdade filen.</p>
-
-    <div class="panel" style="margin-top:20px">
-      <h4>Du</h4>
+  const duVal = avatarValjareHtml("davatar", "Din emoji") + gransFaltHtml("d");
+  const duPanel = `
+    <div class="panel" style="margin-top:16px">
+      <h4>${harNamn() ? "Du" : "Vad heter du?"}</h4>
       <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end">
-        <label class="w-ctrl" style="min-width:200px">
-          <span>Ditt namn på topplistan</span>
-          <input id="dnamn" type="text" maxlength="24" placeholder="t.ex. Osei"
-            value="${esc(jag.namn || "")}" style="${INPSTIL}">
-        </label>
-        <label class="w-ctrl" style="min-width:160px">
-          <span>Gruppkod</span>
-          <input id="dgrupp" type="text" maxlength="12" placeholder="BV5-T3"
-            value="${esc(dstore.grupp || "")}" style="${INPSTIL}; text-transform:uppercase">
-        </label>
-        ${avatarValjareHtml("davatar", "Din emoji")}
-        ${gransFaltHtml("d")}
+        <label class="w-ctrl" style="min-width:200px"><span>Ditt namn på topplistan</span>
+          <input id="dnamn" type="text" maxlength="24" placeholder="t.ex. Osei" value="${esc(jag.namn || "")}" style="${INPSTIL}"></label>
+        <label class="w-ctrl" style="min-width:160px"><span>Gruppkod</span>
+          <input id="dgrupp" type="text" maxlength="12" placeholder="BV5-T3" value="${esc(dstore.grupp || "")}" style="${INPSTIL}; text-transform:uppercase"></label>
+        ${harNamn() ? duVal : ""}
         <button class="btn" id="dspara">Spara</button>
       </div>
-      <p style="font-size:13px; color:var(--ink-2); margin:12px 0 0">
-        Gruppkoden är ert lösenord till topplistan: resultat med en annan kod tas inte emot.
-        Kom överens om en kod i kursen och skriv in samma hos alla. Lämnar du den tom
-        tas alla resultat emot.</p>
-    </div>
+      <p style="font-size:13px; color:var(--ink-2); margin:12px 0 0">Gruppkoden är ert lösenord till topplistan. Kom överens om en kod i kursen och skriv in samma hos alla. Lämnar du den tom tas alla resultat emot.</p>
+    </div>`;
 
-    ${synkPanel()}
-    ${nyhetsPanel("grupp:" + (dstore.grupp || "-"))}
-
-    ${!harNamn() ? `<div class="note" style="margin-top:16px">
-      <b>Skriv in ditt namn först</b> — det följer med i resultatkoden så de andra ser vem som är vem.</div>` : ""}
-
-    ${eloPanelHtml()}
-
-    ${/* Livematchen körs på en uppladdad tenta och behöver alltså ingen
-          frågebank — den knappen ska finnas kvar även när biblioteket är tomt. */""}
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 6px">
-      ${bankTom ? "" : `<button class="btn primary" data-go="/duell/ny">Skapa utmaning</button>`}
-      <span class="snabb-lagen" role="radiogroup" aria-label="Läge">
-        ${["1v1", "ranked"].map(l => `<button type="button" class="snabb-lage${snabbLage() === l ? " vald" : ""}" data-snabblage="${l}"
-          role="radio" aria-checked="${snabbLage() === l}">${SNABB_LAGEN[l].namn}</button>`).join("")}</span>
+  view.innerHTML = `
+    ${crumbs([{ t: "Översikt", href: "/" }, { t: aktivKurs().titel, href: "/kurs/" + aktivKursId() }, { t: "Duell" }])}
+    <h1 class="ren-h1">Duell</h1>
+    <p class="lede">Tävla mot kursen på riktiga tentafrågor. Alla får samma frågor i samma ordning.</p>
+    ${!harNamn() ? duPanel : ""}
+    <div class="ren-ruta" id="dvyta"></div>
+    <div class="dv-lagen">
       <span class="snabb-lagen" role="radiogroup" aria-label="Längd">
         ${["kort", "hel"].map(f => `<button type="button" class="snabb-lage${snabbFormat() === f ? " vald" : ""}" data-snabbformat="${f}"
           role="radio" aria-checked="${snabbFormat() === f}">${SNABB_FORMAT[f].namn}</button>`).join("")}</span>
-      <select id="dsoktenta" aria-label="Vilken tenta" style="${INPSTIL}; width:auto; min-width:190px"${snabbFormat() === "hel" ? "" : " hidden"}>
-        <option value="">Slumpad tenta</option>
-        <optgroup label="BV5-tentorna">
-        ${snabbTentor().map(t => `<option value="${esc(t)}"${snabbValdTenta() === t ? " selected" : ""}>${esc(t)} (${taBank("ta:t:" + t).fragor.length} frågor)</option>`).join("")}
-        </optgroup>
-        ${snabbEgnaTentor().length ? `<optgroup label="Dina uppladdade tentor">
-        ${snabbEgnaTentor().map(t => `<option value="u:${esc(t.id)}"${snabbValdTenta() === "u:" + t.id ? " selected" : ""}>${esc(t.titel)} (${tentaSomBank(t).length} frågor)</option>`).join("")}
-        </optgroup>` : ""}
-      </select>
-      <button class="btn" id="dsokladda"${snabbFormat() === "hel" ? "" : " hidden"}>Ladda upp tenta</button>
-      <button class="btn primary" id="dsok">Starta livematch</button>
-      ${bankTom ? "" : `<button class="btn" id="dklistra">Klistra in en kod</button>`}
-      <button class="btn" data-go="/duell/topp">Topplista</button>
-      <button class="btn" data-go="/duell/rensa">Rensa matcher</button>
+      <span class="snabb-lagen" role="radiogroup" aria-label="Läge">
+        ${["1v1", "ranked"].map(l => `<button type="button" class="snabb-lage${snabbLage() === l ? " vald" : ""}" data-snabblage="${l}"
+          role="radio" aria-checked="${snabbLage() === l}">${SNABB_LAGEN[l].namn}</button>`).join("")}</span>
     </div>
-    <p style="font-size:13px; color:var(--ink-2); margin:2px 0 0; max-width:66ch">
-      ${bankTom ? `<b>Frågebanken är tom</b>, så det går inte att skapa en vanlig utmaning just nu.
-        Livematchen fungerar ändå — den körs på en tenta du laddar upp.`
-        : `<b>Utmaning</b> är asynkron: du skickar en kod och var och en kör när den hinner.`}
-      <b>Livematch</b> samlar er i en lobby, startar samtidigt och håller resultatet dolt
-      tills alla lämnat in. Du paras ihop med andra som är uppkopplade just nu, oavsett grupp, och ni får
-      ${SNABB_ANTAL} frågor ur BV5-tentorna på ${SNABB_MIN} minuter — eller en <b>hel tenta</b> på riktig tentatid,
-      antingen en av BV5-tentorna eller en egen tenta du laddar upp.
-      <b>1v1</b> är du mot en motståndare. <b>Ranked</b> samlar upp till ${SNABB_LAGEN.ranked.max} spelare i
-      samma lobby och räknas mot din ELO.</p>
-    <div id="dsokuppladd" hidden>${tentaUppladdareHtml("su", "Ladda upp en tenta att köra livematch på")}</div>
+    <div class="dv-knappar">
+      <button class="btn primary" id="dsok">Starta livematch</button>
+      <button class="btn" data-go="/duell/ny">Skapa utmaning med kod</button>
+      <button class="btn" id="dklistra">Klistra in en kod</button>
+    </div>
+    <p class="dv-not" id="dvnot"></p>
     <div id="dsoksvar"></div>
+    ${nyhetsPanel("grupp:" + (dstore.grupp || "-"))}
 
     ${(() => {
       /* Bara matcher som faktiskt är på gång visas här. Avslutade och
@@ -31771,6 +31890,9 @@ function viewDuellHub() {
     })()}
 
     <div id="dklistrayta"></div>
+
+    ${rattas.map(u => `<div class="note" style="margin-top:16px"><b>${esc(duellTitel(u))}</b> väntar på att dina essäsvar rättas.
+      <button class="rd-lank" data-go="/duell/m/${encodeURIComponent(u.seed)}" style="margin-left:6px">Visa</button></div>`).join("")}
 
     ${oppna.length ? `
       <h3 style="margin-top:30px">Utmaningar att göra</h3>
@@ -31838,7 +31960,7 @@ function viewDuellHub() {
         ${svaga.slice(0, 5).map(m => `
           <div class="goal" data-klar="0">
             <span class="check-slot"><span class="check-empty"></span></span>
-            <button class="open"${m.modul ? ` data-go="/kurs/${KURSER[0].id}/modul/${m.nr}"` : ""}>
+            <button class="open"${m.modul ? ` data-go="/kurs/${aktivKursId()}/modul/${m.nr}"` : ""}>
               <span class="idx">${m.procent} %</span>
               <span>
                 <span class="t">Modul ${m.nr}${m.modul ? " · " + esc(m.modul.titel) : ""}</span>
@@ -31849,13 +31971,13 @@ function viewDuellHub() {
           </div>`).join("")}
       </div>` : ""}
 
-    ${!minaResultat.length && !oppna.length ? `
-      <div class="empty" style="margin-top:26px">
-        <b>Så kommer ni igång</b>
-        Skriv in ditt namn och en gruppkod som ni bestämmer i kursen. Skapa sedan en utmaning
-        och klistra in koden i gruppchatten. De andra öppnar koden, gör matchen och skickar
-        tillbaka sin resultatkod — klistra in den här, så växer topplistan.
-      </div>` : ""}`;
+    <div class="ren-lankrad">
+      <button class="rd-lank" data-go="/duell/topp">Topplista</button>
+      <button class="rd-lank" data-go="/vanner">Vänner</button>
+      <button class="rd-lank" data-go="/duell/rensa">Rensa matcher</button>
+    </div>
+    ${renVikrad("elo", "Din ELO", String(eloPoang()), eloPanelHtml())}
+    ${renVikrad("dujag", harNamn() ? "Namn och grupp" : "Grupp och topplista", [jag.namn, dstore.grupp].filter(Boolean).join(" · "), (harNamn() ? duPanel : `<div class="panel" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end">${duVal}</div>`) + synkPanel())}`;
 
   kopplaGransFalt("d");
   kopplaAvatarValjare("davatar");
@@ -31892,39 +32014,26 @@ function viewDuellHub() {
     view.querySelectorAll("[data-snabblage]").forEach(x => {
       x.classList.toggle("vald", x === k); x.setAttribute("aria-checked", String(x === k));
     });
+    dvNot();
   }));
   view.querySelectorAll("[data-snabbformat]").forEach(k => k.addEventListener("click", () => {
     dstore.snabbFormat = k.dataset.snabbformat; dsave();
     view.querySelectorAll("[data-snabbformat]").forEach(x => {
       x.classList.toggle("vald", x === k); x.setAttribute("aria-checked", String(x === k));
     });
-    const val = document.getElementById("dsoktenta");
-    if (val) val.hidden = dstore.snabbFormat !== "hel";
-    const ladda = document.getElementById("dsokladda");
-    if (ladda) ladda.hidden = dstore.snabbFormat !== "hel";
-    const yta = document.getElementById("dsokuppladd");
-    if (yta && dstore.snabbFormat !== "hel") yta.hidden = true;
+    dvNot();
   }));
-  const laddaK = document.getElementById("dsokladda");
-  if (laddaK) laddaK.addEventListener("click", () => {
-    const yta = document.getElementById("dsokuppladd");
-    if (yta) yta.hidden = !yta.hidden;
-  });
-  /* En tenta som laddas upp här väljs direkt, utan att sidan ritas om. */
-  kopplaTentaUppladdare("su", t => {
-    const sel = document.getElementById("dsoktenta");
-    if (!sel || tentaSomBank(t).length < 2) return;
-    let grp = sel.querySelector('optgroup[label="Dina uppladdade tentor"]');
-    if (!grp) { grp = document.createElement("optgroup"); grp.label = "Dina uppladdade tentor"; sel.appendChild(grp); }
-    const o = document.createElement("option");
-    o.value = "u:" + t.id;
-    o.textContent = `${t.titel} (${tentaSomBank(t).length} frågor)`;
-    grp.appendChild(o);
-    sel.value = o.value;
-    dstore.snabbTenta = o.value; dsave();
-  });
-  const tval = document.getElementById("dsoktenta");
-  if (tval) tval.addEventListener("change", () => { dstore.snabbTenta = tval.value; dsave(); });
+  const dvNot = () => {
+    const d = dvNu(), quiz = d.v === "q", hel = snabbFormat() === "hel" && !quiz, ranked = snabbLage() === "ranked";
+    view.querySelectorAll('[data-snabbformat="hel"]').forEach(x => { x.disabled = quiz; });
+    const b = d.v && !(d.v === "mix" && hel) ? dvBank(dvVal(d, hel), hel) : null;
+    const essa = !!b && b.fragor.some(q => q.ty === "text"), baraKryss = d.v !== "q" && !b?.egen && !hel;
+    const vad = !d.v ? "" : d.v === "mix" && hel ? `En slumpad tenta ur ${dvKort(d.kid, d.mom)}.`
+      : b ? `${b.titel}: ${hel ? `${b.fragor.length} frågor på ${snabbTidText(dvTid(b, b.fragor.length))}` : `${Math.min(SNABB_ANTAL, b.fragor.length)} ${baraKryss ? "kryssfrågor" : "frågor"} på ${SNABB_MIN} minuter`}.${essa ? " Essäsvaren rättas av AI, och resultatet visas när allas är rättade." : ""}` : "";
+    document.getElementById("dvnot").innerHTML = `${esc(vad)} ${ranked ? `<b>Ranked</b> samlar upp till ${SNABB_LAGEN.ranked.max} spelare och räknas mot din ELO.` : "<b>1v1</b> är du mot en motståndare, utan ELO."} En utmaning med kod kör var och en när de hinner.`;
+    document.getElementById("dsok").disabled = !d.v;
+  };
+  dvKoppla(dvNot);
   const sok = document.getElementById("dsok");
   if (sok) sok.addEventListener("click", async () => {
     const svar = document.getElementById("dsoksvar");
@@ -31934,7 +32043,7 @@ function viewDuellHub() {
     if (n && n !== (jagId().namn || "")) { jagId().namn = n; dsave(); }
     if (!harNamn()) {
       if (svar) svar.innerHTML = `<div class="note" style="margin-top:14px"><b>Skriv ditt namn först</b> — det är det motståndaren ser.</div>`;
-      if (falt) falt.focus();
+      if (falt) { const v = falt.closest("details"); if (v) v.open = true; falt.focus(); }
       return;
     }
     sok.disabled = true;
@@ -32006,206 +32115,6 @@ function ritaKlistra(yta) {
 }
 
 /* ===== Skapa utmaning ===== */
-function viewDuellNy() {
-  const mod = duellModuler();
-  const maxF = duellAntalFragor();
-  const egnaTentor = allaTentor().filter(t => tentaSomBank(t).length >= 2);
-
-  view.innerHTML = `
-    ${duellCrumbs([{ t: "Ny utmaning" }])}
-    <p class="eyebrow">Duell</p>
-    <h1>Skapa en utmaning</h1>
-    <p class="lede">Välj varifrån frågorna ska komma och hur många ni ska köra, så får du en
-    kod att skicka i gruppchatten. Koden bestämmer frågorna — alla som öppnar den får
-    identiska frågor i identisk ordning.</p>
-
-    <div class="rule"></div>
-
-    <label class="w-ctrl" style="min-width:260px; max-width:420px">
-      <span>Frågor från</span>
-      <select id="dkalla" style="${INPSTIL}">
-        <option value="bank">Bibliotekets frågebank (${maxF} frågor)</option>
-        ${egnaTentor.map(t => `<option value="t:${esc(t.id)}">${esc(t.titel)} (${tentaSomBank(t).length} frågor)</option>`).join("")}
-      </select>
-    </label>
-
-    <p style="font-size:13px; color:var(--ink-2); margin:10px 0 0; max-width:66ch">
-      ${egnaTentor.length
-        ? "Dina uppladdade tentor står i listan."
-        : "Har du ingen uppladdad tenta ännu laddar du upp en här nedanför."}
-      Bara kryssfrågor med facit går att tävla på.</p>
-
-    ${tentaUppladdareHtml("du")}
-
-    <div class="panel" style="margin:20px 0" id="dmodulpanel">
-      <h4>Vilka moduler ska ni tävla i?</h4>
-      <p style="font-size:13.5px; color:var(--ink-2); margin:0 0 12px">
-        Kryssa i en eller flera. Väljer du inget körs hela biblioteket — bra när ni pluggar
-        brett, medan en enskild modul är vassare inför ett moment.</p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap" id="dmoduler">
-        ${mod.map(nr => {
-          const m = KURSER[0].moduler.find(x => x.nr === nr);
-          const antalM = duellAntalFragor([nr]);
-          return `<label class="chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:7px; padding:8px 12px">
-            <input type="checkbox" value="${nr}" data-modul style="margin:0">
-            <span>${nr} · ${esc(m ? m.titel : "Modul " + nr)}
-              <span style="color:var(--ink-3)">(${antalM})</span></span>
-          </label>`;
-        }).join("")}
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px">
-        <button class="btn" id="dingenmod" hidden>Rensa valet — kör hela biblioteket</button>
-      </div>
-    </div>
-
-    <div class="note" id="dbank" style="margin-bottom:20px"></div>
-
-    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end">
-      <label class="w-ctrl" style="min-width:150px">
-        <span>Antal frågor</span>
-        <input id="dantal" type="number" min="1" value="10" style="${INPSTIL}">
-      </label>
-      <label class="w-ctrl" style="min-width:120px">
-        <span>Tid (minuter)</span>
-        <input id="dmin" type="number" min="2" max="600" value="15" style="${INPSTIL}">
-      </label>
-      <button class="btn" id="dallt">Kör allt</button>
-    </div>
-    <p style="font-size:13px; color:var(--ink-3); margin:10px 0 0" id="dtips"></p>
-
-    <div style="margin-top:18px">
-      <button class="btn primary" id="dskapa">Skapa utmaningen</button>
-    </div>
-    <div id="dut"></div>`;
-
-  const kalla = document.getElementById("dkalla");
-  const antal = document.getElementById("dantal");
-  const minuter = document.getElementById("dmin");
-  const rutor = [...view.querySelectorAll("[data-modul]")];
-  const valdaModuler = () => rutor.filter(r => r.checked).map(r => Number(r.value));
-  const valdTenta = () => {
-    const v = kalla.value;
-    return v.indexOf("t:") === 0 ? tentaById(v.slice(2)) : null;
-  };
-  const tillgangliga = () => {
-    const t = valdTenta();
-    return t ? Math.max(1, tentaSomBank(t).length) : Math.max(1, duellAntalFragor(valdaModuler()));
-  };
-
-  function uppdatera() {
-    const t = valdTenta();
-    const tak = tillgangliga();
-    const valda = valdaModuler();
-    document.getElementById("dmodulpanel").hidden = !!t;
-    antal.max = tak;
-    if (Number(antal.value) > tak) antal.value = tak;
-    if (Number(antal.value) < 1) antal.value = 1;
-    minuter.value = Math.max(2, Math.round(Number(antal.value) * 1.5)) || 15;
-
-    const ruta = document.getElementById("dbank");
-    ruta.innerHTML = t
-      ? `Ni möts på <b>${esc(t.titel)}</b> — ${tak} ${tak === 1 ? "fråga" : "frågor"} med facit.
-         Frågorna läggs i gruppens databas när du skapar utmaningen, så att de andra kan
-         göra samma tenta. Figurer följer inte med.`
-      : valda.length
-        ? `Urvalet omfattar <b>${tak} ${tak === 1 ? "fråga" : "frågor"}</b> ur
-           ${valda.length === 1 ? modulEtikett(valda) : "modulerna " + valda.join(", ")}.`
-        : `Frågebanken innehåller <b>${maxF} frågor</b> fördelade på
-           ${mod.length === 1 ? "modul " + mod[0] : `modulerna ${mod.join(", ")}`}.
-           Snabbmatchen tar en fråga från varje vald modul i tur och ordning.`;
-
-    document.getElementById("dtips").textContent =
-      `Skriv hur många frågor ni vill köra — allt från 1 till ${tak}. ”Kör allt” tar hela urvalet.`;
-    const rensa = document.getElementById("dingenmod");
-    if (rensa) rensa.hidden = !valda.length;
-    rutor.forEach(r => {
-      const etikett = r.closest("label");
-      if (!etikett) return;
-      etikett.className = r.checked ? "chip accent" : "chip";
-      etikett.style.cssText = "cursor:pointer; display:inline-flex; align-items:center; gap:7px; padding:8px 12px";
-    });
-  }
-
-  /* En tenta som laddas upp här väljs direkt som frågekälla. */
-  kopplaTentaUppladdare("du", t => {
-    const o = document.createElement("option");
-    o.value = "t:" + t.id;
-    o.textContent = `${t.titel} (${tentaSomBank(t).length} frågor)`;
-    kalla.appendChild(o);
-    kalla.value = "t:" + t.id;
-    uppdatera();
-  });
-
-  kalla.addEventListener("change", uppdatera);
-  rutor.forEach(r => r.addEventListener("change", uppdatera));
-  antal.addEventListener("input", () => {
-    const tak = tillgangliga();
-    if (Number(antal.value) > tak) antal.value = tak;
-    minuter.value = Math.max(2, Math.round(Number(antal.value) * 1.5)) || 15;
-  });
-  document.getElementById("dingenmod").addEventListener("click", () => {
-    rutor.forEach(r => { r.checked = false; }); uppdatera();
-  });
-  document.getElementById("dallt").addEventListener("click", () => {
-    antal.value = tillgangliga();
-    uppdatera();
-  });
-  uppdatera();
-
-  document.getElementById("dskapa").addEventListener("click", async () => {
-    const ut = document.getElementById("dut");
-    if (!harNamn()) {
-      ut.innerHTML = `<div class="note" style="margin-top:18px">
-        <b>Skriv in ditt namn först</b> — gå tillbaka till <button class="btn" data-go="/duell" style="margin-left:6px">Duell</button>
-        och fyll i namn och gruppkod, annars vet de andra inte vem koden kommer från.</div>`;
-      return;
-    }
-    const t = valdTenta();
-    const tak = tillgangliga();
-    const n = Math.max(1, Math.min(Number(antal.value) || 10, tak));
-    const knapp = document.getElementById("dskapa");
-
-    if (t) {
-      if (SYNK.lage !== "pa") {
-        ut.innerHTML = `<div class="note" style="margin-top:18px; background:color-mix(in srgb, var(--warn) 12%, transparent)">
-          <b>Tentaduell kräver att du är uppkopplad.</b> Frågorna måste läggas i gruppens
-          databas för att de andra ska kunna göra samma tenta — de får inte plats i en kod.
-          Koppla på live-topplistan under Duell, så går det.</div>`;
-        return;
-      }
-      knapp.textContent = "Delar tentan…";
-      const gick = await synkPubliceraTenta(t);
-      knapp.textContent = "Skapa utmaningen";
-      if (!gick) {
-        ut.innerHTML = `<div class="note" style="margin-top:18px; background:color-mix(in srgb, var(--err) 10%, transparent)">
-          <b>Tentan kunde inte delas.</b>
-          ${SYNK.skrivfel ? esc("Databasen svarade: " + SYNK.skrivfel) : "Försök igen om en stund."}
-          <br><span style="font-size:13px">Har du uppdaterat säkerhetsreglerna i Firebase?
-          Tentaduellerna behöver regeln för <span style="font-family:var(--mono)">tentor</span>.</span></div>`;
-        return;
-      }
-    }
-
-    const u = skapaUtmaning(t ? "t" : "s", n, Math.max(2, Number(minuter.value) || 15), valdaModuler(), t);
-    sparaUtmaning(u);
-    const kod = utmaningKod(u);
-    ut.innerHTML = `
-      <div class="rule"></div>
-      <h3>${esc(duellTitel(u))}</h3>
-      <p style="color:var(--ink-2); font-size:14px; margin:0">
-        ${u.antal} ${u.antal === 1 ? "fråga" : "frågor"} · ${u.minuter} minuter${
-          u.tenta ? " · delad tenta"
-          : u.moduler && u.moduler.length ? " · " + esc(modulEtikett(u.moduler))
-          : " · alla moduler"}${u.grupp ? ` · grupp ${esc(u.grupp)}` : " · ingen gruppkod"}</p>
-      ${kodruta(kod, "Skicka den här koden till kursen",
-        "Klistra in den i gruppchatten. Den som klickar på länken hamnar direkt i matchen.")}
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px">
-        <button class="btn primary" data-go="/duell/k/${encodeURIComponent(kod)}">Gör matchen själv nu</button>
-        <button class="btn" data-go="/duell">Till duellsidan</button>
-      </div>`;
-    kopplaKopiering(ut);
-  });
-}
 
 
 /* ===== Öppna en utmaning ===== */
@@ -32217,8 +32126,11 @@ function viewDuellKod(kod) {
       <p style="margin-top:16px"><button class="btn" data-go="/duell">Till duellsidan</button></p>`;
     return;
   }
+  /* Matcher och topplista ligger per kurs: byt till tentans kurs. */
+  try { const kb = /^ta:[ikqe]:/.test(u.tenta) ? taBank(u.tenta) : null; if (kb && kb.kurs) sattAktivKurs(kb.kurs); } catch (e) {}
   const kant = utmaningById(u.seed);
   if (kant) u = { ...u, egen: kant.egen };
+  if (duellVantarForsok(u.seed)) { go("#/duell/m/" + encodeURIComponent(u.seed)); return; }
   const jag = jagId();
   const mitt = resultatAlla().find(r => r.seed === u.seed && r.pid === jag.id);
   const minGrupp = (dstore.grupp || "").toUpperCase();
@@ -32655,7 +32567,7 @@ async function synkStarta() {
 
     if (!grupp) {
       /* Utan gruppkod finns ingen topplista att lyssna på, men kontot,
-         vännerna och chatten fungerar ändå. */
+         och vännerna fungerar ändå. */
       SYNK.stoppa = () => {};
       SYNK.lage = "pa";
       SYNK.fel = "Sätt en gruppkod för att se gruppens topplista.";
@@ -32915,7 +32827,7 @@ function synkPanel() {
         : SYNK.lage === "pa" && !grupp ? `
         <p style="font-size:13.5px; color:var(--ink-2); margin:0">
           Uppkopplad, men utan gruppkod finns ingen topplista att visa. Sätt en gruppkod ovan —
-          den avgör vilken topplista du hamnar på. Vänner och chatt fungerar redan.</p>`
+          den avgör vilken topplista du hamnar på. Vänner fungerar redan.</p>`
         : SYNK.lage === "pa" ? `
         <p style="font-size:13.5px; color:var(--ink-2); margin:0">
           Kopplad till grupp <b>${esc(grupp)}</b>${grupp === OPPEN_GRUPP && !dstore.grupp ? " (den öppna gruppen för alla utan egen kod)" : ""}${spelare ? ` · ${spelare} ${spelare === 1 ? "spelare" : "spelare"} har lämnat in` : " · inga resultat ännu"}.
@@ -33380,7 +33292,7 @@ function liveAndrad() {
     LIVE.id,
     LIVE.match ? [LIVE.match.lage, LIVE.match.startar, LIVE.match.slutar, LIVE.match.slappt].join("~") : "-",
     /* avataren ingår: byter någon emoji i lobbyn ska remsan ritas om */
-    LIVE.spelare.map(s => [s.uid, s.namn, s.avatar, s.pos, s.klar ? 1 : 0, s.procent].join("~")).join(","),
+    LIVE.spelare.map(s => [s.uid, s.namn, s.avatar, s.pos, s.klar ? 1 : 0, s.procent, s.gjorda === "rattas" ? 1 : 0].join("~")).join(","),
     LIVE.fel, LIVE.spelarfel
   ].join("|");
   if (sig === _liveSig) return;
@@ -33554,7 +33466,7 @@ function liveRemsaInnehall() {
     const nuPos = vid >= 0 ? Math.round(((vid + 0.5) / n) * 100) : -1;
     const forraNu = _lpForraNu[s.uid] !== undefined && _lpForraNu[s.uid] >= 0 ? _lpForraNu[s.uid] : nuPos;
     _lpForraNu[s.uid] = nuPos;
-    const text = s.klar ? "klar" : startat ? `fråga ${vid + 1} av ${n} · ${antal} besvarade` : "ej startat";
+    const text = s.klar ? "klar" : spelareRattas(s) ? "inlämnat, essäsvaren rättas" : startat ? `fråga ${vid + 1} av ${n} · ${antal} besvarade` : "ej startat";
     return `<div class="lp-rad${s.uid === SYNK.uid ? " du" : ""}${s.klar ? " klar" : ""}">
       <span class="lp-namn">${esc(giltigAvatar(s.avatar) || STANDARDAVATAR)} ${esc(s.namn || "Okänd")}${s.uid === SYNK.uid ? " (du)" : ""}</span>
       <span class="lp-bar" data-mal="${synlig}" data-pct="${pct}" data-pctfran="${forraPct}" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${antal}" aria-label="${esc(s.namn || "Okänd")}: ${antal} av ${n} besvarade">
@@ -33591,7 +33503,7 @@ function tagRetur() {
 function liveLank(id, grupp) {
   const g = arSnabb(id) ? OPPEN_GRUPP : (grupp || dstore.grupp || "").toUpperCase();
   return location.origin + location.pathname + "#/duell/live/" + encodeURIComponent(id)
-    + (g ? "/g/" + encodeURIComponent(g) : "");
+    + (g ? "/g/" + encodeURIComponent(g) + (arHuvudkurs() ? "" : "/k/" + aktivKursId()) : "");
 }
 
 function liveLankruta(lank, id) {
@@ -33603,7 +33515,7 @@ function liveLankruta(lank, id) {
         ${qr ? `<div class="qrruta">${qr}<span>Skanna med mobilkameran</span></div>` : ""}
         <div style="flex:1; min-width:200px">
           <p style="font-size:13.5px; color:var(--ink-2); margin:0 0 12px">
-            ${qr ? "Håll kameran mot koden, eller skicka länken i chatten." : "Skicka länken i chatten."}
+            ${qr ? "Håll kameran mot koden, eller skicka länken i er gruppchatt." : "Skicka länken i er gruppchatt."}
             Den som öppnar den hamnar direkt i lobbyn — och byter grupp på köpet om det behövs.</p>
           <textarea readonly rows="2" style="${KODSTIL}" data-kopiera>${esc(lank)}</textarea>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px">
@@ -33641,6 +33553,7 @@ function liveFacitLista(u, id) {
         ? rattaFlerval(mitt, f.svar, 1).allt
         : rattaAlternativ(f).includes(mitt));
     const ref = f.mal ? malRef(f.mal) : null;
+    if (f.typ === "text") return liveFacitEssa(f, i, t.fragor.length, forsok, mitt);
     return `
       <div class="qcard tres" data-status="${!forsok ? "obedomd" : ratt ? "ratt" : "fel"}" style="max-width:none">
         <div class="qnum">Fråga ${i + 1} av ${t.fragor.length}
@@ -33673,7 +33586,7 @@ function liveFacitLista(u, id) {
 
 /* ---------- vyn ---------- */
 function viewDuellLive(id, lankgrupp) {
-  if (!id) { viewDuellLiveNy(); return; }
+  if (!id) { go("#/duell"); return; }
 
   /* Länken kan bära gruppkoden. Står man på en annan grupp byter man inte
      i smyg — det skulle flytta ens egen topplista — utan får frågan. */
@@ -33844,7 +33757,8 @@ function viewDuellLive(id, lankgrupp) {
   }
 
   /* ---- läge 2: matchen är igång, jag är inte klar ---- */
-  if (!oppet && (!min || !min.klar)) {
+  const mittVantar = liveLokaltForsok(id);
+  if (!oppet && (!min || !min.klar) && !mittVantar) {
     /* Kommer man hit står matchen och går utan att ens försök startat. Två
        skäl finns: frågorna hämtas fortfarande hem, eller så ligger ett annat
        försök i vägen. Båda ska synas, och det ska alltid finnas en väg in. */
@@ -33918,13 +33832,14 @@ function viewDuellLive(id, lankgrupp) {
     view.innerHTML = `
       ${duellCrumbs([{ t: "Livematch" }])}
       <p class="eyebrow">Livematch · väntar</p>
-      <h1>Klar — nu väntar vi på de andra</h1>
-      <p class="lede">Resultatet visas när alla lämnat in, eller när tiden går ut
+      <h1>${mittVantar && duellVantar(mittVantar) ? "Dina essäsvar rättas" : kvar.length && kvar.every(spelareRattas) ? "Essäsvaren rättas" : "Klar — nu väntar vi på de andra"}</h1>
+      ${mittVantar && duellVantar(mittVantar) ? duellVantarKort(mittVantar) : ""}
+      <p class="lede">Resultatet visas när alla lämnat in${liveHarEssa(m) ? " och allas essäsvar är rättade" : ""}, eller när tiden går ut
       ${m.slutar ? `klockan ${new Date(m.slutar).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })}` : ""}.
       Så länge ser du bara hur långt de kommit.</p>
 
       <div class="panel" style="margin-top:20px">
-        <h4>Kvar att lämna in (${kvar.length})</h4>
+        <h4>${kvar.length && kvar.every(spelareRattas) ? "Rättas nu" : "Inte klara än"} (${kvar.length})</h4>
         <div id="liveremsa">${liveRemsaInnehall()}</div>
       </div>
 
@@ -33960,7 +33875,7 @@ function viewDuellLive(id, lankgrupp) {
   /* ELO delas ut en gång per match. eloRegistrera är idempotent på matchens
      id, så en ny ögonblicksbild eller en omritning kan inte dubblera poängen.
      Alla räknar ur samma spelarlista och kommer därför till samma placering. */
-  const eloRad = m.elo ? eloRegistrera(m.seed || id, LIVE.spelare) : null;
+  const eloRad = m.elo && !LIVE.spelare.some(spelareRattas) ? eloRegistrera(m.seed || id, LIVE.spelare) : null;
   const eloTabell = m.elo ? eloResultat(LIVE.spelare) : [];
   const eloFor = uid => {
     const r = eloTabell.find(x => x.uid === uid);
@@ -33991,7 +33906,7 @@ function viewDuellLive(id, lankgrupp) {
             <td style="white-space:nowrap">${s.klar
               ? `<b>${s.procent} %</b> <span style="color:var(--ink-3)">(${s.ratt}/${s.av})</span>
                  ${arGodkand(s.procent) ? `<span class="chip done" style="margin-left:6px">godkänd</span>` : ""}`
-              : `<span style="color:var(--ink-3)">lämnade aldrig in</span>`}</td>
+              : `<span style="color:var(--ink-3)">${spelareRattas(s) ? "essäsvaren rättas" : "lämnade aldrig in"}</span>`}</td>
             <td style="white-space:nowrap; color:var(--ink-3)">${s.klar && s.tid ? fmtTid(s.tid * 1000) : "–"}</td>
             ${m.elo ? `<td style="white-space:nowrap; font-weight:600; color:${
               ep > 0 ? "var(--ok)" : ep < 0 ? "var(--err)" : "var(--ink-3)"}">${
@@ -34005,7 +33920,7 @@ function viewDuellLive(id, lankgrupp) {
       ${eloRad
         ? `Du kom på plats ${eloRad.plats}${eloRad.delad ? " (delad)" : ""} av ${LIVE.spelare.length}
            och fick <b>${eloRad.poang > 0 ? "+" : ""}${eloRad.poang}</b> poäng.`
-        : "Din poäng är redan inräknad."}
+        : LIVE.spelare.some(spelareRattas) ? "Poängen delas ut när allas essäsvar är rättade." : "Din poäng är redan inräknad."}
       Din ELO är nu <b>${eloPoang()}</b>.
       <div style="margin-top:10px"><button class="btn" data-go="/duell">Se din ELO-historik</button></div>
     </div>` : ""}
@@ -34039,7 +33954,7 @@ function viewDuellLive(id, lankgrupp) {
   const lfd = document.getElementById("lfacit");
   if (lfd) lfd.addEventListener("toggle", () => {
     const ruta = document.getElementById("lfacitin");
-    if (lfd.open && ruta && !ruta.dataset.klar) { ruta.dataset.klar = "1"; ruta.innerHTML = liveFacitLista(u, id); }
+    if (lfd.open && ruta && !ruta.dataset.klar) { ruta.dataset.klar = "1"; ruta.innerHTML = liveFacitLista(u, id); fyllBilder(ruta); }
   });
   const av2 = document.getElementById("lavbryt2");
   if (av2) av2.addEventListener("click", async () => {
@@ -34061,8 +33976,8 @@ function viewDuellLive(id, lankgrupp) {
    kvar, eller öppnar en egen och väntar där. Två som söker samtidigt hittar
    varandra: den med den nyare lobbyn stänger sin och går in i den äldre.
    Värden startar matchen, resten sköts av den vanliga livematchen.
-   Frågorna är BV5-tentorna, som finns i varje kopia av biblioteket, så
-   ingenting behöver delas via databasen.
+   Kursernas tentor finns i varje kopia av biblioteket, så bara egna
+   uppladdade tentor behöver delas via databasen.
    ===================================================================== */
 const TA_BANK_ID = "ta:bv5";
 const TA_BANK_TITEL = "BV5-tentorna (Tentaanalys)";
@@ -34137,22 +34052,6 @@ function snabbFormat(m) {
   const f = m ? (m.snabbFormat || "kort") : (dstore.snabbFormat || "kort");
   return f === "hel" ? "hel" : "kort";
 }
-/* Vald tenta för hel tenta: namnet på en BV5-tenta, "u:<id>" för en egen
-   uppladdad, eller "" = slumpas bland BV5-tentorna. */
-function snabbValdTenta() {
-  const v = dstore.snabbTenta || "";
-  if (v.indexOf("u:") === 0) return tentaById(v.slice(2)) ? v : "";
-  return v && snabbTentor().includes(v) ? v : "";
-}
-function snabbEgnaTentor() {
-  try { return allaTentor().filter(t => tentaSomBank(t).length >= 2 && !String(t.kalla || "").startsWith("tentaanalys:")); }
-  catch (e) { return []; }
-}
-function snabbTentor() {
-  let D = null;
-  try { D = taData(); } catch (e) { return []; }
-  return (D && D.tentor || []).filter(t => taBank("ta:t:" + t).fragor.length >= 20);
-}
 function snabbTid(antal) { return antal > 140 ? 240 : antal > 60 ? 225 : Math.max(10, Math.round(antal * 1.5)); }
 
 function snabbRot() {
@@ -34180,7 +34079,8 @@ async function snabbOppna(lage, format, tenta) {
     if (snabbLage(m) !== lage) continue;
     if ((Number(m.antalSpelare) || 1) >= snabbMax(m)) continue;
     if (snabbFormat(m) !== format) continue;
-    if (format === "hel" && tenta && (tenta.indexOf("u:") === 0 ? m.tentaVal !== tenta : m.tentaNamn !== tenta)) continue;
+    /* Samma val, eller en lobby som redan står på just den här tentan. */
+    if (m.tentaVal !== tenta && !(format === "hel" && m.tenta === tenta)) continue;
     /* en annan version av biblioteket – frågorna skulle inte stämma */
     if (String(m.tenta || TA_BANK_ID).indexOf("ta:") === 0 && m.bankAntal &&
         m.bankAntal !== taBank(m.tenta || TA_BANK_ID).fragor.length) continue;
@@ -34197,36 +34097,22 @@ async function snabbSkapa(lage, format, tenta) {
   const id = "snabb-" + nyttFro();
   const nu = Date.now();
   const hel = format === "hel";
-  let namn = "", bankId = TA_BANK_ID, bankStorlek = 0, minuter = SNABB_MIN;
-  const egen = hel && tenta && tenta.indexOf("u:") === 0 ? tentaById(tenta.slice(2)) : null;
-  if (egen) {
-    /* En egen tenta delas i den öppna gruppen, så att den som hamnar i
-       lobbyn kan hämta frågorna och figurerna. */
-    const fr = tentaSomBank(egen);
-    if (fr.length < 2) throw new Error("Tentan har för få frågor med facit.");
-    if (!await synkPubliceraTenta(egen, OPPEN_GRUPP)) {
-      throw new Error("Tentan kunde inte delas" + (SYNK.skrivfel ? ` (databasen svarade ${SYNK.skrivfel})` : "") + ".");
-    }
-    namn = egen.titel || "Uppladdad tenta";
-    bankId = egen.id; bankStorlek = fr.length;
-    minuter = Number(egen.tid) > 0 ? Number(egen.tid) : snabbTid(fr.length);
-  } else if (hel) {
-    const alla = snabbTentor();
-    if (!alla.length) throw new Error("Det finns inga hela tentor i den här versionen.");
-    namn = tenta && alla.includes(tenta) ? tenta : alla[Math.floor(Math.random() * alla.length)];
-    bankId = "ta:t:" + namn;
-    bankStorlek = taBank(bankId).fragor.length;
-    minuter = snabbTid(bankStorlek);
-  } else {
-    bankStorlek = taBank(bankId).fragor.length;
+  const b = dvBank(tenta, hel);
+  if (!b || b.fragor.length < 2) throw new Error("Tentan har för få frågor med facit.");
+  /* En egen tenta delas i den öppna gruppen, så att den som hamnar i lobbyn
+     kan hämta frågorna och figurerna. De inbyggda finns redan hos alla. */
+  if (b.egen && !await synkPubliceraTenta(b.egen, OPPEN_GRUPP)) {
+    throw new Error("Tentan kunde inte delas" + (SYNK.skrivfel ? ` (databasen svarade ${SYNK.skrivfel})` : "") + ".");
   }
-  const antal = hel ? bankStorlek : SNABB_ANTAL;
+  const namn = b.titel, bankId = b.id, bankStorlek = b.fragor.length;
+  const antal = hel ? bankStorlek : Math.min(SNABB_ANTAL, bankStorlek);
+  const minuter = hel ? dvTid(b, antal) : SNABB_MIN;
   await rot.doc(id).set({
     uid: SYNK.uid, pid: jag.id, namn: jag.namn || "Okänd",
     seed: id, typ: "s", antal, minuter, moduler: [],
-    tenta: bankId, tentaTitel: hel ? `${L.namn} · ${namn}` : L.titel, bank: bankAvtryck(),
+    tenta: bankId, tentaTitel: `${L.namn} · ${namn}`, bank: bankAvtryck(),
     elo: L.elo, snabb: true, snabbLage: lage, snabbFormat: hel ? "hel" : "kort",
-    tentaNamn: namn, tentaVal: hel ? (tenta || "") : "", antalSpelare: 1, nedrakningTill: 0,
+    tentaNamn: namn, tentaVal: tenta || "", antalSpelare: 1, nedrakningTill: 0,
     bankAntal: bankStorlek, puls: nu,
     lage: "lobby", startar: 0, slutar: 0, slappt: false, klient: nu
   });
@@ -34238,7 +34124,8 @@ async function snabbSok(knapp, lage, format, tenta) {
   if (SNABB.letar) return;
   lage = SNABB_LAGEN[lage] ? lage : "1v1";
   format = format === "hel" || format === "kort" ? format : snabbFormat();
-  tenta = format === "hel" ? (tenta === undefined ? snabbValdTenta() : tenta) : "";
+  tenta = tenta || dvVal(null, format === "hel");
+  if (tenta.indexOf("ta:q:") === 0) format = "kort";      // quizfrågor har ingen hel tenta
   SNABB.letar = true;
   SNABB.borta = "";
   const status = t => { if (knapp) knapp.textContent = t; };
@@ -34252,7 +34139,7 @@ async function snabbSok(knapp, lage, format, tenta) {
         ? "Den här vyn får inte nå databasen. Öppna biblioteket på dess vanliga adress."
         : "Du är inte uppkopplad mot databasen." + (SYNK.fel ? " " + SYNK.fel : ""));
     }
-    if (!taBank(TA_BANK_ID).fragor.length) throw new Error("BV5-tentornas frågor saknas i den här versionen.");
+    if (!tenta) throw new Error("Det finns ingen tenta i " + aktivKurs().titel + " ännu. Ladda upp en egen, så körs livematchen på den.");
     status("Söker spelare…");
     let lista = [];
     try { lista = await snabbOppna(lage, format, tenta); }
@@ -34425,7 +34312,7 @@ function viewSnabbLobby(id, m) {
     ${duellCrumbs([{ t: "Livematch" }])}
     <p class="eyebrow">Livematch · ${L.namn} · ${SNABB_FORMAT[snabbFormat(m)].namn}${ranked ? ` · ${LIVE.spelare.length}/${L.max} spelare` : ""}</p>
     <h1>${rubrik}</h1>
-    <p class="lede">${snabbFormat(m) === "hel" ? `Hel tenta: <b>${esc(m.tentaNamn || "")}</b> · ${m.antal} frågor` : `${m.antal} frågor ur BV5-tentorna`} · ${snabbTidText(m.minuter)} ·
+    <p class="lede"><b>${esc(m.tentaNamn || "BV5-tentorna")}</b> · ${m.antal} frågor · ${snabbTidText(m.minuter)} ·
       ${L.elo ? `räknas mot din ELO (just nu <b>${eloPoang()}</b>)` : "räknas inte mot ELO"}.
       Alla får samma frågor och startar samtidigt, och resultatet visas när alla lämnat in.</p>
 
@@ -34448,7 +34335,7 @@ function viewSnabbLobby(id, m) {
       ${liveLankruta(liveLank(id), id)}</details>` : ""}
     <p style="font-size:13px; color:var(--ink-3); margin:12px 0 0; max-width:66ch">
       Lobbyn är öppen för alla som använder biblioteket, oavsett gruppkod. Vill du köra med
-      kompisar: välj samma läge och tryck Starta livematch samtidigt, så hamnar ni i samma lobby.</p>`;
+      kompisar: välj samma tenta och läge och tryck Starta livematch samtidigt, så hamnar ni i samma lobby.</p>`;
 
   kopplaAvatarValjare("llobbyavatar", () => { liveGaMed(id); });
   kopplaKopiering();
@@ -34531,155 +34418,6 @@ function snabbTidText(min) {
   return `${h} h${r ? " " + r + " min" : ""}`;
 }
 
-function viewDuellLiveNy() {
-  /* Livematchen körs numera bara på en uppladdad tenta. Steget "Vilka moduler?"
-     och bibliotekets egen frågebank är borta härifrån — den som vill tävla på
-     bibliotekets frågor gör det med en vanlig utmaning i stället. */
-  const egnaTentor = allaTentor().filter(t => tentaSomBank(t).length >= 2);
-
-  if (SYNK.lage !== "pa") {
-    view.innerHTML = `
-      ${duellCrumbs([{ t: "Ny livematch" }])}
-      <p class="eyebrow">Livematch</p>
-      <h1>Live kräver uppkoppling</h1>
-      <div class="note" style="margin-top:18px">
-        <b>${SYNK.blockerad
-          ? "Den här vyn visas inuti Claude och får inte nå någon databas."
-          : "Du är inte uppkopplad mot databasen."}</b>
-        Sätt en gruppkod på duellsidan och vänta tills det står att du är uppkopplad, så går det.
-        Den vanliga utmaningen med kod fungerar utan uppkoppling.</div>
-      <p style="margin-top:16px"><button class="btn" data-go="/duell">Till duellsidan</button></p>`;
-    return;
-  }
-
-  view.innerHTML = `
-    ${duellCrumbs([{ t: "Ny livematch" }])}
-    <p class="eyebrow">Livematch</p>
-    <h1>Starta en livematch</h1>
-    <p class="lede">Alla i lobbyn får frågorna samtidigt och svarar i egen takt. Under tiden ser
-    ni hur många frågor de andra hunnit svara på, men inte vilken de står på eller hur det går —
-    resultatet visas först när alla lämnat in. Matchen körs på en <b>tenta du laddar upp</b>, och
-    frågorna delas med gruppen automatiskt så att de andra inte behöver ha filen.</p>
-
-    <div class="rule"></div>
-
-    ${tentaUppladdareHtml("lu", "Ladda upp tentan ni ska tävla på")}
-
-    <label class="w-ctrl" style="min-width:260px; max-width:440px; margin-top:6px">
-      <span>Tenta att tävla på</span>
-      <select id="lkalla" style="${INPSTIL}">
-        <option value="${TA_BANK_ID}">${esc(TA_BANK_TITEL)} (${taBank(TA_BANK_ID).fragor.length} frågor)</option>
-        ${egnaTentor.map(t => `<option value="t:${esc(t.id)}">${esc(t.titel)} (${tentaSomBank(t).length} frågor)</option>`).join("")}
-      </select>
-    </label>
-
-    <p style="font-size:13px; color:var(--ink-2); margin:10px 0 0; max-width:66ch">
-      ${egnaTentor.length
-        ? "Dina uppladdade tentor står i listan."
-        : "Ladda upp en tenta-PDF här ovanför, så blir den valbar."}
-      Bara kryssfrågor med facit går att tävla på — skrivfrågor kan inte rättas automatiskt mitt i
-      en match och hoppas därför över.</p>
-
-    <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; margin-top:18px">
-      <label class="w-ctrl" style="min-width:150px">
-        <span>Antal frågor</span>
-        <input id="lantal" type="number" min="1" value="10" style="${INPSTIL}">
-      </label>
-      <label class="w-ctrl" style="min-width:120px">
-        <span>Tid (minuter)</span>
-        <input id="lmin" type="number" min="2" max="600" value="15" style="${INPSTIL}">
-      </label>
-      ${gransFaltHtml("l")}
-      ${avatarValjareHtml("lavatar", "Din emoji")}
-    </div>
-    <p style="font-size:13px; color:var(--ink-3); margin:10px 0 0" id="ltips"></p>
-
-    <div class="panel" style="margin-top:18px">
-      <h4>Rankning</h4>
-      <label class="chip" style="cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:9px 13px">
-        <input type="checkbox" id="lelo" style="margin:0">
-        <span>Räkna ELO-poäng på den här matchen</span>
-      </label>
-      <p style="font-size:13px; color:var(--ink-2); margin:12px 0 0; max-width:66ch">
-        Slår du på det får vinnaren <b>+${ELO_TOPP}</b> och sist <b>−${ELO_TOPP}</b>, med resten jämnt
-        fördelat efter placering — så att botten alltid tappar poäng. Med två spelare blir det
-        +${ELO_TOPP} och −${ELO_TOPP}. Poängen läggs till din egen ELO när resultatet öppnas.
-        Din ELO nu: <b>${eloPoang()}</b>.</p>
-    </div>
-
-    <div style="margin-top:18px">
-      <button class="btn primary" id="lskapa">Öppna lobbyn</button>
-    </div>
-    <div id="lut"></div>`;
-
-  const kalla = document.getElementById("lkalla");
-  const antal = document.getElementById("lantal");
-  const minuter = document.getElementById("lmin");
-  const tips = document.getElementById("ltips");
-  const skapa = document.getElementById("lskapa");
-
-  const valdTenta = () => {
-    const v = kalla.value || "";
-    if (v === TA_BANK_ID) return { id: TA_BANK_ID, titel: TA_BANK_TITEL, virtuell: true };
-    return v.indexOf("t:") === 0 ? tentaById(v.slice(2)) : null;
-  };
-  const tillgangliga = () => {
-    const t = valdTenta();
-    return t ? (t.virtuell ? taBank(t.id).fragor.length : tentaSomBank(t).length) : 0;
-  };
-  const uppdatera = () => {
-    const n = tillgangliga();
-    if (+antal.value > n) antal.value = Math.max(1, n);
-    skapa.disabled = !n;
-    tips.textContent = n
-      ? `${n} frågor att välja bland. Alla får samma frågor i samma ordning som i originalfilen.`
-      : "Välj BV5-tentorna eller ladda upp en tenta-PDF.";
-  };
-  kalla.addEventListener("change", uppdatera);
-  antal.addEventListener("input", uppdatera);
-  kopplaGransFalt("l");
-  kopplaAvatarValjare("lavatar");
-  uppdatera();
-
-  /* En tenta som laddas upp här väljs direkt som frågekälla, utan omritning —
-     annars försvinner beskedet om vad som lästes in. */
-  kopplaTentaUppladdare("lu", t => {
-    const tom = kalla.querySelector('option[value=""]');
-    if (tom) tom.remove();
-    const o = document.createElement("option");
-    o.value = "t:" + t.id;
-    o.textContent = `${t.titel} (${tentaSomBank(t).length} frågor)`;
-    kalla.appendChild(o);
-    kalla.value = "t:" + t.id;
-    uppdatera();
-  });
-
-  skapa.addEventListener("click", async () => {
-    const tenta = valdTenta();
-    const tillg = tillgangliga();
-    if (!tenta || !tillg) return;
-    const n = Math.max(1, Math.min(Number(antal.value) || 10, tillg));
-    const min = Math.max(2, Math.min(Number(minuter.value) || 15, 600));
-    const elo = !!document.getElementById("lelo").checked;
-    skapa.disabled = true; skapa.textContent = "Öppnar…";
-    const u = skapaUtmaning("s", n, min, [], tenta);
-    u.elo = elo;
-    try {
-      const gick = tenta.virtuell ? true : await synkPubliceraTenta(tenta);
-      if (!gick) throw new Error("Tentan kunde inte delas med gruppen" +
-        (SYNK.skrivfel ? ` (databasen svarade ${SYNK.skrivfel})` : "") +
-        ". Kontrollera att du är uppkopplad — eller välj BV5-tentorna, som inte behöver delas.");
-      await liveSkapa(u);
-      await liveGaMed(u.seed);
-      go("#/duell/live/" + encodeURIComponent(u.seed));
-    } catch (e) {
-      skapa.disabled = false; skapa.textContent = "Öppna lobbyn";
-      document.getElementById("lut").innerHTML = `
-        <div class="note" style="margin-top:16px; background:color-mix(in srgb, var(--warn) 12%, transparent)">
-          <b>Matchen kunde inte skapas.</b> ${esc(String(e && e.message || e))}</div>`;
-    }
-  });
-}
 
 function viewDuellNollstall() {
   let fanns = false;
@@ -36174,6 +35912,7 @@ function duellTillampaBedomning(forsok, tenta, v) {
 function duellVantarText(duell, tenta) {
   const n = duellSkrivfragor(tenta).length;
   if (!n) return "";
+  if (!rattServerSaknas()) return `AI rättar allas essäsvar mot samma facit och med samma regler. Ett resultat räknas in i matchen först när alla spelarens essäsvar är rättade.`;
   const host = arDuellHost(duell);
   if (host && !aiAktiv()) {
     return `Matchen har ${n} ${n === 1 ? "skrivfråga" : "skrivfrågor"} och du är den som skapade den.
@@ -36245,7 +35984,6 @@ function render() {
     try { duellSlutaLyssna(); } catch (e) {}
     if (_duellAvStatus) { try { _duellAvStatus(); } catch (e) {} _duellAvStatus = null; }
   }
-  if (r.name !== "chatt") chattSluta();
   if (r.name === "historik") viewHistorik();
   else if (r.name === "dela") viewDela(r.del);
   else if (r.name === "om") viewOmOss();
@@ -36277,9 +36015,6 @@ function render() {
   else if (r.name === "kalender") viewKalender();
   else if (r.name === "studiemal") viewStudiemal(r);
   else if (r.name === "vanner") viewVanner();
-  else if (r.name === "chattlista") viewChattLista();
-  else if (r.name === "chattny") viewChattNy();
-  else if (r.name === "chatt") viewChatt(r.id);
   else if (r.name === "egenny") viewEgenNy();
   else if (r.name === "egen") viewEgen(r.id);
   else if (r.name === "egenmaterial") viewEgenMaterial(r.id);
@@ -39204,11 +38939,11 @@ document.addEventListener("keydown", e => {
 
 
 /* =====================================================================
-   KONTO, VÄNNER OCH CHATT
+   KONTO OCH VÄNNER
 
    Duellerna körs anonymt och gör det fortfarande — ingen behöver logga in
    för att tävla. Men ett anonymt konto lever bara i den webbläsaren: rensar
-   man webbläsardata eller byter telefon är det borta. Vänner och chatt
+   man webbläsardata eller byter telefon är det borta. Vänner
    kräver därför att man loggar in med Google, och den inloggningen LÄNKAS
    till det anonyma kontot så att uid:t — och därmed alla gamla resultat —
    följer med.
@@ -39297,7 +39032,6 @@ const KONTO = {
   vanner: [],          // [{ uid, namn, avatar, sedan }]
   inkomna: [],         // [{ uid, namn, avatar, nar }]
   skickade: [],        // [{ uid, namn, avatar, nar }]
-  chattar: [],         // [{ id, namn, medlemmar, senast, senastText, senastNamn, olast }]
   stoppa: [],
   fel: "",
   arbetar: ""
@@ -39498,81 +39232,12 @@ async function taBortVan(uid) {
   await vanskapRef(uid).delete();
 }
 
-/* ---------- chattar ---------- */
-function chattRef(id) { return SYNK.db.collection("chattar").doc(id); }
-
-async function skapaChatt(namn, uids) {
-  if (!inloggad()) throw new Error("Du behöver logga in först.");
-  const medlemmar = [...new Set([SYNK.uid].concat(uids || []))];
-  if (medlemmar.length < 2) throw new Error("Välj minst en vän att chatta med.");
-  if (medlemmar.length > 25) throw new Error("Högst 25 personer i en chatt.");
-  const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  await chattRef(id).set({
-    namn: (namn || "").trim().slice(0, 40) || "Gruppchatt",
-    skapare: SYNK.uid,
-    medlemmar,
-    skapad: Date.now(),
-    senast: Date.now(),
-    senastText: "",
-    senastNamn: ""
-  });
-  return id;
-}
-
-async function laggTillIChatt(id, uids) {
-  if (!inloggad()) throw new Error("Du behöver logga in först.");
-  const d = await chattRef(id).get();
-  if (!d.exists) throw new Error("Chatten finns inte längre.");
-  const v = d.data() || {};
-  const medlemmar = [...new Set((v.medlemmar || []).concat(uids || []))];
-  if (medlemmar.length > 25) throw new Error("Högst 25 personer i en chatt.");
-  await chattRef(id).update({ medlemmar });
-}
-
-async function lamnaChatt(id) {
-  if (!inloggad()) return;
-  const d = await chattRef(id).get();
-  if (!d.exists) return;
-  const v = d.data() || {};
-  const kvar = (v.medlemmar || []).filter(u => u !== SYNK.uid);
-  if (!kvar.length) await chattRef(id).delete();
-  else await chattRef(id).update({ medlemmar: kvar });
-}
-
-async function skickaMeddelande(id, text) {
-  if (!inloggad()) throw new Error("Du behöver logga in först.");
-  const t = String(text || "").trim();
-  if (!t) return;
-  if (t.length > 2000) throw new Error("Meddelandet är för långt.");
-  const nu = Date.now();
-  const mid = "m" + nu.toString(36) + Math.random().toString(36).slice(2, 6);
-  const jag = jagId();
-  await chattRef(id).collection("meddelanden").doc(mid).set({
-    uid: SYNK.uid,
-    namn: (jag.namn || "Okänd").slice(0, 24),
-    avatar: minAvatar(),
-    text: t,
-    klient: nu
-  });
-  /* Sista raden ligger på chattdokumentet så listan kan visa den utan att
-     läsa meddelandena i varje chatt. */
-  try {
-    await chattRef(id).update({
-      senast: nu,
-      senastText: t.slice(0, 90),
-      senastNamn: (jag.namn || "Okänd").slice(0, 24)
-    });
-  } catch (e) {}
-}
-
 /* ---------- lyssnare ----------
-   Tre lyssnare räcker: vänskapen där jag är a, vänskapen där jag är b, och
-   mina chattar. Meddelandena lyssnas på först när en chatt öppnas, och då
-   bara de senaste — annars äter en öppen chatt läskvoten hela dagen. */
+   Två lyssnare räcker: vänskapen där jag är a och vänskapen där jag är b. */
 function kontoSluta() {
   KONTO.stoppa.forEach(f => { try { f(); } catch (e) {} });
   KONTO.stoppa = [];
-  KONTO.vanner = []; KONTO.inkomna = []; KONTO.skickade = []; KONTO.chattar = [];
+  KONTO.vanner = []; KONTO.inkomna = []; KONTO.skickade = [];
   KONTO.laddat = false;
 }
 
@@ -39621,34 +39286,10 @@ function kontoStarta() {
     KONTO.stoppa.push(av);
   });
 
-  const avc = db.collection("chattar").where("medlemmar", "array-contains", uid).onSnapshot(snap => {
-    KONTO.chattar = snap.docs.map(d => {
-      const v = d.data() || {};
-      return {
-        id: d.id, namn: v.namn || "Gruppchatt", medlemmar: v.medlemmar || [],
-        skapare: v.skapare || "", senast: v.senast || 0,
-        senastText: v.senastText || "", senastNamn: v.senastNamn || ""
-      };
-    }).sort((x, y) => (y.senast || 0) - (x.senast || 0));
-    kontoAndrad();
-  }, e => { /* chattlistan är inte kritisk */ });
-  KONTO.stoppa.push(avc);
 }
 
-/* ---------- olästa ---------- */
-const CHATTSEDD = "lmb.chatt.sedd";
-function seddaChattar() {
-  try { return JSON.parse(localStorage.getItem(CHATTSEDD) || "{}") || {}; } catch (e) { return {}; }
-}
-function markeraSedd(id, nar) {
-  const s = seddaChattar();
-  s[id] = Math.max(s[id] || 0, nar || Date.now());
-  try { localStorage.setItem(CHATTSEDD, JSON.stringify(s)); } catch (e) {}
-}
-function olastaTotalt() {
-  const s = seddaChattar();
-  return KONTO.chattar.filter(c => c.senast && c.senast > (s[c.id] || 0) && c.senastNamn).length;
-}
+/* ---------- det som väntar: nya vänförfrågningar ---------- */
+function olastaTotalt() { return (KONTO.inkomna || []).length; }
 
 /* ---------- vyer ---------- */
 function socCrumbs(extra) {
@@ -39661,7 +39302,7 @@ function avatarBricka(a, storlek) {
     aria-hidden="true">${esc(giltigAvatar(a) || STANDARDAVATAR)}</span>`;
 }
 
-/* Gemensam ruta när man inte är inloggad — samma text på vän- och chattsidan. */
+/* Gemensam ruta när man inte är inloggad — används på vänsidan. */
 function kravInloggning(vad) {
   if (iViewer) {
     return `<div class="empty"><b>Det här fungerar inte i läsvyn</b>
@@ -39732,8 +39373,8 @@ function viewVanner() {
     const h = host();
     if (!h) { _kontoLyssnare = null; return; }
     if (!inloggad()) {
-      h.innerHTML = `<p class="lede">Lägg till kurskompisar med en kod, så kan ni chatta och se
-        varandra i topplistan.</p><div class="rule"></div>` + kravInloggning("vänner och chatt");
+      h.innerHTML = `<p class="lede">Lägg till kurskompisar med en kod, så ser ni
+        varandra i topplistan.</p><div class="rule"></div>` + kravInloggning("vänner");
       kopplaInloggning();
       return;
     }
@@ -39842,9 +39483,8 @@ function viewVanner() {
         </div>` : ""}
 
       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px">
-        <button class="btn primary" data-go="/chatt">Till chatten</button>
+        <button class="btn primary" data-go="/duell">Till duellsidan</button>
         <button class="btn" data-go="/delat">Katalogen</button>
-        <button class="btn" data-go="/duell">Till duellsidan</button>
         <button class="btn" id="vanUt">Logga ut</button>
       </div>`;
 
@@ -39940,7 +39580,7 @@ function viewVanner() {
     }));
 
     document.getElementById("vanUt").addEventListener("click", async () => {
-      if (!await bekrafta("Logga ut? Dueller fungerar som vanligt, men vänner och chatt försvinner tills du loggar in igen.", "Logga ut")) return;
+      if (!await bekrafta("Logga ut? Dueller fungerar som vanligt, men vännerna försvinner tills du loggar in igen.", "Logga ut")) return;
       await loggaUt();
       render();
     });
@@ -40038,285 +39678,6 @@ function kopplaAvatarValjare(id, narKlar) {
   });
 }
 
-/* ---------- chattlistan ---------- */
-function viewChattLista() {
-  view.innerHTML = `
-    ${socCrumbs([{ t: "Chatt" }])}
-    <p class="eyebrow">Chatt</p>
-    <h1>Gruppchatt</h1>
-    <div id="chvy"></div>`;
-
-  const rita = () => {
-    const h = document.getElementById("chvy");
-    if (!h) { _kontoLyssnare = null; return; }
-    if (!inloggad()) {
-      h.innerHTML = `<p class="lede">Prata med kurskompisarna om tentan, plugget eller vad som helst.</p>
-        <div class="rule"></div>` + kravInloggning("chatten");
-      kopplaInloggning();
-      return;
-    }
-    const sedda = seddaChattar();
-    h.innerHTML = `
-      <p class="lede">Chattarna ligger i gruppens databas och alla som är med i en chatt kan läsa den.
-      Skriv inget du inte vill att de ska se.</p>
-      <div class="rule"></div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px">
-        <button class="btn primary" data-go="/chatt/ny"${KONTO.vanner.length ? "" : " disabled"}>Ny chatt</button>
-        <button class="btn" data-go="/vanner">Vänner${KONTO.inkomna.length ? ` · ${KONTO.inkomna.length} ny` : ""}</button>
-      </div>
-      ${KONTO.chattar.length
-        ? KONTO.chattar.map(c => {
-            const ny = c.senast > (sedda[c.id] || 0) && !!c.senastNamn;
-            return `
-            <button class="chattrad" data-go="/chatt/${esc(c.id)}">
-              <span class="chattnamn">${esc(c.namn)}${ny ? `<span class="chattprick" aria-label="olästa"></span>` : ""}</span>
-              <span class="chattsist">${c.senastText
-                ? esc(c.senastNamn) + ": " + esc(c.senastText)
-                : `${c.medlemmar.length} personer · inga meddelanden ännu`}</span>
-            </button>`;
-          }).join("")
-        : KONTO.vanner.length
-          ? `<div class="empty"><b>Ingen chatt ännu</b>Tryck <b>Ny chatt</b> och välj vilka som ska vara med.</div>`
-          : `<div class="empty"><b>Du behöver en vän först</b>
-              Lägg till någon med en vänkod, så kan ni starta en chatt.
-              <div style="margin-top:14px"><button class="btn primary" data-go="/vanner">Till vänner</button></div></div>`}`;
-  };
-  _kontoLyssnare = rita;
-  rita();
-}
-
-/* ---------- ny chatt ---------- */
-function viewChattNy() {
-  if (!inloggad()) return go("#/chatt");
-  const valda = new Set();
-  view.innerHTML = `
-    ${socCrumbs([{ t: "Chatt", href: "/chatt" }, { t: "Ny" }])}
-    <p class="eyebrow">Chatt</p>
-    <h1>Ny gruppchatt</h1>
-    <p class="lede">Välj vilka som ska vara med. Du kan lägga till fler senare.</p>
-    <div class="rule"></div>
-    <div class="panel">
-      <label style="display:block; margin-bottom:14px">
-        <span style="display:block; margin-bottom:6px; font-weight:600">Vad ska chatten heta?</span>
-        <input id="chNamn" maxlength="40" placeholder="t.ex. Tentaplugg BV5"
-          style="width:100%; padding:10px 12px; font:inherit; border:1px solid var(--line-strong);
-                 border-radius:9px; background:var(--paper); color:var(--ink)">
-      </label>
-      <h4>Vänner</h4>
-      <div id="chVanner">${KONTO.vanner.map(v => `
-        <label class="vanrad" style="cursor:pointer">
-          <input type="checkbox" value="${esc(v.uid)}" style="width:18px; height:18px; accent-color:var(--accent)">
-          ${avatarBricka(v.avatar)}
-          <span class="vannamn">${esc(v.namn)}</span>
-        </label>`).join("")}</div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px">
-        <button class="btn primary" id="chSkapa" disabled>Skapa chatten</button>
-        <button class="btn" data-go="/chatt">Avbryt</button>
-      </div>
-      <div id="chFel" style="margin-top:12px; color:var(--err); font-size:13.5px"></div>
-    </div>`;
-
-  const skapa = document.getElementById("chSkapa");
-  view.querySelectorAll("#chVanner input").forEach(i => i.addEventListener("change", () => {
-    i.checked ? valda.add(i.value) : valda.delete(i.value);
-    skapa.disabled = valda.size === 0;
-    skapa.textContent = valda.size
-      ? `Skapa chatten med ${valda.size} ${valda.size === 1 ? "vän" : "vänner"}`
-      : "Skapa chatten";
-  }));
-  skapa.addEventListener("click", async () => {
-    skapa.disabled = true;
-    try {
-      const namn = document.getElementById("chNamn").value
-        || KONTO.vanner.filter(v => valda.has(v.uid)).map(v => v.namn.split(" ")[0]).slice(0, 3).join(", ");
-      const id = await skapaChatt(namn, [...valda]);
-      go("#/chatt/" + id);
-    } catch (e) {
-      skapa.disabled = false;
-      document.getElementById("chFel").textContent = (e && e.message) || String(e);
-    }
-  });
-}
-
-/* ---------- en chatt ----------
-   Lyssnaren tar bara de senaste meddelandena. Vill man se längre bak hämtas
-   en sida till på knapp — en öppen chatt ska inte läsa om hela historiken. */
-const CHATT = { id: "", stoppa: null, meddelanden: [], tak: 40, mer: false };
-
-function chattSluta() {
-  if (CHATT.stoppa) { try { CHATT.stoppa(); } catch (e) {} }
-  CHATT.stoppa = null; CHATT.id = ""; CHATT.meddelanden = []; CHATT.tak = 40; CHATT.mer = false;
-}
-
-function chattLyssna(id, rita) {
-  if (CHATT.stoppa) { try { CHATT.stoppa(); } catch (e) {} CHATT.stoppa = null; }
-  CHATT.id = id;
-  CHATT.stoppa = chattRef(id).collection("meddelanden")
-    .orderBy("klient", "desc").limit(CHATT.tak)
-    .onSnapshot(snap => {
-      const lista = snap.docs.map(d => Object.assign({ id: d.id }, d.data() || {}));
-      CHATT.mer = lista.length >= CHATT.tak;
-      CHATT.meddelanden = lista.sort((a, b) => (a.klient || 0) - (b.klient || 0));
-      rita();
-    }, e => { CHATT.fel = (e && e.message) || String(e); rita(); });
-}
-
-function viewChatt(id) {
-  if (!inloggad()) return go("#/chatt");
-  const c = KONTO.chattar.find(x => x.id === id);
-  view.innerHTML = `
-    ${socCrumbs([{ t: "Chatt", href: "/chatt" }, { t: (c && c.namn) || "Chatt" }])}
-    <div class="chatthuvud">
-      <div style="flex:1; min-width:0">
-        <h1 style="font-size:26px; margin:0">${esc((c && c.namn) || "Chatt")}</h1>
-        <p style="margin:2px 0 0; font-size:13px; color:var(--ink-3)" id="chMedl"></p>
-      </div>
-      <button class="btn" id="chMeny" style="padding:6px 13px; font-size:13.5px">Medlemmar</button>
-    </div>
-    <div class="chattruta" id="chRuta"></div>
-    <div class="chattfot">
-      <textarea id="chIn" rows="1" placeholder="Skriv ett meddelande…"></textarea>
-      <button class="fp-send" id="chSend" aria-label="Skicka">↑</button>
-    </div>`;
-
-  const ruta = document.getElementById("chRuta");
-  const in_ = document.getElementById("chIn");
-  const send = document.getElementById("chSend");
-
-  const namnFor = uid => {
-    if (uid === SYNK.uid) return "Du";
-    const v = KONTO.vanner.find(x => x.uid === uid);
-    if (v) return v.namn;
-    const p = PROFILCACHE[uid];
-    return p ? p.namn : "Okänd";
-  };
-
-  const rita = () => {
-    const r = document.getElementById("chRuta");
-    if (!r) { _kontoLyssnare = null; return; }
-    const cc = KONTO.chattar.find(x => x.id === id);
-    const medl = document.getElementById("chMedl");
-    if (medl && cc) medl.textContent = cc.medlemmar.length + (cc.medlemmar.length === 1 ? " person" : " personer");
-    const nere = r.scrollHeight - r.scrollTop - r.clientHeight < 80;
-
-    if (!CHATT.meddelanden.length) {
-      r.innerHTML = `<div class="empty" style="border:0; padding:34px 10px">
-        <b>Inga meddelanden ännu</b>Skriv det första.</div>`;
-    } else {
-      let sistUid = "", sistDag = "";
-      r.innerHTML = (CHATT.mer ? `<div style="text-align:center; margin-bottom:14px">
-          <button class="btn" id="chMer" style="padding:5px 12px; font-size:13px">Visa äldre</button></div>` : "")
-        + CHATT.meddelanden.map(m => {
-          const jag = m.uid === SYNK.uid;
-          const d = new Date(m.klient || 0);
-          const dag = d.toLocaleDateString("sv-SE");
-          const nyDag = dag !== sistDag;
-          sistDag = dag;
-          const samma = m.uid === sistUid && !nyDag;
-          sistUid = m.uid;
-          return `
-            ${nyDag ? `<div class="chattdag">${esc(d.toLocaleDateString("sv-SE", { day: "numeric", month: "long" }))}</div>` : ""}
-            <div class="chattmedd${jag ? " jag" : ""}">
-              ${samma ? `<span class="avplats"></span>` : avatarBricka(m.avatar, 30)}
-              <div class="chattbubbla">
-                ${samma ? "" : `<span class="chattfran">${esc(jag ? "Du" : (m.namn || namnFor(m.uid)))}</span>`}
-                <span class="chatttext">${esc(m.text || "")}</span>
-                <span class="chatttid">${esc(d.toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" }))}</span>
-              </div>
-            </div>`;
-        }).join("");
-      const mer = document.getElementById("chMer");
-      if (mer) mer.addEventListener("click", () => {
-        CHATT.tak += 60;
-        mer.disabled = true; mer.textContent = "Hämtar…";
-        chattLyssna(id, rita);
-      });
-    }
-    if (nere) r.scrollTop = r.scrollHeight;
-    const sist = CHATT.meddelanden[CHATT.meddelanden.length - 1];
-    if (sist) markeraSedd(id, sist.klient || Date.now());
-  };
-
-  _kontoLyssnare = rita;
-  chattLyssna(id, rita);
-  rita();
-
-  const skicka = async () => {
-    const t = in_.value.trim();
-    if (!t) return;
-    in_.value = ""; in_.style.height = "auto";
-    send.disabled = true;
-    try { await skickaMeddelande(id, t); }
-    catch (e) { in_.value = t; }
-    send.disabled = false;
-    in_.focus();
-  };
-  send.addEventListener("click", skicka);
-  in_.addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); skicka(); }
-  });
-  in_.addEventListener("input", () => {
-    in_.style.height = "auto";
-    in_.style.height = Math.min(in_.scrollHeight, 120) + "px";
-  });
-
-  document.getElementById("chMeny").addEventListener("click", () => chattMedlemmar(id));
-}
-
-function chattMedlemmar(id) {
-  const c = KONTO.chattar.find(x => x.id === id);
-  if (!c) return;
-  const utanfor = KONTO.vanner.filter(v => c.medlemmar.indexOf(v.uid) === -1);
-  const d = document.createElement("div");
-  d.className = "dlg";
-  d.innerHTML = `
-    <div class="dlgruta" style="max-width:400px">
-      <p style="margin:0 0 6px"><b>${esc(c.namn)}</b></p>
-      <p style="margin:0 0 14px; font-size:13.5px; color:var(--ink-3)">
-        ${c.medlemmar.length} ${c.medlemmar.length === 1 ? "person" : "personer"} kan läsa allt som skrivs här.</p>
-      <div id="dlgMedl" style="max-height:34vh; overflow:auto">
-        ${c.medlemmar.map(u => {
-          const p = u === SYNK.uid
-            ? { namn: "Du", avatar: minAvatar() }
-            : (KONTO.vanner.find(v => v.uid === u) || PROFILCACHE[u] || { namn: "Okänd", avatar: STANDARDAVATAR });
-          return `<div class="vanrad">${avatarBricka(p.avatar, 30)}<span class="vannamn">${esc(p.namn)}</span>
-            ${u === c.skapare ? `<span style="font-size:12.5px; color:var(--ink-3)">skapade chatten</span>` : ""}</div>`;
-        }).join("")}
-      </div>
-      ${utanfor.length ? `
-        <h4 style="font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
-                   color:var(--ink-3); margin:16px 0 8px; font-weight:500">Lägg till</h4>
-        <div style="max-height:26vh; overflow:auto">
-          ${utanfor.map(v => `<div class="vanrad">${avatarBricka(v.avatar, 30)}
-            <span class="vannamn">${esc(v.namn)}</span>
-            <button class="btn" data-lagg="${esc(v.uid)}" style="padding:5px 12px; font-size:13px">Lägg till</button></div>`).join("")}
-        </div>` : ""}
-      <div class="dlgknappar" style="margin-top:16px">
-        <button class="btn" data-lamna>Lämna chatten</button>
-        <button class="btn primary" data-nej>Stäng</button>
-      </div>
-    </div>`;
-  const stang = () => { d.remove(); document.removeEventListener("keydown", tang); };
-  const tang = e => { if (e.key === "Escape") { e.preventDefault(); stang(); } };
-  d.addEventListener("click", async e => {
-    if (e.target === d || e.target.closest("[data-nej]")) return stang();
-    const lagg = e.target.closest("[data-lagg]");
-    if (lagg) {
-      lagg.disabled = true; lagg.textContent = "Lägger till…";
-      try { await laggTillIChatt(id, [lagg.dataset.lagg]); stang(); }
-      catch (e2) { lagg.disabled = false; lagg.textContent = "Gick inte"; }
-      return;
-    }
-    if (e.target.closest("[data-lamna]")) {
-      stang();
-      if (!await bekrafta("Lämna chatten? Du ser den inte längre.", "Lämna")) return;
-      try { await lamnaChatt(id); } catch (e2) {}
-      go("#/chatt");
-    }
-  });
-  document.addEventListener("keydown", tang);
-  document.body.appendChild(d);
-}
 
 /* ---------- självtester för konto, vänner och chatt ---------- */
 
@@ -42473,7 +41834,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261223-0400";
+const BYGGID = "20261223-0700";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -42481,7 +41842,7 @@ let _versionSenast = 0;
 
 /* Vyer där en omladdning skulle avbryta något: tentan som pågår, en uppladdning,
    ett prov, en duell, AI-chatten. Och ett textfält man skriver i. */
-const VYER_UPPTAGEN = ["tentakor", "tentany", "tentatest", "provkor", "duellmatch", "duelllive", "chatt", "chattny", "ai", "egenny", "egenmaterial"];
+const VYER_UPPTAGEN = ["tentakor", "tentany", "tentatest", "provkor", "duellmatch", "duelllive", "ai", "egenny", "egenmaterial"];
 function versionUpptagen() {
   let namn = "";
   try { namn = parse().name; } catch (e) {}
@@ -42837,7 +42198,9 @@ liveAndrad = function () {
           min = { uid: SYNK.uid, namn: (jag && jag.namn) || "Jag", avatar: minAvatar() };
           LIVE.spelare.push(min);
         }
-        if (!min.klar) {
+        if (!min.klar && duellVantar(f)) {
+          if (min.gjorda !== "rattas") { min.gjorda = "rattas"; setTimeout(() => liveSkrivRattas(f.live.id, s.antal || 0), 0); }
+        } else if (!min.klar) {
           Object.assign(min, { klar: true, procent: s.procent || 0, ratt: s.ratt || 0, av: s.antal || 0, pos: s.antal || 0,
             tid: Math.round((f.anvandTid || 0) / 1000), vantar: true });
           if (!liveKo.some(p => p.id === LIVE.id)) liveKoLagg(LIVE.id, f.id, { klar: true, pos: s.antal || 0, av: s.antal || 0,
@@ -43251,7 +42614,7 @@ let _srvPagar = false;
 lamnaIn = function (auto) {
   if (_srvPagar) return;                         // en inlämning åt gången (även tidsgränsen)
   const a = tstore.aktivt;
-  if (!a || a.duell || a.live) return _srvLamna.apply(this, arguments);
+  if (!a) return _srvLamna.apply(this, arguments);
   let t = null;
   try { t = aktivTenta(); } catch (e) {}
   /* Ingen server, eller inga skrivsvar att rätta: inlämningen sker direkt, som förut. */
@@ -43265,6 +42628,7 @@ async function srvLamnaMedRattning(self, args, a, t) {
     await rattEndpoint();
     const lista = serverAktiv() && t ? skrivAttRatta(a, t) : [];
     if (lista.length) {
+      if (a.live) liveSkrivRattas(a.live.id, (a.ordning || []).length);      // de andra ser att svaren rättas
       srvOverlay(lista.length);
       _srvStatus[a.id] = "kor";
       try { await serverRattaForsok(a, t); _srvStatus[a.id] = "klar"; }
@@ -43294,12 +42658,13 @@ async function srvRattaOm(fid) {
   try { uppdateraSammanfattning(post, t); } catch (e) {}
   try { if (typeof histFranForsok === "function") histFranForsok(post); } catch (e) {}
   tsave();
+  duellEfterRattning(post, t);
   const r = parse();
-  if (r.name === "tentares" && r.id === fid) render();
+  if ((r.name === "tentares" && r.id === fid) || ((post.duell || post.live) && /^duell(live|match|kod)?$/.test(r.name))) render();
 }
 function srvBannerHtml(fid) {
   const post = forsokById(fid);
-  if (!post || post.duell || post.live || !serverAktiv()) return "";
+  if (!post || !serverAktiv()) return "";
   const t = forsokTenta(post);
   const kvar = skrivAttRatta(post, t);
   if (_srvStatus[fid] === "kor") return `<div class="srvbanner kor" id="srvbanner" role="status">
@@ -43307,7 +42672,7 @@ function srvBannerHtml(fid) {
       <span><b>Rättar skrivfrågor…</b> Kryssfrågornas resultat nedan är klart. Totalen uppdateras när skrivfrågorna är bedömda.</span></div>`;
   if (kvar.length && post.serverFel) return `<div class="srvbanner fel" id="srvbanner" role="alert">
       <span><b>Skrivfrågorna kunde inte rättas just nu</b> (${esc(post.serverFel)}). Dina svar finns kvar.
-        Kryssfrågorna är rättade, och skrivfrågorna har tills vidare en preliminär poäng från ordjämförelse.</span>
+        Kryssfrågorna är rättade, och skrivfrågorna har tills vidare en preliminär poäng från ordjämförelse.${post.duell || post.live ? " Matchen väntar på rättningen, och appen försöker igen av sig själv." : ""}</span>
       <button class="btn primary" type="button" data-srvigen="${esc(fid)}">Försök igen</button></div>`;
   const server = (post.ordning || []).filter(fi => ((post.bedomning || {})[fi] || {}).kalla === "server").length;
   if (server && _srvStatus[fid] === "klar") return `<div class="srvbanner ok" id="srvbanner" role="status">
@@ -43328,7 +42693,7 @@ viewTentaResultat = function (fid) {
   const r = _srvVisaRes.apply(this, arguments);
   try {
     const post = forsokById(fid);
-    if (post && !post.duell && !post.live) {
+    if (post) {
       rattEndpoint().then(() => {
         const rr = parse();
         if (rr.name !== "tentares" || rr.id !== fid) return;
@@ -44050,11 +43415,6 @@ function viewKursKommer(vad) {
 }
 
 /* Välj kurs i tentasimulatorn och arkivet */
-function kursValjareHtml() {
-  return `<label class="kursval">Kurs
-    <select data-kursval aria-label="Kurs">${kurserSorterade().map(k =>
-      `<option value="${esc(k.id)}"${k.id === aktivKursId() ? " selected" : ""}>${esc(k.titel)}</option>`).join("")}</select></label>`;
-}
 document.addEventListener("change", e => {
   const s = e.target.closest && e.target.closest("[data-kursval]");
   if (!s) return;
@@ -44106,68 +43466,16 @@ function eloFalt(namn) { return arHuvudkurs() ? namn : namn + "_" + aktivKursId(
 const _kursResAlla = resultatAlla;
 resultatAlla = function () {
   const ut = _kursResAlla.apply(this, arguments);
-  if (arHuvudkurs()) return ut;
+  if (arHuvudkurs()) return ut.filter(r => !r.kurs || r.kurs === HUVUDKURS);
   const srv = new Set(SYNK.resultat);
   return ut.filter(r => srv.has(r) || r.kurs === aktivKursId());
 };
 const _kursUtmAlla = utmaningarAlla;
 utmaningarAlla = function () {
   const ut = _kursUtmAlla.apply(this, arguments);
-  if (arHuvudkurs()) return ut;
+  if (arHuvudkurs()) return ut.filter(u => !u.kurs || u.kurs === HUVUDKURS);
   const srv = new Set(SYNK.utmaningar);
   return ut.filter(u => srv.has(u) || u.kurs === aktivKursId());
-};
-const _kursAntalFragor = duellAntalFragor;
-duellAntalFragor = function () { return arHuvudkurs() ? _kursAntalFragor.apply(this, arguments) : 0; };
-const _kursSnabbTentor = snabbTentor;
-snabbTentor = function () { return arHuvudkurs() ? _kursSnabbTentor.apply(this, arguments) : []; };
-const _kursSnabbEgna = snabbEgnaTentor;
-snabbEgnaTentor = function () { return _kursSnabbEgna.apply(this, arguments).filter(t => tentaKursId(t) === aktivKursId()); };
-const _kursSnabbFormat = snabbFormat;
-snabbFormat = function (m) { return !m && !arHuvudkurs() ? "hel" : _kursSnabbFormat.apply(this, arguments); };
-const _kursSnabbSok = snabbSok;
-snabbSok = async function (knapp, lage, format, tenta) {
-  if (!arHuvudkurs()) {
-    format = "hel";
-    if (tenta === undefined) tenta = snabbValdTenta();
-    if (!tenta || String(tenta).indexOf("u:") !== 0) {
-      const e = snabbEgnaTentor()[0];
-      if (!e) throw new Error("Det finns ingen tenta i " + aktivKurs().titel + " ännu. Ladda upp en tenta här eller i tentasimulatorn, så körs livematchen på den.");
-      tenta = "u:" + e.id;
-    }
-  }
-  return _kursSnabbSok.call(this, knapp, lage, format, tenta);
-};
-const _kursDuellHub = viewDuellHub;
-viewDuellHub = function () {
-  const ut = _kursDuellHub.apply(this, arguments);
-  try {
-    const k = aktivKurs();
-    const h1 = view.querySelector("h1");
-    if (h1) h1.textContent = "Tävla med kursen · " + k.titel;
-    const cr = view.querySelector(".crumbs");
-    if (cr) cr.outerHTML = crumbs([{ t: "Översikt", href: "/" }, { t: k.titel, href: "/kurs/" + k.id }, { t: "Duell" }]);
-    if (!arHuvudkurs()) {
-      view.querySelectorAll("[data-snabbformat]").forEach(b => { const g = b.closest(".snabb-lagen"); if (g) g.hidden = true; });
-      const sel = document.getElementById("dsoktenta");
-      if (sel) {
-        sel.hidden = false;
-        sel.querySelectorAll("optgroup").forEach(g => { if (!g.children.length) g.remove(); });
-        const tom = sel.querySelector('option[value=""]');
-        if (tom) tom.remove();
-        if (!sel.options.length) sel.innerHTML = `<option value="">Ingen tenta i kursen ännu</option>`;
-      }
-      const ladda = document.getElementById("dsokladda");
-      if (ladda) ladda.hidden = false;
-      const lede = view.querySelector(".lede");
-      if (lede) lede.innerHTML = `Kör en livematch med de andra i <b>${esc(k.titel)}</b> på en tenta som laddats upp i kursen.
-        Matcher, ranked och topplista här hör bara till ${esc(k.titel)}. Utmaningar ur en frågebank kommer när kursmaterialet läggs in.`;
-      view.querySelectorAll("p").forEach(p => { if (/ur BV5-tentorna/.test(p.textContent)) p.innerHTML =
-        `<b>Livematch</b> samlar er i en lobby, startar samtidigt och håller resultatet dolt tills alla lämnat in.
-        Den körs på en hel tenta från ${esc(k.titel)}. <b>1v1</b> är du mot en motståndare, <b>ranked</b> räknas mot din ELO i ${esc(k.titel)}.`; });
-    }
-  } catch (e) {}
-  return ut;
 };
 /* "Öva per modul" bygger på BV5-tentornas frågor */
 const _kursMoPanel = moPanelHtml;
@@ -45103,32 +44411,28 @@ const ankiNr2 = n => String(n).padStart(2, "0");
 function viewAnki(nr) {
   if (nr) return viewAnkiModul(nr);
   const k = ankiKurs(), kid = esc(k.id);
+  const tomma = [];
   const rader = k.moduler.map(m => {
     const a = ankiModul(m.nr, k);
-    const malAntal = m.submoduler.reduce((n, s) => n + s.mal.length, 0);
-    if (!a) return `<div class="ak-modul ak-tom">
-        <p class="ak-nr">Modul ${ankiNr2(m.nr)}</p><h3>${esc(m.titel)}</h3>
-        <p class="ak-meta">${malAntal ? "Kortleken kommer" : "Modulen saknar innehåll ännu"}</p></div>`;
+    if (!a) { tomma.push(m); return ""; }
     return `<div class="ak-modul">
         <p class="ak-nr">Modul ${ankiNr2(m.nr)}</p><h3>${esc(m.titel)}</h3>
-        <p class="ak-meta"><b>${a.antal}</b> kort${ankiAntalBild(a) ? ` (${ankiAntalBild(a)} med bild)` : ""} · ${a.subs.length} submoduler · ${a.subs.reduce((n, x) => n + x.mal.length, 0)} lärandemål</p>
+        <p class="ak-meta"><b>${a.antal}</b> kort${ankiAntalBild(a) ? `, ${ankiAntalBild(a)} med bild` : ""}</p>
         <div class="ak-knappar">
-          <button class="btn primary" data-ak-apkg="${m.nr}" data-ak-kurs="${kid}">Ladda ner .apkg</button>
-          <button class="btn" data-go="/anki/${m.nr}" data-kursgo="${kid}">Visa korten</button></div></div>`;
+          <button class="btn" data-go="/anki/${m.nr}" data-kursgo="${kid}">Visa korten</button>
+          <button class="btn" data-ak-apkg="${m.nr}" data-ak-kurs="${kid}">Ladda ner</button></div></div>`;
   }).join("");
   view.innerHTML = `
     ${crumbs([{ t: "Översikt", href: "/" }, { t: k.titel, href: "/kurs/" + k.id }, { t: "Anki" }])}
     <p class="eyebrow">Anki · ${esc(k.titel)}</p>
     <h1>Anki</h1>
-    <p class="lede">Färdiga kortlekar per modul. Korten ligger på samma nivå som quizen efter varje submodul och täcker
-      nyckelbegreppen i varje lärandemål. Ladda ner .apkg-filen och öppna den, så importeras korten direkt till Anki
-      (dator, AnkiMobile eller AnkiDroid) i en kortlek per submodul.</p>
+    <p class="lede">Färdiga kortlekar till varje modul. Bläddra här eller ladda ner till Anki.</p>
     ${(() => { const n = k.moduler.reduce((s2, x) => { const a2 = ankiModul(x.nr, k); return s2 + (a2 ? a2.antal : 0); }, 0);
-      return n ? `<div class="ak-hela"><div><b>Hela kortleken</b><span>Alla moduler i en fil (${n} kort), uppdelade i en lek per modul och submodul.
-        Har du redan importerat enstaka moduler uppdateras de korten i stället för att dubbleras, och repetitionshistoriken behålls.</span></div>
+      return n ? `<div class="ak-hela"><div><b>Hela kortleken</b><span>${n.toLocaleString("sv-SE")} kort, en lek per modul</span></div>
         <button class="btn primary" data-ak-apkg="alla" data-ak-kurs="${kid}">Hela kortleken till Anki</button></div>` : ""; })()}
-    <div class="rule"></div>
-    <div class="ak-grid">${rader}</div>`;
+    <div class="ak-grid ren-ak">${rader}</div>
+    ${tomma.length ? `<p class="ren-tommod"><b>Modul ${dvModText(tomma.map(m => m.nr))}</b><span>${tomma.map(m => esc(m.titel)).join(", ")}</span><em>Kortlekar kommer</em></p>` : ""}
+    ${renVikrad("anki", "Så fungerar importen", "", `<p>Öppna .apkg-filen, så importeras korten till Anki på datorn, AnkiMobile eller AnkiDroid, i en kortlek per submodul. Har du redan importerat en modul uppdateras korten i stället för att dubbleras, och repetitionshistoriken behålls. Korten ligger på samma nivå som quizen och täcker nyckelbegreppen i varje lärandemål.</p>`)}`;
 }
 
 function viewAnkiModul(nr) {
@@ -45354,13 +44658,13 @@ function dzStreak() {
   return n;
 }
 function dzVecka() {
-  const a = dzAktivitet();
+  const a = dzAktivitet(), dagar = dzAktivaDagar();
   const idag = new Date(); idag.setHours(12, 0, 0, 0);
   const man = new Date(idag); man.setDate(idag.getDate() - ((idag.getDay() + 6) % 7));
   const ut = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date(man); d.setDate(man.getDate() + i);
-    ut.push({ n: Number(a[dzDagNyckel(d)]) || 0, idag: dzDagNyckel(d) === dzDagNyckel(idag), framtid: d > idag });
+    ut.push({ n: Number(a[dzDagNyckel(d)]) || (dagar.has(dzDagNyckel(d)) ? 1 : 0), idag: dzDagNyckel(d) === dzDagNyckel(idag), framtid: d > idag });
   }
   return ut;
 }
@@ -45447,44 +44751,6 @@ function dzAktivaModuler() {
   }
   return ut;
 }
-function dzSidomeny_v1() {
-  const el = document.getElementById("sidomeny");
-  if (!el) return;
-  const k = aktivKurs();
-  const h = (location.hash || "#/").replace(/^#/, "") || "/";
-  const nu = go => go === "/" ? h === "/" : (h === go || h.startsWith(go + "/"));
-  const fel = dzFelAntal(), olasta = dzOlasta();
-  const knapp = (go, ikon, text, extra, aktiv) =>
-    `<button data-go="${go}" class="${aktiv ? "nu" : ""}">${ikon}<span class="dz-text">${esc(text)}</span>${extra || ""}</button>`;
-  const kursAktiv = k && (nu("/kurs/" + k.id) || nu("/pass") || nu("/laget") || nu("/anki") || nu("/tentaanalys"));
-  const aktiva = dzAktivaModuler();
-  const modNu = m => nu(`/kurs/${m.k.id}/modul/${m.m.nr}`);
-  el.innerHTML = `
-    <button class="dz-brand" data-go="/" aria-label="Till översikten">
-      <span class="dz-logo" aria-hidden="true">L</span>
-      <span><b>Lärandemål</b><small>KI · Läkarprogrammet</small>${delaAdmin() ? `<span class="admin-chip" title="Du är inloggad som admin">Admin</span>` : ""}</span>
-    </button>
-    <nav class="dz-nav" aria-label="Sidomeny">
-      ${knapp("/om", OM_IKON, "Om oss", "", nu("/om"))}
-      ${knapp("/", DZ_IKON.oversikt, "Översikt", "", nu("/"))}
-      ${k ? knapp("/kurs/" + k.id, DZ_IKON.kurs, k.titel, "", kursAktiv) : ""}
-      ${knapp("/tenta", DZ_IKON.tenta, "Tentasimulator", "", nu("/tenta"))}
-      ${knapp("/dela", DELA_IKON, "Dela material", delaAdmin() && DELA.vantar ? `<span class="dz-badge">${DELA.vantar}</span>` : "", nu("/dela"))}
-      ${knapp("/felbank", DZ_IKON.felbank, "Felbank", fel ? `<span class="dz-badge">${fel}</span>` : "", nu("/felbank"))}
-      ${knapp("/kalender", DZ_IKON.kalender, "Kalender", "", nu("/kalender"))}
-      ${knapp("/chatt", DZ_IKON.chatt, "Chatt & Duell", olasta ? `<span class="dz-prick" aria-label="Olästa"></span>` : "",
-        nu("/chatt") || nu("/duell") || nu("/vanner"))}
-    </nav>
-    ${aktiva.length ? `<div class="dz-sep"></div>
-      <p class="dz-rub">Aktiva moduler</p>
-      <div class="dz-aktiva">${aktiva.map(a => `<button data-go="/kurs/${a.k.id}/modul/${a.m.nr}" class="${modNu(a) ? "nu" : ""}">
-        <span class="dz-text">${String(a.m.nr).padStart(2, "0")} · ${esc(a.m.titel)}</span><span class="dz-pct">${a.p}%</span></button>`).join("")}</div>` : ""}
-    <div class="dz-fot">
-      <button class="dz-ai" id="dzai">${DZ_IKON.gnista}Fråga AI-handledare</button>
-      <button class="dz-inst" data-go="/installningar">${DZ_IKON.kugg}Inställningar &amp; synk</button>
-      <p class="dz-kredit">${esc(DZ_KREDIT)}</p>
-    </div>`;
-}
 document.addEventListener("click", e => {
   if (!e.target.closest || !e.target.closest("#dzai")) return;
   const fk = document.getElementById("fragaknapp");
@@ -45492,19 +44758,6 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- toppfältet: streak och tentadatum ---------- */
-function dzToppUppdatera_v1() {
-  const el = document.getElementById("dz-topp");
-  if (!el) return;
-  const n = dzStreak();
-  let t = null; try { t = nastaTenta(); } catch (e) {}
-  let tenta = `${DZ_IKON.kalender}Lägg in tentadatum`;
-  if (t) {
-    let d = null; try { d = nedrakning(t).dagar; } catch (e) {}
-    tenta = `${DZ_IKON.kalender}${d === null ? esc(t.namn) : d === 0 ? `${esc(t.namn)} idag` : `${d} ${d === 1 ? "dag" : "dagar"} till ${esc(t.namn)}`}`;
-  }
-  el.innerHTML = `${n ? `<span class="dz-streak" title="Dagar i rad som du har pluggat">${DZ_IKON.flamma}${n} ${n === 1 ? "dag" : "dagar"} i rad</span>` : ""}
-    <button class="dz-tentaknapp" data-go="/kalender">${tenta}</button>`;
-}
 (function dzToppStarta() {
   const theme = document.getElementById("theme");
   if (theme && !document.getElementById("dz-topp")) theme.insertAdjacentHTML("beforebegin", `<span id="dz-topp"></span>`);
@@ -45577,10 +44830,7 @@ function rdRing(p, storlek, klass) {
     <circle class="spar" cx="20" cy="20" r="${r}"/>
     <circle class="bage" cx="20" cy="20" r="${r}" stroke-dasharray="${o.toFixed(2)}" stroke-dashoffset="${(o * (1 - v / 100)).toFixed(2)}"/></svg>`;
 }
-const RD_TONER = ["plommon", "teal", "lila"];
-function rdVeckodagar() {
-  try { return dzVecka().filter(x => x.n > 0).length; } catch (e) { return 0; }
-}
+const RD_TONER = ["plommon", "plommon", "plommon"];   /* en färg: andra färger betyder rätt, fel eller viktigt */
 
 /* ---------- sidomenyn ---------- */
 function dzSidomeny() {
@@ -45595,36 +44845,29 @@ function dzSidomeny() {
   const kursAktiv = nu("/kurs") || nu("/pass") || nu("/laget") || nu("/anki") || nu("/tentaanalys");
   const aktiva = dzAktivaModuler();
   const modNu = m => nu(`/kurs/${m.k.id}/modul/${m.m.nr}`);
-  const dagar = rdVeckodagar();
   el.innerHTML = `
     <button class="dz-brand rd-brand" data-go="/" aria-label="Till översikten">
       ${rdLogga()}
       <span><b>Lärandemål</b><small>Läkarprogrammet</small>${delaAdmin() ? `<span class="admin-chip" title="Du är inloggad som admin">Admin</span>` : ""}</span>
     </button>
     <nav class="dz-nav" aria-label="Sidomeny">
-      ${knapp("/om", OM_IKON, "Om oss", "", nu("/om"))}
       ${knapp("/", DZ_IKON.oversikt, "Översikt", "", nu("/"))}
-      ${k ? knapp("/kurs/" + k.id, RD_IKON.bok, "Mina kurser", "", kursAktiv) : ""}
+      ${k ? knapp(kursKlar(k.id) ? "/" : "/kurs/" + k.id, RD_IKON.bok, "Mina kurser", "", kursAktiv) : ""}
       ${knapp("/tenta", DZ_IKON.tenta, "Tentasimulator", "", nu("/tenta"))}
-      ${knapp("/dela", DELA_IKON, "Dela material", delaAdmin() && DELA.vantar ? `<span class="dz-badge">${DELA.vantar}</span>` : "", nu("/dela"))}
       ${knapp("/felbank", RD_IKON.felbank, "Felbank", fel ? `<span class="dz-badge">${fel}</span>` : "", nu("/felbank"))}
-      ${knapp("/kalender", DZ_IKON.kalender, "Kalender", "", nu("/kalender"))}
-      ${knapp("/chatt", RD_IKON.chatt, "Chatt & duell", olasta ? `<span class="dz-prick" aria-label="Olästa"></span>` : "",
-        nu("/chatt") || nu("/duell") || nu("/vanner"))}
+      ${knapp("/kalender", DZ_IKON.kalender, "Kalender", "", nu("/kalender") || nu("/studiemal"))}
+      ${knapp("/duell", APPIKON.duell, "Duell", olasta ? `<span class="dz-prick" aria-label="Ny vänförfrågan"></span>` : "",
+        nu("/duell") || nu("/vanner"))}
+      ${knapp("/dela", DELA_IKON, "Dela material", delaAdmin() && DELA.vantar ? `<span class="dz-badge">${DELA.vantar}</span>` : "", nu("/dela"))}
     </nav>
     ${aktiva.length ? `<div class="dz-sep"></div>
       <p class="dz-rub">Aktiva moduler</p>
       <div class="dz-aktiva">${aktiva.map((a, i) => `<button data-go="/kurs/${a.k.id}/modul/${a.m.nr}" class="${modNu(a) ? "nu" : ""}" title="${a.p} %">
         ${rdRing(a.p, 18, "ton-" + RD_TONER[i % 3])}<span class="dz-text">${esc(a.m.titel)}</span></button>`).join("")}</div>` : ""}
     <div class="dz-fot">
-      <button class="rd-veckomal" data-go="/kalender" title="Dagar som du har pluggat den här veckan">
-        <span class="rd-vm-text"><span class="rd-vm-rub">${RD_IKON.flagga}Veckomål</span>
-          <span class="rd-vm-tal"><b>${dagar}</b> av 7 dagar</span>
-          <span class="rd-vm-streck">${Array.from({ length: 7 }, (_, i) => `<i class="${i < dagar ? "pa" : ""}"></i>`).join("")}</span></span>
-        ${rdTrianglar(3, 3, "rd-trianglar rd-vm-mons")}
-      </button>
       <button class="dz-ai" id="dzai">${RD_IKON.gnista}AI-handledare</button>
-      <button class="dz-inst" data-go="/installningar">${DZ_IKON.kugg}Inställningar</button>
+      <button class="dz-inst${nu("/installningar") ? " nu" : ""}" data-go="/installningar">${DZ_IKON.kugg}Inställningar</button>
+      <button class="dz-inst${nu("/om") ? " nu" : ""}" data-go="/om">${OM_IKON}Om oss</button>
       <p class="dz-kredit">${esc(DZ_KREDIT)}</p>
     </div>`;
 }
@@ -45693,72 +44936,11 @@ function dzHero() {
     <div class="rd-herobild" aria-hidden="true"></div>
   </section>`;
 }
-function dzStatrad() {
-  const k = kursHarMaterial(aktivKurs()) ? aktivKurs() : kursById(HUVUDKURS);
-  const p = k ? kursProgress(k) : { tot: 0, klar: 0, pct: 0 };
-  const framsteg = `<button class="rd-stat gul" data-go="/kurs/${k ? k.id : ""}" title="${esc(k ? k.titel : "")}">
-      <p class="rd-statrub">${RD_IKON.paj}Kursframsteg</p>
-      <div class="rd-statrad2"><div><p class="rd-tal">${p.klar} <span>/ ${p.tot}</span></p><p class="rd-under">Avklarade lärandemål</p></div>
-        <span class="rd-ringruta">${rdRing(p.pct, 76, "stor")}<b>${p.pct} %</b></span></div>
-    </button>`;
-  const v = dzVecka();
-  const max = Math.max(1, ...v.map(x => x.n));
-  const aktivitet = `<div class="rd-stat">
-      <p class="rd-statrub">${RD_IKON.puls}Veckans aktivitet</p>
-      <div class="rd-staplar" aria-label="Aktivitet måndag till söndag">${v.map(x => `<i class="${x.n ? (x.idag ? "idag" : "") : "tom"}" title="${x.n}" style="height:${x.n ? Math.max(28, Math.round(100 * x.n / max)) : 4}%"></i>`).join("")}</div>
-      <div class="rd-dagar" aria-hidden="true">${["M", "T", "O", "T", "F", "L", "S"].map((d, i) => `<span${v[i].idag ? ' class="idag"' : ""}>${d}</span>`).join("")}</div>
-    </div>`;
-  let t = null; try { t = nastaTenta(); } catch (e) {}
-  let tenta;
-  if (t) {
-    let d = null; try { d = nedrakning(t).dagar; } catch (e) {}
-    const dt = t.datum ? new Date(t.datum + "T12:00:00") : null;
-    const man = dt && !isNaN(dt) ? dt.toLocaleDateString("sv-SE", { month: "short" }).replace(".", "").toUpperCase() : "";
-    tenta = `<button class="rd-stat" data-go="/kalender">
-      <p class="rd-statrub">${RD_IKON.kal}Nästa tenta</p>
-      <div class="rd-statrad2"><div><p class="rd-tal">${d === null ? "–" : d === 0 ? "Idag" : `${d} <span>${d === 1 ? "dag" : "dagar"} kvar</span>`}</p>
-        <p class="rd-under">${esc(t.namn)}</p></div>
-        ${man ? `<span class="rd-datumchip"><small>${esc(man)}</small><b>${dt.getDate()}</b></span>` : ""}</div>
-    </button>`;
-  } else {
-    tenta = `<button class="rd-stat" data-go="/kalender">
-      <p class="rd-statrub">${RD_IKON.kal}Nästa tenta</p>
-      <p class="rd-tal liten">Ingen tenta inlagd</p>
-      <p class="rd-under rd-lank">Lägg in tentadatum →</p>
-    </button>`;
-  }
-  return `<div class="rd-statrad">${framsteg}${aktivitet}${tenta}</div>`;
-}
-function rdFortsatt() {
-  let lista = [];
-  try { lista = dzAktivaModuler(); } catch (e) {}
-  const k = kursHarMaterial(aktivKurs()) ? aktivKurs() : kursById(HUVUDKURS);
-  if (lista.length < 3 && k) {
-    k.moduler.forEach(m => {
-      if (lista.length >= 3 || lista.some(x => x.m === m)) return;
-      const nm = malIModul(m).length; if (!nm) return;
-      const klar = klaraIModul(m); if (klar >= nm) return;
-      lista.push({ k, m, p: pct(klar, nm) });
-    });
-  }
-  if (!lista.length) return "";
-  return `<div class="rd-sektionsrad"><h2 class="rd-sektion">Fortsätt plugga</h2>
-      ${k ? `<button class="rd-lank" data-go="/kurs/${k.id}">${RD_IKON.rutor}Visa alla moduler</button>` : ""}</div>
-    <div class="rd-fortsatt">${lista.map((a, i) => {
-      const nm = malIModul(a.m).length, klar = klaraIModul(a.m);
-      return `<button class="rd-modkort ton-${RD_TONER[i % 3]}" data-go="/kurs/${a.k.id}/modul/${a.m.nr}">
-        <span class="rd-modetikett">Modul ${String(a.m.nr).padStart(2, "0")}</span>
-        <span class="rd-modtitel">${esc(a.m.titel)}</span>
-        <span class="rd-modfot"><span>${klar} av ${nm} mål</span><b>${a.p} %</b></span>
-        <span class="rd-bar"><i style="width:${a.p}%"></i></span>
-      </button>`;
-    }).join("")}</div>`;
-}
 function rdKursRad(k) {
   const p = kursProgress(k);
   return `<button class="rd-kursrad" data-go="/kurs/${k.id}">
     <span class="rd-kursikon">${RD_IKON.bok}</span>
-    <span class="rd-kurstext"><b>${esc(k.titel)}</b><span>${k.moduler.length} moduler<i>·</i>${p.klar} av ${p.tot} mål klara</span></span>
+    <span class="rd-kurstext"><b>${esc(k.titel)}</b><span><span class="ren-md">${k.moduler.length} moduler<i>·</i></span>${p.klar} av ${p.tot} mål klara</span></span>
     <span class="rd-kursbar"><i style="width:${p.pct}%"></i></span>
     <b class="rd-kurspct">${p.pct} %</b>
     <span class="rd-chev">${RD_IKON.hoger}</span>
@@ -45780,60 +44962,6 @@ function rdProgramRad(k) {
     <span class="rd-kommer">Kommer</span>
     <span class="rd-chev">${RD_IKON.hoger}</span>
   </button>`;
-}
-function rdProgram() {
-  const per = new Map();
-  kurserSorterade().filter(k => !kursHarMaterial(k)).forEach(k => {
-    const t = k.terminNr || 99;
-    if (!per.has(t)) per.set(t, []);
-    per.get(t).push(k);
-  });
-  if (!per.size) return "";
-  return `<div class="rd-sektionsrad"><h2 class="rd-sektion">Kurser på programmet</h2></div>
-    ${[...per.keys()].sort((a, b) => a - b).map(t => `<p class="rd-terminrub">${t === 99 ? "Övriga kurser" : "Termin " + t}</p>
-      <div class="rd-lista">${per.get(t).map(rdProgramRad).join("")}</div>`).join("")}`;
-}
-function viewHem() {
-  const harHistorik = senastLas().length > 0 || Object.keys(hstore.poster || {}).length > 0;
-  let aktivTenta = "";
-  try { if (tstore.aktivt) aktivTenta = hemFortsattKort()[0] || ""; } catch (e) {}
-  let extra = "";
-  try {
-    const due = typeof hemKortDue === "function" ? hemKortDue() : [];
-    if (due.length) extra += `<div class="hemgrid" style="margin-bottom:18px">${due.map(d => `<button class="hemkort" data-go="/egen/${d.kurs.id}/kort">
-      <span class="hemikon" aria-hidden="true">${APPIKON.kort}</span>
-      <span class="hemtext"><span class="hemetikett">Flashcards att repetera</span><b>${d.n} kort i ${esc(d.kurs.titel)}</b>
-      <span class="hemunder">Förfallna enligt repetitionsschemat</span></span>
-      <span class="hempil" aria-hidden="true">${APPIKON.pil}</span></button>`).join("")}</div>`;
-  } catch (e) {}
-  try { extra += installKort(); } catch (e) {}
-  try { if (typeof synkHemTips === "function") extra += synkHemTips(harHistorik); } catch (e) {}
-  let olasta = 0; try { olasta = typeof KONTO !== "undefined" ? olastaTotalt() : 0; } catch (e) {}
-  const aktivId = aktivKursId();
-  const mina = kurserSorterade().filter(k => kursHarMaterial(k)).sort((a, b) => (b.id === aktivId) - (a.id === aktivId));
-  const egna = (typeof estore !== "undefined" && estore.kurser) ? estore.kurser : [];
-  view.innerHTML = `
-    <div class="rd-sidhuvud"><h1 class="rd-h1">Översikt</h1><p class="rd-datum">${RD_IKON.kal}${esc(rdDatum())}</p></div>
-    ${aktivTenta ? `<div class="hemgrid" style="margin-bottom:18px">${aktivTenta}</div>` : ""}
-    ${dzHero()}
-    ${dzStatrad()}
-    ${stmHem()}
-    ${rdFortsatt()}
-    <div class="rd-sektionsrad"><h2 class="rd-sektion">Mina kurser</h2>
-      <button class="rd-lank" data-go="/egen/ny">${RD_IKON.plus}Lägg till kurs</button></div>
-    <div class="rd-lista">${mina.map(rdKursRad).join("")}${egna.map(rdEgenRad).join("")}</div>
-    ${rdProgram()}
-    <div class="dz-extra">${extra}</div>
-    <div class="dz-flerverktyg"><span>Mer:</span>
-      <button data-go="/historik">Historik</button>
-      <button data-go="/chatt">Chatt${olasta ? ` (${olasta})` : ""}</button>
-      <button data-go="/vanner">Vänner</button>
-      <button data-go="/delat">Katalog</button>
-      <button data-go="/installningar">Inställningar</button>
-    </div>
-    <p class="dz-kredit-mobil">${esc(DZ_KREDIT)}</p>`;
-  try { installKoppla(); } catch (e) {}
-  try { if (typeof synkTipsKoppla === "function") synkTipsKoppla(); } catch (e) {}
 }
 
 /* ---------- fas 3: kurssidan ---------- */
@@ -45872,7 +45000,7 @@ function viewKurs(k) {
   const ordning = ["/pass", "/tenta", "/felbank", "/laget"];
   const verktyg = kursVerktyg(k).slice().sort((a, b) => (ordning.indexOf(a[0]) + 1 || 9) - (ordning.indexOf(b[0]) + 1 || 9));
   const knappar = verktyg.map(([go, ik, t]) =>
-    `<button class="rd-vknapp${go === "/pass" ? " primar" : ""}" data-go="${go}" data-kursgo="${esc(k.id)}">${ikon[go] || ik}${esc(namn[go] || t)}</button>`).join("");
+    `<button class="${go === "/pass" ? "rd-vknapp primar" : "ren-verktyg"}" data-go="${go}" data-kursgo="${esc(k.id)}">${ikon[go] || ik}${esc(namn[go] || t)}</button>`).join("");
   const meta = [k.kod, k.termin, k.hp ? k.hp + " hp" : ""].filter(Boolean);
   view.innerHTML = `
     ${crumbs([{ t: "Översikt", href: "/" }, { t: k.titel }])}
@@ -45891,18 +45019,25 @@ function viewKurs(k) {
     <div class="rd-verktyg">${knappar}</div>
     <div class="rd-sektionsrad"><h2 class="rd-sektion">Moduler</h2>
       <button class="rd-lank" data-rdsok><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Sök</button></div>
-    ${rdModulerPerMoment(k, modHtml)}`;
+    ${rdModulerPerMoment(k, modHtml)}
+    <p class="ren-kursklar">${kursKlar(k.id) ? "Kursen ligger under Klara kurser." : "Färdig med kursen?"}
+      <button type="button" class="rd-lank" data-kursklar="${esc(k.id)}">${kursKlar(k.id) ? "Lägg tillbaka i Mina kurser" : "Flytta till Klara kurser"}</button></p>`;
 }
 /* Modulkorten grupperas per moment när kursen har moment (BV5: 1–8 och 9–12). */
 function rdModulerPerMoment(k, modHtml) {
+  /* Moduler utan innehåll tar en rad tillsammans i stället för en ruta var. */
+  const grupp = ms => {
+    const har = ms.filter(m => subs(m).length), tomma = ms.filter(m => !subs(m).length);
+    return (har.length ? `<div class="rd-modgrid">${har.map(modHtml).join("")}</div>` : "") +
+      (tomma.length ? `<p class="ren-tommod"><b>Modul ${dvModText(tomma.map(m => m.nr))}</b><span>${tomma.map(m => esc(m.titel)).join(", ")}</span><em>Innehåll kommer</em></p>` : "");
+  };
   const mm = typeof KURS_MOMENT !== "undefined" ? KURS_MOMENT[k.id] : null;
-  if (!mm) return `<div class="rd-modgrid">${k.moduler.map(modHtml).join("")}</div>`;
+  if (!mm) return grupp(k.moduler);
   const utan = k.moduler.filter(m => !mm.some(x => m.nr >= x.fran && m.nr <= x.till));
   return mm.map(x => {
     const ms = k.moduler.filter(m => m.nr >= x.fran && m.nr <= x.till);
-    return ms.length ? `<p class="rd-terminrub rd-momentrub">${esc(x.namn)}<span> · modul ${x.fran}–${x.till}</span></p>
-      <div class="rd-modgrid">${ms.map(modHtml).join("")}</div>` : "";
-  }).join("") + (utan.length ? `<div class="rd-modgrid" style="margin-top:18px">${utan.map(modHtml).join("")}</div>` : "");
+    return ms.length ? `<p class="rd-terminrub rd-momentrub">${esc(x.namn)}<span> · modul ${x.fran}–${x.till}</span></p>${grupp(ms)}` : "";
+  }).join("") + (utan.length ? grupp(utan) : "");
 }
 document.addEventListener("click", e => {
   if (!e.target.closest || !e.target.closest("[data-rdsok]")) return;
@@ -45911,6 +45046,9 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- fas 3: modulsidan ---------- */
+function renOvarad(go, ikon, titel, under, kursgo) {
+  return `<button class="ren-ovarad" data-go="${go}"${kursgo ? ` data-kursgo="${esc(kursgo)}"` : ""}>${ikon}<span><b>${esc(titel)}</b><small>${esc(under)}</small></span><span class="rd-chev">${RD_IKON.hoger}</span></button>`;
+}
 function viewModul(k, m) {
   const nm = malIModul(m).length, klar = klaraIModul(m);
   const rader = subs(m).map(s => {
@@ -45933,29 +45071,15 @@ function viewModul(k, m) {
   const ankiAntal = anki ? anki.subs.reduce((a, x) => a + x.mal.reduce((b, y) => b + y.kort.length, 0), 0) : 0;
   const sido = harQuiz || visaAI || ankiAntal || fsHar(k, m) ? `<aside class="dz-sidokol rd-sidokol">
       <h2 class="rd-sektion">Öva på modulen</h2>
-      ${harQuiz ? `<div class="rd-ovakort">
-        <p class="rd-ovarub"><span class="rd-ovaikon">${RD_IKON.fraga}</span>Modulquiz</p>
-        <p class="rd-ovatext">${provAntal(m, "sba")} frågor med fem svarsalternativ, utan tidsgräns. Facit visas när du har lämnat in.</p>
-        <button class="rd-vknapp primar bred" data-go="/kurs/${k.id}/modul/${m.nr}/prov">${RD_IKON.spela}Starta quiz</button>
-      </div>
-      <div class="rd-ovakort">
-        <p class="rd-ovarub"><span class="rd-ovaikon">${DZ_IKON.tenta}</span>Öva på tid</p>
-        <p class="rd-ovatext">${provAntal(m, "irat")} frågor på ${IRAT_MINUTER} minuter, balanserat över modulens delområden. Se resultatet när du lämnar in.</p>
-        <button class="rd-vknapp bred" data-go="/kurs/${k.id}/modul/${m.nr}/prov">${DZ_IKON.tenta}Starta iRAT-prov</button>
-      </div>` : ""}
-      ${fsHar(k, m) ? `<div class="rd-ovakort">
-        <p class="rd-ovarub"><span class="rd-ovaikon">${RD_IKON.penna}</span>Skrivträning</p>
-        <p class="rd-ovatext">Förklara själv: korta skrivfrågor i tentastil med ledtrådar och modellsvar. Välj en eller flera delområden.</p>
-        <button class="rd-vknapp bred" data-go="/kurs/${k.id}/modul/${m.nr}/forklara">${RD_IKON.penna}Öva på skrivfrågor</button>
-      </div>` : ""}
-      ${ankiAntal || visaAI ? `<div class="dz-kort dz-provkort dz-fc">
-        <p class="rd-ovarub"><span class="rd-ovaikon">${RD_IKON.lager}</span>Flashcards</p>
-        <p class="s rd-ovatext">${ankiAntal ? `${ankiAntal} Anki-kort på quiznivå med modulens nyckelbegrepp – bläddra här eller exportera till Anki.`
-          : "Atomära kort enligt SuperMemos 20 regler. Exportera direkt till Anki."}</p>
-        ${ankiAntal ? `<div class="dz-ankiknappar"><button class="btn primary" data-go="/anki/${m.nr}" data-kursgo="${esc(k.id)}">Visa korten</button>
-          <button class="btn" data-ak-apkg="${m.nr}" data-ak-kurs="${esc(k.id)}" title="Ladda ner hela modulen som Anki-kortlek">Ladda ner .apkg</button></div>` : ""}
+      <div class="ren-ova">
+        ${harQuiz ? `<button class="rd-vknapp primar bred" data-go="/kurs/${k.id}/modul/${m.nr}/prov">${RD_IKON.spela}Starta quiz</button>
+        <p class="ren-ovanot">${provAntal(m, "sba")} frågor med fem svarsalternativ. Facit visas när du har lämnat in.</p>
+        ${renOvarad(`/kurs/${k.id}/modul/${m.nr}/prov`, DZ_IKON.tenta, "Öva på tid", `iRAT-prov, ${provAntal(m, "irat")} frågor på ${IRAT_MINUTER} minuter`)}` : ""}
+        ${fsHar(k, m) ? renOvarad(`/kurs/${k.id}/modul/${m.nr}/forklara`, RD_IKON.penna, "Skrivträning", "Korta skrivfrågor i tentastil") : ""}
+        ${ankiAntal ? `<div class="ren-ovaanki">${renOvarad(`/anki/${m.nr}`, RD_IKON.lager, "Flashcards", `${ankiAntal} kort`, k.id)}
+          <button class="rd-lank" data-ak-apkg="${m.nr}" data-ak-kurs="${esc(k.id)}" title="Ladda ner hela modulen som Anki-kortlek">Ladda ner till Anki</button></div>` : ""}
         ${visaAI ? `<div class="dz-mkp">${modulKortPanel(k, m)}</div>` : ""}
-      </div>` : ""}
+      </div>
     </aside>` : "";
   const i = k.moduler.indexOf(m), nasta = i >= 0 ? k.moduler[i + 1] : null;
   const ns = subs(m).length;
@@ -46410,16 +45534,6 @@ function stmKortHtml(p, r, redigera) {
   </section>`;
 }
 /* På översikten */
-function stmHem() {
-  let L = []; try { L = stmAktiva().filter(x => x.r.kvar || !x.r.passerad); } catch (e) { return ""; }
-  const rub = `<div class="rd-sektionsrad"><h2 class="rd-sektion">Studiemål</h2>
-    ${L.length ? `<button class="rd-lank" data-go="/studiemal">${RD_IKON.plus}Nytt studiemål</button>` : ""}</div>`;
-  if (!L.length) return `<button class="stm-tom" data-go="/studiemal"><span class="rd-kursikon">${RD_IKON.flagga}</span>
-      <span class="rd-kurstext"><b>Sätt ett studiemål</b><span>Välj en modul och ett datum. Du får veta hur mycket du behöver göra per dag och om du hinner.</span></span>
-      <span class="rd-chev">${RD_IKON.hoger}</span></button>`;
-  return `${rub}<div class="stm-lista">${L.slice(0, 2).map(x => stmKortHtml(x.p, x.r)).join("")}</div>
-    ${L.length > 2 ? `<button class="rd-lank stm-alla" data-go="/studiemal">Visa alla ${L.length} studiemål</button>` : ""}`;
-}
 /* På modulsidan */
 function stmModulrad(k, m) {
   if (!malIModul(m).length) return "";
@@ -46512,6 +45626,510 @@ function viewStudiemal(r) {
   prov();
 }
 
+/* =====================================================================
+   RENARE GRÄNSSNITT 2026-12: klara kurser, lugnare översikt,
+   kursväljare och tentaval i duellen
+   ===================================================================== */
+
+/* ---------- klara kurser ----------
+   En kurs man är klar med flyttas från Mina kurser till Klara kurser.
+   Innehåll, bockar och statistik ligger kvar. */
+const KURSKLAR_KEY = "lmb.kursklar.v1";
+let kursKlara = (() => { try { return JSON.parse(localStorage.getItem(KURSKLAR_KEY) || "{}") || {}; } catch (e) { return {}; } })();
+function kursKlar(id) { return !!kursKlara[id]; }
+function kursKlarSpara() { try { localStorage.setItem(KURSKLAR_KEY, JSON.stringify(kursKlara)); } catch (e) {} }
+function minaKurser() { return kurserSorterade().filter(k => kursHarMaterial(k) && !kursKlar(k.id)); }
+function kursKlarSatt(id, pa) {
+  if (pa) kursKlara[id] = Date.now(); else delete kursKlara[id];
+  kursKlarSpara();
+  /* Dagens pass och menyn följer den aktiva kursen: byt till en som inte är klar. */
+  if (pa && id === aktivKursId()) { const n = minaKurser()[0]; if (n) sattAktivKurs(n.id); }
+}
+let _renBrod = null;
+function renBrod(text, angra) {
+  document.querySelectorAll(".ren-brod").forEach(x => x.remove());
+  clearTimeout(_renBrod);
+  const d = document.createElement("div");
+  d.className = "ren-brod"; d.setAttribute("role", "status");
+  d.innerHTML = `<span>${esc(text)}</span>${angra ? `<button type="button">Ångra</button>` : ""}`;
+  document.body.appendChild(d);
+  const b = d.querySelector("button");
+  if (b) b.addEventListener("click", () => { d.remove(); angra(); });
+  _renBrod = setTimeout(() => d.remove(), 7000);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-kursklar]");
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.kursklar, pa = !kursKlar(id), forra = aktivKursId();
+  const k = kursById(id) || ((typeof estore !== "undefined" && estore.kurser) || []).find(x => x.id === id);
+  kursKlarSatt(id, pa);
+  render();
+  renBrod(pa ? `${k ? k.titel : "Kursen"} ligger nu under Klara kurser.` : `${k ? k.titel : "Kursen"} är tillbaka i Mina kurser.`,
+    () => { kursKlarSatt(id, !pa); if (pa) sattAktivKurs(forra); render(); });
+}, true);
+
+/* ---------- hopfällda rader på översikten ---------- */
+const REN_OPPEN = {};
+function renVikrad(nyckel, titel, info, innehall) {
+  return `<details class="ren-vik" data-renvik="${nyckel}"${REN_OPPEN[nyckel] ? " open" : ""}>
+    <summary><b>${esc(titel)}</b><span>${esc(info)}</span><em aria-hidden="true"></em></summary>
+    <div class="ren-vikin">${innehall}</div></details>`;
+}
+document.addEventListener("toggle", e => { const d = e.target; if (d && d.dataset && d.dataset.renvik) REN_OPPEN[d.dataset.renvik] = d.open; }, true);
+
+/* ---------- veckan, målet och tentan på en rad ---------- */
+function renLage() {
+  const v = dzVecka(), dagar = v.filter(x => x.n > 0).length;
+  const NAMN = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"];
+  const vecka = `<button class="ren-lagesruta" data-go="/kalender"><span>Den här veckan</span>
+      <b>${dagar} av 7 dagar</b>
+      <i class="ren-dagar" aria-hidden="true">${v.map((x, i) => `<u class="${x.n ? "pa" : ""}${x.idag ? " idag" : ""}" title="${NAMN[i]}"></u>`).join("")}</i></button>`;
+  let mal = "";
+  try {
+    const L = stmAktiva().filter(x => x.r.kvar || !x.r.passerad);
+    if (L.length) {
+      const x = L[0], s = stmStatus(x.p, x.r), o = stmNamn(x.p);
+      mal = `<button class="ren-lagesruta" data-go="/studiemal"><span>Mål: ${esc(o.titel)}</span>
+        <b>${x.r.klar} av ${x.r.tot} klara</b><small>${esc(s.chip)} · slut ${esc(stmText(x.p.slut))}${L.length > 1 ? ` · ${L.length - 1} mål till` : ""}</small></button>`;
+    }
+  } catch (e) { mal = ""; }
+  if (!mal) mal = `<button class="ren-lagesruta" data-go="/studiemal"><span>Studiemål</span><b>Inget mål satt</b><small class="gor">Sätt ett slutdatum</small></button>`;
+  let t = null; try { t = nastaTenta(); } catch (e) {}
+  let tenta;
+  if (t) {
+    let d = null; try { d = nedrakning(t).dagar; } catch (e) {}
+    const dt = t.datum ? new Date(t.datum + "T12:00:00") : null;
+    const datum = dt && !isNaN(dt) ? dt.toLocaleDateString("sv-SE", { day: "numeric", month: "long" }) : "";
+    tenta = `<button class="ren-lagesruta" data-go="/kalender"><span>Nästa tenta</span>
+      <b>${d === null ? esc(datum || t.namn) : d === 0 ? "Idag" : `${d} ${d === 1 ? "dag" : "dagar"} kvar`}</b><small>${esc([t.namn, datum].filter(Boolean).join(" · "))}</small></button>`;
+  } else tenta = `<button class="ren-lagesruta" data-go="/kalender"><span>Nästa tenta</span><b>Inget datum</b><small class="gor">Lägg in tentadatum</small></button>`;
+  return `<div class="ren-lage">${vecka}${mal}${tenta}</div>`;
+}
+
+/* ---------- kursraderna ---------- */
+function renKursrad(rad, id, klar) {
+  return `<div class="ren-kurs">${rad}<button type="button" class="ren-klar" data-kursklar="${esc(id)}"
+    title="${klar ? "Flytta tillbaka till Mina kurser" : "Flytta kursen till Klara kurser"}">${klar ? "Lägg tillbaka" : `${TICK}Klar`}</button></div>`;
+}
+function renFortsatt(k) {
+  let a = null; try { a = dzAktivaModuler()[0]; } catch (e) {}
+  if (!a || a.k !== k) return "";
+  return `<button class="ren-fortsatt" data-go="/kurs/${k.id}/modul/${a.m.nr}">Fortsätt med <b>${esc(a.m.titel)}</b><span>${klaraIModul(a.m)} av ${malIModul(a.m).length} mål</span></button>`;
+}
+function renProgram() {
+  const per = new Map();
+  let n = 0;
+  kurserSorterade().filter(k => !kursHarMaterial(k)).forEach(k => {
+    const t = k.terminNr || 99; n++;
+    if (!per.has(t)) per.set(t, []);
+    per.get(t).push(k);
+  });
+  if (!n) return "";
+  return renVikrad("program", "Fler kurser på programmet", `${n} kommer`,
+    [...per.keys()].sort((a, b) => a - b).map(t => `<p class="rd-terminrub">${t === 99 ? "Övriga kurser" : "Termin " + t}</p>
+      <div class="rd-lista">${per.get(t).map(rdProgramRad).join("")}</div>`).join(""));
+}
+function viewHem() {
+  const harHistorik = senastLas().length > 0 || Object.keys(hstore.poster || {}).length > 0;
+  let aktivTenta = "", extra = "";
+  try { if (tstore.aktivt) aktivTenta = hemFortsattKort()[0] || ""; } catch (e) {}
+  try {
+    const due = typeof hemKortDue === "function" ? hemKortDue() : [];
+    if (due.length) extra += `<div class="hemgrid" style="margin-bottom:18px">${due.map(d => `<button class="hemkort" data-go="/egen/${d.kurs.id}/kort">
+      <span class="hemikon" aria-hidden="true">${APPIKON.kort}</span>
+      <span class="hemtext"><span class="hemetikett">Flashcards att repetera</span><b>${d.n} kort i ${esc(d.kurs.titel)}</b>
+      <span class="hemunder">Förfallna enligt repetitionsschemat</span></span>
+      <span class="hempil" aria-hidden="true">${APPIKON.pil}</span></button>`).join("")}</div>`;
+  } catch (e) {}
+  try { if (typeof synkHemTips === "function") extra += synkHemTips(harHistorik); } catch (e) {}
+  const aktivId = aktivKursId();
+  const mina = minaKurser().sort((a, b) => (b.id === aktivId) - (a.id === aktivId));
+  const allaEgna = (typeof estore !== "undefined" && estore.kurser) ? estore.kurser : [];
+  const egna = allaEgna.filter(k => !kursKlar(k.id));
+  const klara = kurserSorterade().filter(k => kursHarMaterial(k) && kursKlar(k.id)), egnaKlara = allaEgna.filter(k => kursKlar(k.id));
+  const nKlara = klara.length + egnaKlara.length;
+  view.innerHTML = `
+    <div class="rd-sidhuvud"><h1 class="rd-h1">Översikt</h1><p class="rd-datum">${RD_IKON.kal}${esc(rdDatum())}</p></div>
+    ${aktivTenta ? `<div class="hemgrid" style="margin-bottom:18px">${aktivTenta}</div>` : ""}
+    ${dzHero()}
+    ${renLage()}
+    <div class="rd-sektionsrad"><h2 class="rd-sektion">Mina kurser</h2>
+      <button class="rd-lank" data-go="/egen/ny">${RD_IKON.plus}Lägg till kurs</button></div>
+    ${mina.length || egna.length
+      ? `<div class="rd-lista ren-kurslista">${mina.map(k => renKursrad(rdKursRad(k), k.id) + (k.id === aktivId ? renFortsatt(k) : "")).join("")}${egna.map(k => renKursrad(rdEgenRad(k), k.id)).join("")}</div>`
+      : `<p class="ren-tom">Alla dina kurser är klara. Du hittar dem under Klara kurser.</p>`}
+    ${nKlara ? renVikrad("klara", "Klara kurser", `${nKlara} ${nKlara === 1 ? "kurs" : "kurser"}`,
+      `<div class="rd-lista ren-kurslista">${klara.map(k => renKursrad(rdKursRad(k), k.id, true)).join("")}${egnaKlara.map(k => renKursrad(rdEgenRad(k), k.id, true)).join("")}</div>`) : ""}
+    ${renProgram()}
+    ${extra ? `<div class="dz-extra">${extra}</div>` : ""}
+    <p class="dz-kredit-mobil">${esc(DZ_KREDIT)}</p>`;
+  try { if (typeof synkTipsKoppla === "function") synkTipsKoppla(); } catch (e) {}
+}
+
+/* ---------- kursväljaren (tentor och duell) ----------
+   Kurser med tentor eller material ligger som knappar, övriga i listan. */
+function renKursval() {
+  const har = new Set(allaTentor().map(tentaKursId)), nu = aktivKursId();
+  const alla = kurserSorterade();
+  const knappar = alla.filter(k => har.has(k.id) || kursHarMaterial(k) || k.id === nu);
+  const ovriga = alla.filter(k => !knappar.includes(k));
+  return `<div class="ren-kursval" role="group" aria-label="Kurs">
+    ${knappar.map(k => `<button type="button" class="${k.id === nu ? "nu" : ""}" data-kursvalj="${esc(k.id)}" aria-pressed="${k.id === nu}" title="${esc(kursFullTitel(k))}">${esc(k.kort || k.titel)}</button>`).join("")}
+    ${ovriga.length ? `<select data-kursval aria-label="Annan kurs"><option value="">Annan kurs</option>${ovriga.map(k => `<option value="${esc(k.id)}">${esc(k.titel)}</option>`).join("")}</select>` : ""}
+  </div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-kursvalj]");
+  if (!b) return;
+  sattAktivKurs(b.dataset.kursvalj);
+  render();
+});
+
+/* =====================================================================
+   DUELL PÅ KURSENS TENTOR
+   De inbyggda tentorna finns i varje kopia av appen. De behöver därför inte
+   delas via databasen: matchen bär bara ett id.
+     ta:i:<tentaId>       – en inbyggd tentas kryssfrågor, i originalordning
+     ta:e:<tentaId>       – samma tenta med essäfrågorna
+     ta:k:<kurs>:<moment> – envalsfrågor utan figur ur alla kursens tentor (0 = utan moment)
+     ta:q:<kurs>:<9.10>   – bibliotekets quizfrågor ur valda moduler
+   ===================================================================== */
+function dvKort(kid, mom) { const k = kursById(kid); return (k ? k.kort || k.titel : "") + (mom ? " Moment " + mom : ""); }
+function dvTentor(kid, mom) {
+  return allaTentor().filter(t => t.inbyggd && tentaKursId(t) === kid && (!mom || tentaMoment(t) === mom))
+    .sort((a, b) => tentaTerminNyckel(b) - tentaTerminNyckel(a) || (a.id < b.id ? -1 : 1));
+}
+function dvEgna(kid, mom) {
+  return allaTentor().filter(t => !t.inbyggd && tentaKursId(t) === kid && (!mom || tentaMoment(t) === mom) &&
+    !String(t.kalla || "").startsWith("tentaanalys:") && !arModulOvning(t) && tentaSomBank(t).length >= 2);
+}
+/* Tentans egna strykningar gäller, inte ens privata: annars skulle spelarna få olika frågor. */
+function dvKryss(t) { return tentaSomBank(Object.assign({}, t, { id: "" })).filter(q => q.ty !== "text"); }
+function dvQuizModuler(kid, mom) {
+  const k = kursById(kid), mm = mom && (KURS_MOMENT[kid] || []).find(x => x.nr === mom);
+  if (!k) return [];
+  return k.moduler.filter(m => !mm || (m.nr >= mm.fran && m.nr <= mm.till))
+    .map(m => ({ m, n: malIModul(m).reduce((a, g) => a + (g.quiz || []).filter(q => q.svar !== undefined && q.svar !== null).length, 0) })).filter(x => x.n);
+}
+const _dvTaBank = taBank;
+taBank = function (id) {
+  id = String(id || TA_BANK_ID);
+  const x = /^ta:([ikqe]):(.+)$/.exec(id);
+  if (!x) return _dvTaBank.apply(this, arguments);
+  if (_taBanker[id]) return _taBanker[id];
+  let ut = { titel: "Tentan", fragor: [] };
+  if (x[1] === "i" || x[1] === "e") {
+    const t = allaTentor().find(y => y.inbyggd && y.id === x[2]);
+    if (!t) return ut;
+    const kid = tentaKursId(t);
+    const med = x[1] === "e", essa = t.fragor.some(f => f.typ === "text");
+    ut = { titel: `${dvKort(kid, tentaMoment(t))} · ${t.titel}`, kurs: kid,
+      tid: med || !essa ? t.tid : 0, fragor: med ? tentaSomBank(Object.assign({}, t, { id: "" })) : dvKryss(t) };
+  } else {
+    const [kid, rest] = x[2].split(":");
+    if (!kursById(kid)) return ut;
+    if (x[1] === "k") {
+      const sedda = new Set(), fragor = [];
+      dvTentor(kid, Number(rest) || 0).forEach(t => dvKryss(t).forEach(q => {
+        const n = String(q.q).toLowerCase().replace(/[^a-zåäö0-9]+/g, " ").trim();
+        if (q.ty || (q.b || []).length || q.o.some(a => a === "(se bilden)") || sedda.has(n)) return;
+        sedda.add(n); fragor.push(Object.assign({}, q, { n: fragor.length + 1, p: fragor.length + 1 }));
+      }));
+      ut = { titel: `${dvKort(kid, Number(rest) || 0)} · blandade tentafrågor`, kurs: kid, fragor };
+    } else {
+      const nr = rest.split(".").map(Number), fragor = [];
+      kursById(kid).moduler.filter(m => nr.includes(m.nr)).forEach(m => malIModul(m).forEach(g => (g.quiz || []).forEach(q => {
+        if (!q.options || q.svar === undefined || q.svar === null) return;
+        fragor.push({ q: q.q, o: q.options.slice(), s: q.svar, m: g.id, ty: "", po: 1, n: fragor.length + 1, p: fragor.length + 1, b: [] });
+      })));
+      ut = { titel: `${dvKort(kid)} quiz · modul ${dvModText(nr)}`, kurs: kid, fragor };
+    }
+  }
+  return (_taBanker[id] = ut);
+};
+function dvModText(nr) {
+  const s = nr.slice().sort((a, b) => a - b), ut = [];
+  s.forEach(n => { const x = ut[ut.length - 1]; if (x && x[1] === n - 1) x[1] = n; else ut.push([n, n]); });
+  return ut.map(x => x[0] === x[1] ? x[0] : x[0] + "–" + x[1]).join(", ");
+}
+
+/* ---------- valet ---------- */
+function dvNyckel(kid, mom) { return kid + ":" + (mom || 0); }
+function dvNu() {
+  const kid = aktivKursId(), mom = valtMoment(kid) || 0;
+  const T = dvTentor(kid, mom), E = dvEgna(kid, mom), Q = dvQuizModuler(kid, mom);
+  const sparat = (dstore.dv || {})[dvNyckel(kid, mom)] || {};
+  const giltiga = [].concat(T.length ? ["mix"] : [], Q.length ? ["q"] : [], T.map(t => "ta:i:" + t.id), E.map(t => "u:" + t.id));
+  const v = giltiga.includes(sparat.v) ? sparat.v : giltiga[0] || "";
+  let mod = (sparat.mod || []).filter(n => Q.some(x => x.m.nr === n));
+  if (!mod.length) mod = Q.map(x => x.m.nr);
+  return { kid, mom, T, E, Q, v, mod };
+}
+function dvSpara(andring) {
+  const d = dvNu();
+  dstore.dv = Object.assign({}, dstore.dv, { [dvNyckel(d.kid, d.mom)]: Object.assign({ v: d.v, mod: d.mod }, andring) });
+  dsave();
+}
+/* Valet som en sträng som följer med matchen: mix:<kurs>:<moment>, ta:i:…, ta:q:… eller u:<id>.
+   hel = hela tentan körs: då är essäfrågorna alltid med (mixe: och ta:e:). */
+function dvVal(d, hel) {
+  d = d || dvNu();
+  if (d.v === "mix") return (hel ? "mixe:" : "mix:") + dvNyckel(d.kid, d.mom);
+  if (d.v === "q") return `ta:q:${d.kid}:${d.mod.join(".")}`;
+  return hel ? d.v.replace("ta:i:", "ta:e:") : d.v;
+}
+/* Banken bakom ett val. Blandat och hel tenta: en av kursens tentor slumpas. */
+function dvBank(val, hel) {
+  if (!val) return null;
+  if (val.indexOf("u:") === 0) {
+    const t = tentaById(val.slice(2)); if (!t) return null;
+    return { id: t.id, titel: t.titel || "Uppladdad tenta", egen: t, tid: t.tid, fragor: tentaSomBank(t) };
+  }
+  let id = val;
+  if (/^mixe?:/.test(val)) {
+    const [sort, kid, m] = val.split(":");
+    if (hel) { const T = dvTentor(kid, Number(m)); if (!T.length) return null; id = (sort === "mixe" ? "ta:e:" : "ta:i:") + T[Math.floor(Math.random() * T.length)].id; }
+    else id = `ta:k:${kid}:${m}`;
+  }
+  return Object.assign({ id }, taBank(id));
+}
+function dvTid(b, antal) {
+  const n = b.fragor.length;
+  if (b.tid && antal === n) return Number(b.tid);
+  /* essäfrågor tar längre tid: samma tid per fråga som på hela tentan */
+  if (b.tid && b.fragor.some(q => q.ty === "text")) return Math.max(5, Math.round(b.tid * antal / n));
+  return snabbTid(antal);
+}
+
+function dvAntalText(t) {
+  const k = taBank("ta:i:" + t.id).fragor.length, e = taBank("ta:e:" + t.id).fragor.length - k;
+  return e ? `${k} kryss, ${e} essä` : `${k} frågor`;
+}
+function dvHtml() {
+  const d = dvNu();
+  const rad = (v, titel, ...under) => `<button type="button" role="radio" class="dv-rad${d.v === v ? " nu" : ""}" aria-checked="${d.v === v}" data-dv="${esc(v)}"><b>${esc(titel)}</b><span>${under.filter(Boolean).map(esc).map(x => `<span>${x}</span>`).join("<i>·</i>")}</span></button>`;
+  return `
+    ${renKursval()}
+    ${momentValjareHtml(d.kid)}
+    ${d.v ? `<div class="dv-lista" role="radiogroup" aria-label="Vad ni tävlar på">
+      ${d.T.length ? rad("mix", "Blandade tentafrågor", `kryss ur alla ${d.T.length} tentor`) : ""}
+      ${d.Q.length ? rad("q", "Quizfrågor", "välj modul") : ""}
+      ${d.T.map(t => rad("ta:i:" + t.id, t.titel, t.datum, dvAntalText(t))).join("")}
+      ${d.E.map(t => rad("u:" + t.id, t.titel, "egen", `${tentaSomBank(t).length} frågor`)).join("")}
+    </div>` : `<p class="ren-tom">Det finns inga tentor i ${esc(dvKort(d.kid, d.mom))} ännu. Ladda upp en egen här nedanför.</p>`}
+    ${d.v === "q" ? `<div class="dv-moduler" role="group" aria-label="Moduler">${d.Q.map(x => `<button type="button" class="dv-modul${d.mod.includes(x.m.nr) ? " nu" : ""}" data-dvmod="${x.m.nr}" aria-pressed="${d.mod.includes(x.m.nr)}">${x.m.nr} ${esc(x.m.titel)}</button>`).join("")}</div>` : ""}
+    <details class="dv-ladda"><summary>Ladda upp en egen tenta</summary>${tentaUppladdareHtml("dv", "Tävla på en egen tenta")}</details>`;
+}
+/* Ritar väljaren i #dvyta och säger till när valet ändras. */
+function dvKoppla(andrad) {
+  const yta = document.getElementById("dvyta");
+  if (!yta) return;
+  const rita = () => {
+    yta.innerHTML = dvHtml();
+    kopplaTentaUppladdare("dv", t => { dvSpara({ v: "u:" + t.id }); const m = tentaMoment(t);
+      if (m && m !== dvNu().mom) { tstore.moment = Object.assign({}, tstore.moment, { [aktivKursId()]: m }); tsave(); dvSpara({ v: "u:" + t.id }); }
+      rita(); });
+    if (andrad) andrad();
+  };
+  yta.addEventListener("click", e => {
+    const r = e.target.closest("[data-dv]"), m = e.target.closest("[data-dvmod]");
+    if (r) { dvSpara({ v: r.dataset.dv }); rita(); const n = yta.querySelector(".dv-rad.nu"); if (n) n.focus({ preventScroll: true }); }
+    if (m) {
+      const d = dvNu(), nr = Number(m.dataset.dvmod), alla = d.mod.length === d.Q.length;
+      /* Första trycket när allt är valt väljer bara den modulen. */
+      const mod = alla ? [nr] : d.mod.includes(nr) ? d.mod.filter(x => x !== nr) : d.mod.concat(nr);
+      dvSpara({ mod: mod.sort((a, b) => a - b) }); rita();
+      const n = yta.querySelector(`[data-dvmod="${nr}"]`); if (n) n.focus({ preventScroll: true });
+    }
+  });
+  yta.addEventListener("keydown", e => {
+    if (!e.target.closest("[data-dv]") || !/^Arrow/.test(e.key)) return;
+    const L = [...yta.querySelectorAll("[data-dv]")], i = L.indexOf(e.target.closest("[data-dv]"));
+    const n = L[(i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : L.length - 1)) % L.length];
+    e.preventDefault(); n.click();
+  });
+  rita();
+}
+
+/* ---------- skapa en utmaning med kod ---------- */
+function viewDuellNy() {
+  view.innerHTML = `
+    ${duellCrumbs([{ t: "Ny utmaning" }])}
+    <h1>Skapa en utmaning</h1>
+    <p class="lede">Du får en kod att skicka. Alla som öppnar den får samma frågor i samma ordning och kör när de hinner.</p>
+    <div class="ren-ruta" id="dvyta"></div>
+    <div class="dv-start">
+      <label class="w-ctrl"><span>Antal frågor</span><input id="dantal" type="number" min="1" value="10" style="${INPSTIL}"></label>
+      <label class="w-ctrl"><span>Tid (minuter)</span><input id="dmin" type="number" min="2" max="600" value="15" style="${INPSTIL}"></label>
+      <button class="btn" id="dallt">Alla frågor</button>
+      <button class="btn primary" id="dskapa">Skapa utmaningen</button>
+    </div>
+    <p class="dv-not" id="dtips"></p>
+    <div id="dut"></div>`;
+  const antal = document.getElementById("dantal"), minuter = document.getElementById("dmin"), knapp = document.getElementById("dskapa");
+  /* Blandat = frågor ur alla tentor, oavsett antal. */
+  const bank = () => dvBank(dvVal(null, dvNu().v !== "mix"), false);
+  let alla = false;
+  const satt = () => {
+    const b = bank(), tak = b ? b.fragor.length : 0;
+    if (alla) antal.value = tak || 1;
+    antal.max = tak || 1;
+    if (Number(antal.value) > tak) antal.value = Math.max(1, tak);
+    const n = Number(antal.value) || 1;
+    minuter.value = b && (n === tak || b.fragor.some(q => q.ty === "text")) ? dvTid(b, n) : Math.max(2, Math.round(n * 1.5));
+    knapp.disabled = !tak;
+    document.getElementById("dtips").textContent = tak ? `${b.titel}: ${tak} frågor att välja bland.${b.egen ? " Frågorna delas med gruppen när du skapar utmaningen, så du behöver vara uppkopplad." : ""}` : "";
+  };
+  dvKoppla(satt);
+  antal.addEventListener("input", () => { alla = false; if (antal.value !== "") satt(); });
+  document.getElementById("dallt").addEventListener("click", () => { alla = true; satt(); });
+  knapp.addEventListener("click", async () => {
+    const ut = document.getElementById("dut");
+    if (!harNamn()) {
+      ut.innerHTML = `<div class="note" style="margin-top:18px"><b>Skriv in ditt namn först</b>, annars vet de andra inte vem utmaningen kommer från.
+        <div style="margin-top:10px"><button class="btn" data-go="/duell">Till duellsidan</button></div></div>`;
+      return;
+    }
+    const b = bank(); if (!b || !b.fragor.length) return;
+    const n = Math.max(1, Math.min(Number(antal.value) || 10, b.fragor.length));
+    if (b.egen) {
+      const fel = t => { ut.innerHTML = `<div class="note" style="margin-top:18px; background:color-mix(in srgb, var(--warn) 12%, transparent)">${t}</div>`; };
+      if (SYNK.lage !== "pa") return fel("<b>En egen tenta kräver att du är uppkopplad.</b> Frågorna läggs i gruppens databas så att de andra kan göra samma tenta. Kursens inbyggda tentor fungerar utan uppkoppling.");
+      knapp.disabled = true; knapp.textContent = "Delar tentan…";
+      const gick = await synkPubliceraTenta(b.egen);
+      knapp.disabled = false; knapp.textContent = "Skapa utmaningen";
+      if (!gick) return fel(`<b>Tentan kunde inte delas.</b> ${SYNK.skrivfel ? esc("Databasen svarade: " + SYNK.skrivfel) : "Försök igen om en stund."}`);
+    }
+    const u = skapaUtmaning("t", n, Math.max(2, Number(minuter.value) || 15), [], { id: b.id, titel: b.titel });
+    sparaUtmaning(u);
+    const kod = utmaningKod(u);
+    ut.innerHTML = `
+      <div class="rule"></div>
+      <h3>${esc(duellTitel(u))}</h3>
+      <p style="color:var(--ink-2); font-size:14px; margin:0">${u.minuter} minuter${u.grupp ? ` · grupp ${esc(u.grupp)}` : " · ingen gruppkod"}</p>
+      ${kodruta(kod, "Skicka den här koden till kursen", "Klistra in den i er gruppchatt. Den som klickar på länken hamnar direkt i matchen.")}
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px">
+        <button class="btn primary" data-go="/duell/k/${encodeURIComponent(kod)}">Gör matchen själv nu</button>
+        <button class="btn" data-go="/duell">Till duellsidan</button>
+      </div>`;
+    kopplaKopiering(ut);
+    ut.scrollIntoView({ block: "nearest" });
+  });
+}
+
+/* =====================================================================
+   ESSÄFRÅGOR I DUELL
+   Varje spelares app skickar sina essäsvar till rättningsservern när hen
+   lämnar in, precis som i tentasimulatorn: samma facit och samma regler för
+   alla. Resultatet räknas in först när alla essäsvar är AI-rättade. Går
+   servern inte att nå försöker appen igen, och matchen väntar.
+   I en livematch står spelaren som "rattas" (fältet gjorda) under tiden.
+   ===================================================================== */
+const ESSA_VANTA_MS = 10 * 60000;      // så länge väntar en livematch på rättningen efter att tiden gått ut
+const ESSA_INLAMNING_MS = 90000;       // tid för den sista inlämningen att nå fram
+function rattServerSaknas() { return !!(RATT.laddad && !RATT.endpoint); }
+/* Har försöket essäsvar som inte är AI-rättade än? */
+function duellVantar(post, tenta) {
+  if (!post || !(post.duell || post.live) || rattServerSaknas()) return false;
+  try { return skrivAttRatta(post, tenta || forsokTenta(post)).length > 0; } catch (e) { return false; }
+}
+function duellVantarForsok(seed, liveId) { const f = duellForsok(seed, liveId); return f && duellVantar(f) ? f : null; }
+function spelareRattas(s) { return !!(s && !s.klar && s.gjorda === "rattas"); }
+const _essaBank = {};
+function liveHarEssa(m) {
+  if (!m || !m.tenta) return false;
+  if (_essaBank[m.tenta] === undefined) {
+    const b = tentaBank(m.tenta);
+    if (!b) return false;
+    _essaBank[m.tenta] = b.fragor.some(q => q.ty === "text");
+  }
+  return _essaBank[m.tenta];
+}
+liveTidUte = function () {
+  const m = LIVE.match, nu = Date.now();
+  if (!m || !m.slutar || nu < m.slutar) return false;
+  if (!liveHarEssa(m)) return true;
+  if (nu >= m.slutar + ESSA_VANTA_MS) return true;
+  return nu >= m.slutar + ESSA_INLAMNING_MS && !LIVE.spelare.some(spelareRattas);
+};
+/* Resultatet kan öppnas av att tiden går, utan att något ändras i databasen. */
+let _essaOppet = null;
+setInterval(() => {
+  try {
+    const r = parse();
+    if (r.name !== "duelllive" || !LIVE.match || LIVE.match.lage !== "kor" || r.id !== LIVE.id) { _essaOppet = null; return; }
+    const nu = liveOppet();
+    if (_essaOppet !== null && nu !== _essaOppet) render();
+    _essaOppet = nu;
+  } catch (e) {}
+}, 5000);
+
+async function liveSkrivRattas(matchId, antal) {
+  const rot = liveRot(matchId);
+  if (!rot || !SYNK.uid) return false;
+  try {
+    await rot.doc(matchId).collection("spelare").doc(SYNK.uid)
+      .update({ pos: Number(antal) || 0, av: Number(antal) || 0, gjorda: "rattas", klient: Date.now() });
+    return true;
+  } catch (e) { return false; }
+}
+const _essaSkrivKlar = liveSkrivKlar;
+liveSkrivKlar = async function (res, tidSek, matchId) {
+  const f0 = tstore.forsok && tstore.forsok[0];
+  const id = matchId || (f0 && f0.live && f0.live.id) || LIVE.id;
+  const f = id ? liveLokaltForsok(id) : null;
+  if (f && duellVantar(f)) { await liveSkrivRattas(id, res.antalFragor); return false; }
+  const ut = await _essaSkrivKlar.call(this, res, tidSek, matchId);
+  return ut;
+};
+/* När alla essäsvar är rättade: resultatet går till matchen och topplistan. */
+function duellEfterRattning(post, tenta) {
+  if (!post || !post.live || duellVantar(post, tenta)) return;
+  try { liveSkrivKlar(ratta(post, tenta), Math.round((post.anvandTid || 0) / 1000), post.live.id); } catch (e) {}
+}
+/* Rättningar som inte gick fram görs om av sig själva. */
+const _essaForsokt = {};
+function duellRattaKvar() {
+  if (navigator.onLine === false || !serverAktiv()) return;
+  const nu = Date.now();
+  const f = (tstore.forsok || []).find(x => (x.duell || x.live) && nu - (x.slutad || 0) < 14 * 86400000 &&
+    _srvStatus[x.id] !== "kor" && nu - ((_essaForsokt[x.id] || {}).nar || 0) > Math.min(600000, 45000 * Math.pow(2, (_essaForsokt[x.id] || {}).n || 0)) && duellVantar(x));
+  if (!f) return;
+  _essaForsokt[f.id] = { nar: nu, n: ((_essaForsokt[f.id] || {}).n || 0) + 1 };
+  srvRattaOm(f.id);
+}
+setInterval(duellRattaKvar, 20000);
+setTimeout(duellRattaKvar, 7000);
+window.addEventListener("online", () => setTimeout(duellRattaKvar, 1500));
+
+/* Rutan i matchen medan de egna essäsvaren rättas. */
+function duellVantarKort(fo) {
+  const t = forsokTenta(fo), n = t ? skrivAttRatta(fo, t).length : 0, kor = _srvStatus[fo.id] === "kor";
+  return `<div class="srvbanner ${kor || !fo.serverFel ? "kor" : "fel"}" role="status">
+    ${kor || !fo.serverFel ? `<span class="srvratt-snurra" aria-hidden="true"></span>` : ""}
+    <span><b>${n === 1 ? "Ditt essäsvar rättas." : `Dina ${n} essäsvar rättas.`}</b>
+      ${fo.serverFel && !kor ? `Rättningen gick inte fram (${esc(fo.serverFel)}). Appen försöker igen av sig själv.` : ""}
+      Ditt resultat räknas in i matchen först när alla dina essäsvar är AI-rättade.</span>
+    ${fo.serverFel && !kor ? `<button class="btn primary" type="button" data-srvigen="${esc(fo.id)}">Försök igen</button>` : ""}</div>`;
+}
+
+/* En essäfråga i matchens facitlista. */
+function liveFacitEssa(f, i, n, forsok, mitt) {
+  const max = Number(f.poang) > 0 ? Number(f.poang) : 1, svar = typeof mitt === "string" ? mitt.trim() : "";
+  const p = forsok ? Number((forsok.poang || {})[i]) || 0 : null;
+  const tal = x => x.toLocaleString("sv-SE", { maximumFractionDigits: 1 });
+  const del = (rubrik, text) => `<p class="ren-essarub">${rubrik}</p><div class="ren-essatext">${esc(text)}</div>`;
+  return `
+      <div class="qcard tres" data-status="${p === null ? "obedomd" : p >= max ? "ratt" : p > 0 ? "del" : "fel"}" style="max-width:none">
+        <div class="qnum">Fråga ${i + 1} av ${n}${p === null ? "" : `<span class="chip${p >= max ? " done" : ""}" style="margin-left:8px">${tal(p)} av ${tal(max)} p</span>`}</div>
+        ${stamMedBilder(f, "qtext", "font-size:16px; white-space:pre-line", "Figur till fråga " + (i + 1))}
+        ${forsok ? del("Ditt svar", svar || "Obesvarad") : ""}
+        ${del(esc(f.facitrubrik || "Facit"), String(f.facit || ""))}
+        ${forsok ? fmtKommentarHtml(f, svar, (forsok.bedomning || {})[i]) : ""}
+      </div>`;
+}
+
 /* ---------- uppdatera skalet efter varje vy ---------- */
 function dzSkal() {
   try { dzSidomeny(); } catch (e) { console.warn("sidomeny", e); }
@@ -46557,79 +46175,6 @@ merOppna = function () {
 };
 
 /* ---------- översikten ---------- */
-function dzHero_v1() {
-  let s = null; try { s = passSammanfattning(); } catch (e) {}
-  const ref = dzSenasteRef();
-  let nasta = null;
-  if (ref && store.klara[ref.mal.id]) {
-    try {
-      const lista = malLista().filter(x => x.kurs === ref.kurs);
-      const i = lista.findIndex(x => x.id === ref.id);
-      nasta = lista.slice(i + 1).concat(lista.slice(0, i)).find(x => !store.klara[x.id] && x.mal.sammanfattning) || null;
-    } catch (e) {}
-  }
-  const las = nasta || ref;
-  const delar = [];
-  if (s) {
-    if (s.nKort) delar.push(`${s.nKort} kort`);
-    if (s.nFr) delar.push(`${s.nFr} ${s.nFr === 1 ? "fråga" : "frågor"}`);
-    if (s.las.length) delar.push(`${s.las.length} ${s.las.length === 1 ? "mål" : "mål"} att läsa`);
-  }
-  const titel = delar.length
-    ? (delar.length > 1 ? delar.slice(0, -1).join(", ") + " & " + delar[delar.length - 1] : delar[0])
-    : (s && passModuler().length ? "Kort och frågor är klara för idag" : "Välj moduler så får du kort och frågor varje dag");
-  const k = ref ? ref.kurs : aktivKurs();
-  const text = nasta
-    ? `Du är klar med ${esc(mvid(ref.mal.id))}. Nästa lärandemål: <b>${esc(mvid(nasta.mal.id))} ${esc(nasta.mal.titel)}</b>.`
-    : ref
-    ? `Fortsätt där du slutade med <b>${esc(mvid(ref.mal.id))} ${esc(ref.mal.titel)}</b> – och repetera det som ska repeteras idag.`
-    : `Välj en modul nedan och läs ditt första lärandemål. Dagens pass samlar sedan kort, frågor och läsning åt dig varje dag.`;
-  return `<section class="dz-kort dz-hero">
-    <div class="dz-herotext">
-      <div class="dz-heromarke"><span class="dz-chip">Dagens pass</span>${s ? `<span>~${s.minuter} min</span>` : ""}${k ? `<span>· ${esc(k.titel)}</span>` : ""}</div>
-      <h2 class="dz-herotitel">${esc(titel)}</h2>
-      <p>${text}</p>
-      <div class="dz-heroknappar">
-        <button class="btn primary" data-go="/pass">${DZ_IKON.spela}Starta dagens pass</button>
-        ${las ? `<button class="btn" data-go="${malLank(las)}">${DZ_IKON.kurs}${nasta ? "Läs" : "Fortsätt läsa"} ${esc(las.mal.id)}</button>` : ""}
-      </div>
-    </div>
-    <div class="dz-herobild" aria-hidden="true"></div>
-  </section>`;
-}
-function dzStatrad_v1() {
-  const k = kursHarMaterial(aktivKurs()) ? aktivKurs() : kursById(HUVUDKURS);
-  const p = k ? kursProgress(k) : { tot: 0, klar: 0, pct: 0 };
-  const kurs = `<button class="dz-stat" data-go="/kurs/${k ? k.id : ""}">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex:1">
-        <div><p class="dz-etikett">${esc(k ? k.titel : "Kurs")}</p>
-          <p class="dz-siffra">${p.klar} / ${p.tot}</p><span class="dz-under">${p.pct}% avklarade mål</span></div>
-        ${dzRing(p.pct, 62)}
-      </div>
-    </button>`;
-  const t = dzSenasteTenta();
-  const fel = dzFelAntal();
-  const tenta = t ? `<button class="dz-stat" data-go="${fel ? "/felbank" : forsokById(t.id) ? "/tenta/resultat/" + encodeURIComponent(t.id) : "/historik"}">
-      <div class="dz-stathuvud"><p class="dz-etikett">Senaste tenta</p><span class="dz-tentares${t.godkand ? " ok" : ""}">${Math.round(t.procent)}% · ${dzSedan(t.slutad, true)}</span></div>
-      <p class="dz-tentatitel">${esc(t.titel || "Tenta")}</p>
-      <span class="dz-lank">${fel ? `Granska i Felbank (${fel}) →` : "Se resultatet →"}</span>
-    </button>`
-    : `<button class="dz-stat" data-go="/tenta">
-      <div class="dz-stathuvud"><p class="dz-etikett">Senaste tenta</p></div>
-      <p class="dz-tentatitel">Ingen tenta skriven ännu</p>
-      <span class="dz-lank">Öppna tentasimulatorn →</span>
-    </button>`;
-  const v = dzVecka();
-  const max = Math.max(1, ...v.map(x => x.n));
-  const summa = v.reduce((a, x) => a + x.n, 0);
-  const puls = `<div class="dz-stat" style="cursor:default">
-      <div class="dz-stathuvud"><p class="dz-etikett">Veckans studiepuls</p><span class="dz-tentares ok">${dzStreak() ? dzStreak() + " i rad" : ""}</span></div>
-      <div class="dz-staplar" aria-label="Aktivitet måndag till söndag">${v.map(x => `<i class="${x.n ? "" : "tom"}" title="${x.n}" style="height:${x.n ? Math.max(14, Math.round(100 * x.n / max)) : 10}%${x.n ? `; background:color-mix(in srgb, var(--accent) ${Math.round(35 + 65 * x.n / max)}%, var(--surface-2))` : ""}"></i>`).join("")}</div>
-      <div class="dz-dagar" aria-hidden="true">${["M", "T", "O", "T", "F", "L", "S"].map((d, i) => `<span${v[i].idag ? ' class="idag"' : ""}>${d}</span>`).join("")}</div>
-      <p class="dz-stapeltext">Mån–Sön · ${summa} ${summa === 1 ? "kort eller fråga" : "kort och frågor"}</p>
-    </div>`;
-  return `<div class="dz-statrad">${kurs}${tenta}${puls}</div>`;
-}
 function dzKursKortHtml(k) {
   const namn = k.namn ? `<span class="dz-kursnamn">${esc(k.namn)}</span>` : "";
   if (!kursHarMaterial(k)) {
@@ -46664,43 +46209,6 @@ function dzTerminer() {
     <h3 class="dz-terminrubrik">${t === 99 ? "Övriga kurser" : "Termin " + t}</h3>
     <div class="dz-kursgrid">${per.get(t).map(dzKursKortHtml).join("")}</div></section>`).join("");
 }
-function viewHem_v1() {
-  const harHistorik = senastLas().length > 0 || Object.keys(hstore.poster || {}).length > 0;
-  let aktivTenta = "";
-  try { if (tstore.aktivt) aktivTenta = hemFortsattKort()[0] || ""; } catch (e) {}
-  let extra = "";
-  try {
-    const due = typeof hemKortDue === "function" ? hemKortDue() : [];
-    if (due.length) extra += `<div class="hemgrid" style="margin-bottom:18px">${due.map(d => `<button class="hemkort" data-go="/egen/${d.kurs.id}/kort">
-      <span class="hemikon" aria-hidden="true">${APPIKON.kort}</span>
-      <span class="hemtext"><span class="hemetikett">Flashcards att repetera</span><b>${d.n} kort i ${esc(d.kurs.titel)}</b>
-      <span class="hemunder">Förfallna enligt repetitionsschemat</span></span>
-      <span class="hempil" aria-hidden="true">${APPIKON.pil}</span></button>`).join("")}</div>`;
-  } catch (e) {}
-  try { extra += installKort(); } catch (e) {}
-  try { if (typeof synkHemTips === "function") extra += synkHemTips(harHistorik); } catch (e) {}
-  let olasta = 0; try { olasta = typeof KONTO !== "undefined" ? olastaTotalt() : 0; } catch (e) {}
-  view.innerHTML = `
-    <h1 class="dz-dold">Översikt</h1>
-    ${aktivTenta ? `<div class="hemgrid" style="margin-bottom:18px">${aktivTenta}</div>` : ""}
-    ${dzHero()}
-    ${dzStatrad()}
-    <div class="dz-kursrad"><h2 class="dz-rubrik">Dina kurser</h2>
-      <button class="dz-lanknapp" data-go="/egen/ny">+ Skapa egen kurs</button></div>
-    <div class="dz-kursgrid">${dzKurskort()}${egnaKurskort()}</div>
-    ${dzTerminer()}
-    <div class="dz-extra">${extra}</div>
-    <div class="dz-flerverktyg"><span>Mer:</span>
-      <button data-go="/historik">Historik</button>
-      <button data-go="/chatt">Chatt${olasta ? ` (${olasta})` : ""}</button>
-      <button data-go="/vanner">Vänner</button>
-      <button data-go="/delat">Katalog</button>
-      <button data-go="/installningar">Inställningar</button>
-    </div>
-    <p class="dz-kredit-mobil">${esc(DZ_KREDIT)}</p>`;
-  try { installKoppla(); } catch (e) {}
-  try { if (typeof synkTipsKoppla === "function") synkTipsKoppla(); } catch (e) {}
-}
 
 /* ---------- kursen ---------- */
 function dzFramsteg(etikett, siffra, under, p) {
@@ -46708,52 +46216,6 @@ function dzFramsteg(etikett, siffra, under, p) {
     <div><p class="dz-etikett">${etikett}</p><p class="dz-siffra">${siffra}</p><span class="dz-under">${under}</span></div>
     ${dzRing(p)}
   </div>`;
-}
-function viewKurs_v1(k) {
-  const p = kursProgress(k);
-  const ref = dzSenasteRef();
-  const aktivMod = ref && ref.kurs === k ? ref.modul : null;
-  const mods = k.moduler.map(m => {
-    const ns = subs(m).length, nm = malIModul(m).length;
-    const klar = klaraIModul(m);
-    const full = nm > 0 && klar === nm;
-    let text;
-    if (!ns) text = "Inga submoduler inlagda ännu";
-    else if (!nm) text = `${ns} submoduler · inga lärandemål ännu`;
-    else text = `${ns} submoduler · ${klar}/${nm} mål klara`;
-    const aktiv = m === aktivMod;
-    return `
-      <button class="dz-kort dz-mod${aktiv ? " aktiv" : ""}" data-empty="${ns ? 0 : 1}" data-go="/kurs/${k.id}/modul/${m.nr}">
-        <span class="dz-modhuvud"><span>Modul ${String(m.nr).padStart(2, "0")}${aktiv ? " · Aktiv" : ""}</span>
-          ${full ? `<span class="check-static">${TICK}</span>` : nm ? `<span class="dz-pct${klar ? " pa" : ""}">${pct(klar, nm)}%</span>` : ""}</span>
-        <span class="dz-titel">${esc(m.titel)}</span>
-        <span class="dz-sub">${text}</span>
-        ${nm ? `<span class="bar"><i style="width:${pct(klar, nm)}%"></i></span>` : ""}
-      </button>`;
-  }).join("");
-  const verktyg = kursVerktyg(k);
-  const knappar = ["/pass", "/tenta", "/felbank", "/laget"];
-  const namn = { "/pass": "Plugga (Dagens pass)", "/laget": "Läget & plan" };
-  const ikon = { "/pass": DZ_IKON.spela, "/tenta": DZ_IKON.tenta, "/felbank": DZ_IKON.felbank };
-  const btn = verktyg.filter(v => knappar.includes(v[0])).sort((a, b) => knappar.indexOf(a[0]) - knappar.indexOf(b[0])).map(([go, ik, t]) =>
-    `<button class="btn${go === "/pass" ? " primary" : ""}" data-go="${go}" data-kursgo="${esc(k.id)}">${ikon[go] || ik}${esc(namn[go] || t)}</button>`).join("");
-  const lankar = verktyg.filter(v => !knappar.includes(v[0])).map(([go, , t]) =>
-    `<button data-go="${go}" data-kursgo="${esc(k.id)}">${esc(t)}</button>`).join("");
-  const nmod = k.moduler.length;
-  view.innerHTML = `
-    ${crumbs([{ t: "Översikt", href: "/" }, { t: k.titel }])}
-    <section class="dz-kort dz-huvud">
-      <div class="dz-huvudtext">
-        <div class="dz-eyebrad"><p class="eyebrow">${esc(kursMeta(k))}</p><span class="progress-row" style="display:none"></span></div>
-        <h1>${esc(k.titel)}</h1>
-        ${k.namn ? `<p class="kursnamn-lede">${esc(k.namn)}</p>` : ""}
-        <p class="lede">${nmod} ${nmod === 1 ? "modul" : "moduler"} indelade i submoduler. Välj en modul nedan eller starta ett riktat studiepass.</p>
-      </div>
-      ${dzFramsteg("Framsteg", `${p.klar}/${p.tot}`, `${p.pct}% avklarade mål`, p.pct)}
-    </section>
-    <div class="dz-kort dz-verktygsrad">${btn}<div class="dz-lankar">${lankar}</div></div>
-    <h2 class="dz-rubrik">Moduler</h2>
-    <div class="dz-modgrid">${mods}</div>`;
 }
 
 /* ---------- modulen ---------- */
@@ -46767,7 +46229,7 @@ function viewKurs_v1(k) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12], bv2: [4, 5, 6, 7] };
-const FS_BYGG = "20261223-0400";
+const FS_BYGG = "20261223-0700";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
@@ -47119,72 +46581,6 @@ function fsSammanfatta(k, m) {
   document.getElementById("fsnytt").addEventListener("click", () => { FS_PASS = null; viewForklara(k, m); });
 }
 
-function viewModul_v1(k, m) {
-  const nm = malIModul(m).length, klar = klaraIModul(m);
-  const rader = subs(m).map(s => {
-    const n = s.mal.length, kl = klaraISub(s);
-    const full = n > 0 && kl === n;
-    return `<button class="dz-subrad${full ? " klar" : kl ? " pa" : ""}" data-go="/kurs/${k.id}/modul/${m.nr}/sub/${s.nr}">
-      <span class="dz-nrruta">${full ? TICK : `${m.nr}.${s.nr}`}</span>
-      <span class="dz-subtext"><b>${esc(s.titel)}</b><span>${n ? `${n} huvudlärandemål · ${kl} klara` : "Inga lärandemål inlagda ännu"}</span></span>
-      ${n ? `<span class="dz-antal">${kl}/${n}</span>` : ""}
-      <span class="dz-pil" aria-hidden="true">→</span>
-    </button>`;
-  }).join("");
-  const harQuiz = malIModul(m).some(g => g.quiz && g.quiz.length);
-  const harKort = malIModul(m).some(g => g.sammanfattning);
-  let anki = null; try { anki = typeof ankiModul === "function" && ankiHarKurs(k) ? ankiModul(m.nr, k) : null; } catch (e) {}
-  let visaAI = false;
-  try {
-    const post = harKort ? modkortPost(k, m) : null, jobb = MODKORTJOBB[modkortNyckel(k, m)];
-    visaAI = harKort && ((post && post.cards && post.cards.length) || harAI() || (jobb && jobb.kor));
-  } catch (e) { visaAI = harKort; }
-  const ankiAntal = anki ? anki.subs.reduce((a, x) => a + x.mal.reduce((b, y) => b + y.kort.length, 0), 0) : 0;
-  const sido = harQuiz || visaAI || ankiAntal || fsHar(k, m) ? `<aside class="dz-sidokol">
-      ${harQuiz ? `<h2 class="dz-rubrik" style="margin:0">Prova hela modulen</h2>
-      <div class="dz-kort dz-provkort">
-        <p class="dz-etikett">Alla submoduler</p>
-        <h3>SBA-quiz för alla submoduler</h3>
-        <p class="s">${provAntal(m, "sba")} frågor · fem svarsalternativ · ingen tidsgräns. Facit visas när du har lämnat in.</p>
-        <button class="btn primary" data-go="/kurs/${k.id}/modul/${m.nr}/prov">Öppna quiz</button>
-      </div>
-      <div class="dz-kort dz-provkort">
-        <p class="dz-etikett rod">Provtillfälle</p>
-        <h3>Redo inför iRAT</h3>
-        <p class="s">${provAntal(m, "irat")} frågor · rekommenderad skrivtid ${IRAT_MINUTER} minuter. Balanserat över modulens submoduler.</p>
-        <button class="btn" data-go="/kurs/${k.id}/modul/${m.nr}/prov">Starta iRAT-prov</button>
-      </div>` : ""}
-      ${fsKortHtml(k, m)}
-      ${ankiAntal || visaAI ? `<div class="dz-kort dz-provkort dz-fc">
-        <h3 style="margin-top:0">Flashcards för modulen</h3>
-        <p class="s">${ankiAntal ? `${ankiAntal} Anki-kort på quiznivå med modulens nyckelbegrepp – bläddra här eller exportera till Anki.`
-          : "Atomära kort enligt SuperMemos 20 regler. Exportera direkt till Anki."}</p>
-        ${ankiAntal ? `<div class="dz-ankiknappar"><button class="btn primary" data-go="/anki/${m.nr}" data-kursgo="${esc(k.id)}">Visa korten</button>
-          <button class="btn" data-ak-apkg="${m.nr}" data-ak-kurs="${esc(k.id)}" title="Ladda ner hela modulen som Anki-kortlek">Ladda ner .apkg</button></div>` : ""}
-        ${visaAI ? `<div class="dz-mkp">${modulKortPanel(k, m)}</div>`
-          : ""}
-      </div>` : ""}
-    </aside>` : "";
-  view.innerHTML = `
-    ${crumbs([{ t: "Översikt", href: "/" }, { t: k.titel, href: `/kurs/${k.id}` }, { t: "Modul " + m.nr }])}
-    <section class="dz-kort dz-huvud">
-      <div class="dz-huvudtext">
-        <div class="dz-eyebrad"><p class="eyebrow">Modul ${String(m.nr).padStart(2, "0")} · ${esc(k.titel)}</p></div>
-        <h1>${esc(m.titel)}</h1>
-        <p class="lede">${subs(m).length ? "Modulens submoduler. Välj en för att komma till dess huvudlärandemål." : "Modulen är upplagd men saknar innehåll."}</p>
-      </div>
-      ${nm ? dzFramsteg("Avklarat", `${klar}/${nm}`, `${pct(klar, nm)}% av lärandemålen`, pct(klar, nm)) : ""}
-    </section>
-    ${subs(m).length ? `<div class="dz-modlayout">
-      <div><h2 class="dz-rubrik">Submoduler</h2><div class="dz-kort dz-sublista">${rader}</div></div>
-      ${sido}
-    </div>` : `<div class="empty">
-      <b>Inga submoduler inlagda ännu</b>
-      Säg vilka submoduler modulen ska delas in i, så lägger jag upp dem —
-      och bifoga lärandemålen när du har dem.
-    </div>`}`;
-  kopplaModulKortPanel(k, m);
-}
 
 /* Kortare offline-text: visas som en etikett bredvid kurskoden. */
 function kursOfflineHtml(id) {
