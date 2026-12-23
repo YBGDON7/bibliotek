@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261223-0700">
+<meta name="bygg" content="20261223-0900">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -3243,6 +3243,48 @@ button.rd-stat:hover{border-color:var(--line-strong)}
 
 .ren-essarub{margin:14px 0 4px; font-size:13.5px; font-weight:700; color:var(--ink-2)}
 .ren-essatext{white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.6}
+
+/* ---------- markeringar i sammanfattningarna ---------- */
+mark.hl{background:color-mix(in srgb, var(--hl) 48%, var(--surface)); color:var(--ink); border-radius:3px; cursor:pointer; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+:root[data-theme="dark"] mark.hl{background:color-mix(in srgb, var(--hl) 36%, var(--surface))}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) mark.hl{background:color-mix(in srgb, var(--hl) 36%, var(--surface))} }
+:root .ez mark.hl, :root .ak-niva mark.hl, :root[data-theme] .ez mark.hl, :root[data-theme] .ak-niva mark.hl{background:none !important; color:inherit}
+:root .hl-dolda mark.hl{background:none !important; color:inherit; cursor:inherit}
+mark.hl.hl-blink{outline:2px solid var(--accent-ink); outline-offset:2px}
+.mark-bar{position:absolute; z-index:250; display:flex; align-items:center; flex-wrap:wrap; gap:4px; max-width:calc(100vw - 20px); padding:6px 8px; border:1px solid var(--line-strong); border-radius:12px;
+  background:var(--surface); box-shadow:0 10px 28px -10px rgba(40,10,25,.38); user-select:none; -webkit-user-select:none}
+.mark-farg, .mark-ny{position:relative; display:grid; place-items:center; flex:none; width:34px; height:34px; padding:0; border:0; border-radius:9px; background:none; cursor:pointer}
+.mark-farg::before{content:""; width:22px; height:22px; border-radius:50%; background:var(--hl); box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+.mark-farg:hover, .mark-ny:hover{background:var(--surface-2)}
+.mark-farg.nu::before{outline:2px solid var(--ink); outline-offset:2px}
+.mark-ny{color:var(--ink-2)}
+.mark-ny svg{width:17px; height:17px}
+.mark-ny input{position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer}
+.mark-ny:focus-within{outline:2px solid var(--accent-ink); outline-offset:1px}
+.mark-text{margin-left:4px; padding:8px 11px; border:0; border-left:1px solid var(--line); background:none; font:inherit; font-size:14px; font-weight:600; color:var(--accent-ink); cursor:pointer}
+.mark-tips{display:flex; align-items:center; gap:9px; margin:0 0 16px; font-size:14px; color:var(--ink-2)}
+.mark-tips[hidden]{display:none}
+.mark-tips svg{width:16px; height:16px; flex:none; color:var(--accent-ink)}
+.mark-panel:not(:empty){margin-top:28px; border-top:1px solid var(--line)}
+.mark-lista{list-style:none; margin:0 0 18px; padding:0}
+.mark-lista li{display:flex; align-items:flex-start; margin:0; padding:0; border-bottom:1px solid var(--line)}
+.mark-hopp{flex:1; min-width:0; display:flex; align-items:flex-start; gap:12px; padding:11px 4px; border:0; background:none; font:inherit; font-size:14.5px; line-height:1.5; color:var(--ink); text-align:left; cursor:pointer}
+.mark-hopp:disabled{cursor:default; color:var(--ink-2)}
+.mark-hopp:not(:disabled):hover span{color:var(--accent-ink)}
+.mark-hopp i{flex:none; width:13px; height:13px; margin-top:4px; border-radius:50%; background:var(--hl); box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+.mark-hopp small{display:block; margin-top:2px; font-size:13px; color:var(--ink-3)}
+.mark-kryss{flex:none; width:40px; height:44px; border:0; background:none; font:inherit; font-size:19px; color:var(--ink-3); cursor:pointer}
+.mark-kryss:hover{color:var(--err)}
+.mark-farger{display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; margin:0 4px; font-size:14.5px}
+.mark-farger b{margin-right:4px}
+.mark-fargval{position:relative; display:inline-flex}
+#view .mark-fargval input{width:34px; height:34px; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; -webkit-appearance:none; appearance:none; overflow:hidden}
+.mark-fargval input::-webkit-color-swatch-wrapper{padding:0}
+.mark-fargval input::-webkit-color-swatch{border:1px solid rgba(0,0,0,.16); border-radius:50%}
+.mark-fargval input::-moz-color-swatch{border:1px solid rgba(0,0,0,.16); border-radius:50%}
+.mark-fargval button{position:absolute; top:-7px; right:-8px; width:20px; height:20px; padding:0; border:1px solid var(--line-strong); border-radius:50%; background:var(--surface); font:inherit; font-size:13px; line-height:1; color:var(--ink-2); cursor:pointer}
+@media (pointer:coarse){ .mark-farg, .mark-ny{width:40px; height:40px} .mark-farg::before{width:25px; height:25px} }
+@media print{ .mark-panel, .mark-tips, .mark-bar{display:none} }
 </style>
 <aside id="sidomeny" aria-label="Sidomeny"></aside>
 <main id="view"></main>
@@ -13179,7 +13221,7 @@ function viewInstallningar() {
     <section class="instsek">
       <h2>Progress mellan enheter <span class="instmark ${st === "pa" ? "pa" : st === "av" ? "" : "varn"}">${{ av: "Av", vantar: "Ansluter", pa: "På", regler: "Väntar", fel: "Fel" }[st]}</span></h2>
       <p>${esc(synkText)}</p>
-      <p class="instfin">Det som följer med: avklarade lärandemål, quizresultat, flashcardschemat, felbanken, svaren i Tentaanalysen, Dagens pass och tentadatum.
+      <p class="instfin">Det som följer med: avklarade lärandemål, quizresultat, flashcardschemat, felbanken, svaren i Tentaanalysen, Dagens pass, tentadatum och markeringarna i sammanfattningarna.
         Tentaförsök, uppladdade tentor och egna kurser ligger kvar på den enhet där de skapades.</p>
       <div class="instknappar">
         ${st === "av" ? `<button class="btn primary" data-go="/vanner">Logga in med Google</button>` : ""}
@@ -20422,7 +20464,7 @@ document.addEventListener("selectionchange", () => {
   if ((iViewer && !sampleFn) || panel.classList.contains("on")) return;
   const sel = window.getSelection();
   const s = sel && sel.toString().trim();
-  if (!s || s.length < 2 || s.length > 200 || !view.contains(sel.anchorNode)) {
+  if (!s || s.length < 2 || s.length > 200 || !view.contains(sel.anchorNode) || markAktiv(sel.anchorNode)) {
     forklaraBtn.classList.remove("on"); return;
   }
   const r = sel.getRangeAt(0).getBoundingClientRect();
@@ -38787,6 +38829,7 @@ function viewEgenGenomgang(id, aid) {
           </dl>` : ""}
         </div>
         ${knappar}`;
+      markStarta("egen:" + k.id + ":" + aid, host.querySelector(".sammanf"));
       const kop = document.getElementById("egKopiera");
       if (kop) kop.addEventListener("click", async () => {
         const ok = await kopieraText(`${a.namn}\n\n${sammanfattningSomText(sm, a, false)}`);
@@ -41834,7 +41877,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261223-0700";
+const BYGGID = "20261223-0900";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -45269,6 +45312,7 @@ function viewMal(k, m, s, g) {
   if (g.quiz.length) renderQuiz(enkelNivaPa(m) ? enkeltQuiz(g) : g);
   if (_sokMark && _sokMark.href === location.hash.slice(1)) markeraSok(document.getElementById("malprosa"), _sokMark.q);
   _sokMark = null;
+  markStarta(g.id, document.getElementById("malprosa"));
 }
 /* Bocka av i delområdets lista: ringen och siffrorna i huvudet följer med. */
 document.addEventListener("click", e => {
@@ -46130,6 +46174,306 @@ function liveFacitEssa(f, i, n, forsok, mitt) {
       </div>`;
 }
 
+/* =====================================================================
+   MARKERINGAR I SAMMANFATTNINGARNA
+   Man markerar text och väljer en av sina egna färger. Varje markering
+   sparas med sin text och lite av texten runt om, inte med en plats i
+   sidkoden. Därför hittar den rätt även när sammanfattningen uppdateras.
+   Allt räknas på texten utan blanksteg (markIndex), så att radbrytningar
+   och fetstil inte spelar någon roll.
+   ===================================================================== */
+const MARK_KEY = "lmb.marker.v1";
+const MARK_STD = ["#ffd54a", "#7fd98a", "#79bdff", "#ff9cc2"];
+const MARK_MAXFARG = 10;
+const MARK_EJ = ".w, .figbox, button, script, style, svg, .mark-panel";
+let markstore = (() => { let s = null; try { s = JSON.parse(localStorage.getItem(MARK_KEY) || "null"); } catch (e) {} s = s || {};
+  return { farger: Array.isArray(s.farger) && s.farger.length ? s.farger : MARK_STD.slice(), poster: s.poster || {}, dolda: !!s.dolda }; })();
+const MARK = { nyckel: "", rot: null, val: null, id: "", bar: null, timer: 0, nere: false };
+function markSpara() { try { localStorage.setItem(MARK_KEY, JSON.stringify(markstore)); } catch (e) { renBrod("Webbläsarens lagring är full, så markeringen kunde inte sparas."); } }
+function markFargOk(f) { return /^#[0-9a-f]{6}$/i.test(String(f || "")); }
+function markFargnamn(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(String(hex).slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  if (d < .08) return max > .85 ? "Vit" : max < .2 ? "Svart" : "Grå";
+  const h = 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  return h < 14 || h >= 346 ? (max > .85 && min > .5 ? "Rosa" : "Röd") : h < 40 ? "Orange" : h < 68 ? "Gul" : h < 165 ? "Grön" : h < 195 ? "Turkos" : h < 250 ? "Blå" : h < 290 ? "Lila" : "Rosa";
+}
+
+/* ---------- texten som index ---------- */
+function markBlock(n) { const e = n.parentElement; return e && e.closest("p, li, td, th, h1, h2, h3, h4, h5, dt, dd, div, blockquote, summary, figcaption, section, article"); }
+function markIndex(rot) {
+  const noder = [], N = [], O = []; let T = "";
+  const w = document.createTreeWalker(rot, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(MARK_EJ) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  while (w.nextNode()) {
+    const n = w.currentNode, d = n.data;
+    noder.push(n);
+    for (let i = 0; i < d.length; i++) if (!/\s/.test(d[i])) { T += d[i]; N.push(n); O.push(i); }
+  }
+  return { T, N, O, noder };
+}
+function markUrRange(ix, r) {
+  let a = -1, b = -1;
+  for (let i = 0; i < ix.N.length;) {
+    const n = ix.N[i]; let j = i; while (j < ix.N.length && ix.N[j] === n) j++;
+    if (r.intersectsNode(n)) {
+      const s = n === r.startContainer ? r.startOffset : 0, e = n === r.endContainer ? r.endOffset : n.length;
+      for (let k = i; k < j; k++) if (ix.O[k] >= s && ix.O[k] < e) { if (a < 0) a = k; b = k + 1; }
+    }
+    i = j;
+  }
+  return a < 0 ? null : [a, b];
+}
+/* Läsbar text för ett intervall, med blanksteg mellan stycken och celler. */
+function markText(ix, a, b) {
+  let ut = "", forra = null;
+  for (let i = a; i < b;) {
+    const n = ix.N[i]; let j = i; while (j < b && ix.N[j] === n) j++;
+    let s = n.data.slice(ix.O[i], ix.O[j - 1] + 1);
+    if (forra) s = (markBlock(forra) !== markBlock(n) || /\s$/.test(forra.data) || /^\s/.test(n.data) ? " " : "") + s;
+    ut += s; forra = n; i = j;
+  }
+  return ut.replace(/\s+/g, " ").trim();
+}
+function markPost(ix, a, b, farg) {
+  return { m: MARK.nyckel, f: farg, t: markText(ix, a, b), a: ix.T.slice(Math.max(0, a - 24), a), b: ix.T.slice(b, b + 24), p: a, nar: Date.now() };
+}
+/* Var markeringen ligger nu: samma text, bäst överensstämmelse runt om, närmast den gamla platsen. */
+function markHitta(T, p) {
+  const q = String(p.t || "").replace(/\s+/g, "");
+  if (!q) return null;
+  let bast = null, poang = -1e9;
+  for (let i = T.indexOf(q); i > -1; i = T.indexOf(q, i + 1)) {
+    let s = 0;
+    const f = String(p.a || ""), e = String(p.b || "");
+    while (s < f.length && T[i - 1 - s] === f[f.length - 1 - s]) s++;
+    let x = 0; while (x < e.length && T[i + q.length + x] === e[x]) x++;
+    const v = s + x - Math.abs(i - (p.p || 0)) / 2000;
+    if (v > poang) { poang = v; bast = [i, i + q.length]; }
+  }
+  return bast;
+}
+function markMina() { return Object.keys(markstore.poster).filter(id => markstore.poster[id] && markstore.poster[id].m === MARK.nyckel); }
+/* Markeringarna på sidan, i textens ordning. De som inte hittas ligger sist. */
+function markLage(ix) {
+  return markMina().map(id => ({ id, p: markstore.poster[id], r: markHitta(ix.T, markstore.poster[id]) }))
+    .sort((x, y) => (x.r ? x.r[0] : 1e9) - (y.r ? y.r[0] : 1e9));
+}
+
+/* ---------- ritning ---------- */
+function markBort(rot) {
+  const foraldrar = new Set();
+  rot.querySelectorAll("mark.hl").forEach(m => { const f = m.parentNode; while (m.firstChild) f.insertBefore(m.firstChild, m); f.removeChild(m); foraldrar.add(f); });
+  foraldrar.forEach(f => f.normalize());
+}
+function markRita() {
+  const rot = MARK.rot;
+  if (!rot || !rot.isConnected) return;
+  markBort(rot);
+  rot.classList.toggle("hl-dolda", markstore.dolda);
+  const ix = markIndex(rot), L = markLage(ix), per = new Map();
+  L.forEach(({ id, p, r }) => {
+    if (!r) return;
+    for (let i = r[0]; i < r[1];) {
+      const n = ix.N[i]; let j = i; while (j < r[1] && ix.N[j] === n) j++;
+      let s = ix.O[i], e = ix.O[j - 1] + 1;
+      /* blanksteget före och efter fetstil tas med, så att färgen blir hel */
+      if (i > r[0] && markBlock(ix.N[i - 1]) === markBlock(n)) s = 0;
+      if (j < r[1] && markBlock(ix.N[j]) === markBlock(n)) e = n.length;
+      if (!per.has(n)) per.set(n, []);
+      per.get(n).push([s, e, id, p.f]);
+      i = j;
+    }
+  });
+  per.forEach((lista, n) => lista.sort((x, y) => y[0] - x[0]).forEach(([s, e, id, f]) => {
+    const r = document.createRange(), m = document.createElement("mark");
+    r.setStart(n, s); r.setEnd(n, e);
+    m.className = "hl"; m.dataset.hl = id; m.style.setProperty("--hl", markFargOk(f) ? f : MARK_STD[0]);
+    try { r.surroundContents(m); } catch (err) {}
+  }));
+  markPanel(L);
+}
+
+/* ---------- lägga till, byta färg, ta bort ---------- */
+function markNyttId() { return "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+/* Ny markering. Samma färg som möts slås ihop, en annan färg skriver över den gamla där de möts. */
+function markLagg(a, b, farg) {
+  const ix = markIndex(MARK.rot);
+  a = Math.max(0, a); b = Math.min(ix.T.length, b);
+  if (b <= a) return "";
+  const rester = [];
+  markLage(ix).forEach(({ id, p, r }) => {
+    if (!r || r[1] < a || r[0] > b) return;
+    if (p.f === farg) { a = Math.min(a, r[0]); b = Math.max(b, r[1]); delete markstore.poster[id]; return; }
+    if (r[1] === a || r[0] === b) return;
+    delete markstore.poster[id];
+    if (r[0] < a) rester.push([r[0], a, p.f]);
+    if (r[1] > b) rester.push([b, r[1], p.f]);
+  });
+  rester.forEach(([x, y, f]) => { markstore.poster[markNyttId()] = markPost(ix, x, y, f); });
+  const id = markNyttId();
+  markstore.poster[id] = markPost(ix, a, b, farg);
+  markSpara(); markRita();
+  return id;
+}
+function markAngra(fore, text) { renBrod(text, () => { markstore.poster = fore; markSpara(); markRita(); }); }
+function markTaBort(id) {
+  const fore = Object.assign({}, markstore.poster);
+  delete markstore.poster[id];
+  markSpara(); markRita(); markAngra(fore, "Markeringen är borttagen.");
+}
+function markNyFarg(f) {
+  f = String(f).toLowerCase();
+  if (!markFargOk(f) || markstore.farger.includes(f)) return f;
+  if (markstore.farger.length >= MARK_MAXFARG) markstore.farger.shift();
+  markstore.farger.push(f); markSpara();
+  return f;
+}
+
+/* ---------- färgraden vid markerad text ---------- */
+function markAktiv(nod) { return !!(MARK.rot && MARK.rot.isConnected && nod && MARK.rot.contains(nod)); }
+function markStang() { if (MARK.bar) { MARK.bar.remove(); MARK.bar = null; } MARK.val = null; MARK.id = ""; }
+function markBar(ruta, id) {
+  if (MARK.bar) MARK.bar.remove();
+  const nu = id && markstore.poster[id] ? markstore.poster[id].f : "";
+  const farger = markstore.farger.concat(nu && !markstore.farger.includes(nu) ? [nu] : []);
+  const d = document.createElement("div");
+  d.className = "mark-bar"; d.setAttribute("role", "toolbar"); d.setAttribute("aria-label", id ? "Ändra markeringen" : "Markera texten");
+  d.innerHTML = `${farger.map(f => `<button type="button" class="mark-farg${f === nu ? " nu" : ""}" data-mfarg="${esc(f)}" style="--hl:${esc(f)}" aria-label="${markFargnamn(f)}" title="${markFargnamn(f)}"></button>`).join("")}
+    <label class="mark-ny" title="Välj en egen färg">${RD_IKON.plus}<input type="color" value="#b79cff" aria-label="Välj en egen färg"></label>
+    ${id ? `<button type="button" class="mark-text" data-mbort>Ta bort</button>`
+      : MARK.val && MARK.val.n <= 200 && document.getElementById("forklara") ? `<button type="button" class="mark-text" data-mforklara>Förklara</button>` : ""}`;
+  document.body.appendChild(d);
+  MARK.bar = d; MARK.id = id || "";
+  /* På pekskärm ligger telefonens egen meny över texten, så raden hamnar under. */
+  const pek = matchMedia("(pointer: coarse)").matches, h = d.offsetHeight, w = d.offsetWidth, vw = document.documentElement.clientWidth;
+  const ner = ruta.bottom + (pek ? 14 : 9), upp = ruta.top - h - 9, tak = 64, golv = innerHeight - (pek ? 76 : 12) - h;
+  let y = pek ? ner : upp < tak ? ner : upp;
+  if (y > golv) y = upp >= tak ? upp - (pek ? 44 : 0) : golv;
+  d.style.top = Math.max(tak, y) + scrollY + "px";
+  d.style.left = Math.max(10, Math.min(vw - w - 10, ruta.left + ruta.width / 2 - w / 2)) + scrollX + "px";
+  /* Trycket får inte släppa textmarkeringen innan färgen är vald. */
+  d.addEventListener("mousedown", e => { if (e.target.type !== "color") e.preventDefault(); });
+  const valj = f => {
+    const v = MARK.val, gammal = MARK.id;
+    if (gammal) { if (markstore.poster[gammal]) { markstore.poster[gammal].f = f; markstore.poster[gammal].nar = Date.now(); markSpara(); markRita(); } }
+    else if (v) { markLagg(v.a, v.b, f); const s = getSelection(); if (s) s.removeAllRanges(); }
+    markStang();
+  };
+  d.addEventListener("click", e => {
+    const f = e.target.closest("[data-mfarg]");
+    if (f) return valj(f.dataset.mfarg);
+    if (e.target.closest("[data-mbort]")) { const i = MARK.id; markStang(); return markTaBort(i); }
+    if (e.target.closest("[data-mforklara]")) { const k = document.getElementById("forklara"); markStang(); if (k) k.click(); }
+  });
+  const inp = d.querySelector("input[type=color]");
+  inp.addEventListener("click", () => { MARK.valjer = true; });
+  inp.addEventListener("change", () => { MARK.valjer = false; valj(markNyFarg(inp.value)); });
+}
+function markKolla() {
+  if (MARK.valjer || !MARK.rot || !MARK.rot.isConnected) return;
+  const s = getSelection();
+  if (!s || s.isCollapsed || !s.rangeCount || !markAktiv(s.getRangeAt(0).commonAncestorContainer)) { if (MARK.bar && !MARK.id) markStang(); return; }
+  const r = s.getRangeAt(0), iv = markUrRange(markIndex(MARK.rot), r);
+  if (!iv) { markStang(); return; }
+  if (MARK.bar && MARK.val && MARK.val.a === iv[0] && MARK.val.b === iv[1]) return;
+  MARK.val = { a: iv[0], b: iv[1], n: s.toString().trim().length };
+  markBar(r.getBoundingClientRect(), "");
+}
+document.addEventListener("selectionchange", () => { clearTimeout(MARK.timer); if (!MARK.nere) MARK.timer = setTimeout(markKolla, 220); });
+document.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse") MARK.nere = true;
+  if (MARK.bar && !MARK.bar.contains(e.target)) { MARK.valjer = false; if (MARK.id || e.pointerType === "mouse") markStang(); }
+}, true);
+document.addEventListener("pointerup", () => { if (!MARK.nere) return; MARK.nere = false; clearTimeout(MARK.timer); MARK.timer = setTimeout(markKolla, 30); }, true);
+document.addEventListener("pointercancel", () => { MARK.nere = false; }, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && MARK.bar) markStang(); });
+window.addEventListener("hashchange", markStang);
+window.addEventListener("resize", () => { if (MARK.bar && !MARK.valjer) markStang(); });
+/* Tryck på en markering: byt färg eller ta bort. */
+document.addEventListener("click", e => {
+  const m = e.target.closest && e.target.closest("mark.hl");
+  if (!m || markstore.dolda || e.target.closest("a, button") || !markAktiv(m)) return;
+  const s = getSelection();
+  if (s && !s.isCollapsed) return;
+  MARK.val = null;
+  const rutor = m.getClientRects(); let ruta = rutor[0] || m.getBoundingClientRect();
+  for (const x of rutor) if (e.clientY >= x.top && e.clientY <= x.bottom) ruta = x;
+  markBar(ruta, m.dataset.hl);
+});
+
+/* ---------- listan under texten ---------- */
+function markPanel(L) {
+  const p = document.getElementById("markpanel");
+  if (!p) return;
+  const tips = document.getElementById("marktips");
+  if (tips) tips.hidden = Object.keys(markstore.poster).length > 0;
+  if (!L.length) { p.innerHTML = ""; return; }
+  p.innerHTML = renVikrad("mark", "Dina markeringar", String(L.length), `
+    <ul class="mark-lista">${L.map(({ id, p: x, r }) => `<li>
+      <button type="button" class="mark-hopp" ${r ? `data-mhopp="${esc(id)}"` : "disabled"}><i style="--hl:${esc(x.f)}" aria-hidden="true"></i>
+        <span>${esc(x.t.length > 180 ? x.t.slice(0, 177).replace(/\s+\S*$/, "") + " …" : x.t)}${r ? "" : `<small>Texten har ändrats, så markeringen finns bara kvar här.</small>`}</span></button>
+      <button type="button" class="mark-kryss" data-mlistbort="${esc(id)}" aria-label="Ta bort markeringen" title="Ta bort markeringen">×</button></li>`).join("")}</ul>
+    <div class="mark-farger"><b>Dina färger</b>
+      ${markstore.farger.map((f, i) => `<span class="mark-fargval"><input type="color" value="${esc(f)}" data-mandra="${i}" aria-label="Ändra färgen ${markFargnamn(f)}" title="Tryck för att ändra färgen">
+        ${markstore.farger.length > 1 ? `<button type="button" data-mfargbort="${i}" aria-label="Ta bort färgen ${markFargnamn(f)}">×</button>` : ""}</span>`).join("")}
+      ${markstore.farger.length < MARK_MAXFARG ? `<label class="mark-ny" title="Lägg till en färg">${RD_IKON.plus}<input type="color" value="#b79cff" data-mlaggfarg aria-label="Lägg till en färg"></label>` : ""}</div>
+    <div class="ren-lankrad"><button type="button" class="rd-lank" data-mdolj>${markstore.dolda ? "Visa markeringarna i texten" : "Dölj markeringarna i texten"}</button>
+      <button type="button" class="rd-lank" data-mallabort>Ta bort alla här</button></div>`);
+}
+document.addEventListener("click", e => {
+  const q = s => e.target.closest && e.target.closest(s);
+  let b;
+  if ((b = q("[data-mhopp]"))) {
+    if (markstore.dolda) { markstore.dolda = false; markSpara(); markRita(); }
+    const m = MARK.rot && [...MARK.rot.querySelectorAll("mark.hl")].filter(x => x.dataset.hl === b.dataset.mhopp);
+    if (!m || !m.length) return;
+    for (let d = m[0].closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    m[0].scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    m.forEach(x => { x.classList.add("hl-blink"); setTimeout(() => x.classList.remove("hl-blink"), 1600); });
+  } else if ((b = q("[data-mlistbort]"))) markTaBort(b.dataset.mlistbort);
+  else if (q("[data-mdolj]")) { markstore.dolda = !markstore.dolda; markSpara(); markRita(); }
+  else if ((b = q("[data-mfargbort]"))) { markstore.farger.splice(Number(b.dataset.mfargbort), 1); markSpara(); markRita(); }
+  else if (q("[data-mallabort]")) {
+    const fore = Object.assign({}, markstore.poster), L = markMina();
+    L.forEach(id => delete markstore.poster[id]);
+    markSpara(); markRita(); markAngra(fore, `${L.length} ${L.length === 1 ? "markering är borttagen" : "markeringar är borttagna"}.`);
+  }
+});
+document.addEventListener("change", e => {
+  const d = e.target.dataset || {};
+  if (d.mandra !== undefined) {
+    /* Ändrar man en färg följer de markeringar som har den med. */
+    const i = Number(d.mandra), fore = markstore.farger[i], ny = String(e.target.value).toLowerCase();
+    if (!markFargOk(ny) || ny === fore) return;
+    if (markstore.farger.includes(ny)) markstore.farger.splice(i, 1); else markstore.farger[i] = ny;
+    Object.keys(markstore.poster).forEach(id => { const x = markstore.poster[id]; if (x && x.f === fore) { x.f = ny; x.nar = Date.now(); } });
+    markSpara(); markRita();
+  } else if (d.mlaggfarg !== undefined) { markNyFarg(e.target.value); markRita(); }
+});
+
+/* Kopplar en sammanfattning. nyckel = lärandemålets id, eller egen:<kurs>:<avsnitt>. */
+function markStarta(nyckel, rot) {
+  markStang();
+  MARK.nyckel = nyckel; MARK.rot = rot;
+  if (!rot) return;
+  rot.insertAdjacentHTML("beforebegin", `<p class="mark-tips" id="marktips" hidden>${RD_IKON.penna}<span>Markera text så kan du stryka över den i dina egna färger.</span></p>`);
+  rot.insertAdjacentHTML("afterend", `<div class="mark-panel" id="markpanel"></div>`);
+  try { markRita(); } catch (e) { console.warn("markeringar", e); }
+}
+/* Följer med kontot, en post per markering. */
+PS_DOK.mark = {
+  las() { const m = {}; if (markstore.farger.join() !== MARK_STD.join()) m.farger = markstore.farger.slice();
+    Object.keys(markstore.poster).forEach(id => { m["h:" + id] = markstore.poster[id]; }); return m; },
+  skriv(m) {
+    const p = {};
+    Object.keys(m).forEach(n => { if (n.indexOf("h:") === 0 && m[n] && m[n].t) p[n.slice(2)] = m[n]; });
+    markstore.poster = p;
+    markstore.farger = Array.isArray(m.farger) && m.farger.some(markFargOk) ? m.farger.filter(markFargOk).slice(0, MARK_MAXFARG) : MARK_STD.slice();
+    markSpara();
+    if (MARK.rot && MARK.rot.isConnected && !MARK.bar) markRita();
+  }
+};
+
 /* ---------- uppdatera skalet efter varje vy ---------- */
 function dzSkal() {
   try { dzSidomeny(); } catch (e) { console.warn("sidomeny", e); }
@@ -46229,7 +46573,7 @@ function dzFramsteg(etikett, siffra, under, p) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12], bv2: [4, 5, 6, 7] };
-const FS_BYGG = "20261223-0700";
+const FS_BYGG = "20261223-0900";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
