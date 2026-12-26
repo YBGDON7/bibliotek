@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261226-1800">
+<meta name="bygg" content="20261226-2345">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -3285,6 +3285,83 @@ mark.hl.hl-blink{outline:2px solid var(--accent-ink); outline-offset:2px}
 .mark-fargval button{position:absolute; top:-7px; right:-8px; width:20px; height:20px; padding:0; border:1px solid var(--line-strong); border-radius:50%; background:var(--surface); font:inherit; font-size:13px; line-height:1; color:var(--ink-2); cursor:pointer}
 @media (pointer:coarse){ .mark-farg, .mark-ny{width:40px; height:40px} .mark-farg::before{width:25px; height:25px} }
 @media print{ .mark-panel, .mark-tips, .mark-bar{display:none} }
+.ap-rad{display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; font-size:13.5px; color:var(--ink-2)}
+.ap-rub{font-weight:650; color:var(--ink)}
+.ap-stapel{display:flex; flex:1 1 120px; max-width:260px; height:7px; border-radius:99px; overflow:hidden; background:rgba(120,110,125,.18)}
+.ap-stapel i{display:block; height:100%; background:var(--accent, #5b1336)}
+.ap-stapel i.p{opacity:.38}
+.ap-kurs{margin:0 0 26px}
+.ap-sida{display:flex; align-items:center; gap:8px 18px; flex-wrap:wrap; margin:18px 0 22px}
+.ap-sida .ap-rad{flex:1 1 380px}
+.ap-tips{font-size:14px; color:var(--ink-2); margin:14px 0 22px}
+.ap-malkort{margin:14px 0 0; padding:14px 0 0; border-top:1px solid var(--line, rgba(120,110,125,.25))}
+.ap-malkort .ap-stapel{flex:1 1 100%; max-width:none; order:3}
+.ap-malkort .ap-rub{flex:1 1 100%}
+.ap-malkort .ap-txt{order:4}
+.ap-malkort p{margin:4px 0 0; font-size:13px; color:var(--ink-3)}
+.ren-ovaanki .ap-rad{padding:2px 4px 6px}
+.ren-ovaanki .ap-rub{display:none}
+.ren-ovaanki .ap-stapel{flex:1 1 100%; max-width:none}
+.ap-steg{margin:10px 0 14px; padding-left:22px; display:grid; gap:12px; font-size:15px; line-height:1.5}
+.ap-steg a.btn{display:flex; width:fit-content; margin:8px 0 0; text-decoration:none}
+.ap-nyckel{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.ap-nyckel code{font:500 13.5px/1.5 var(--mono); overflow-wrap:anywhere}
+.ap-nyckel .btn{margin:0}
+.ap-mer summary{cursor:pointer; font-size:14.5px; margin:4px 0 12px}
+.mp h1{margin:0 0 18px}
+.mp section{margin:0 0 42px}
+.mp h2{font:400 26px/1.2 var(--serif); margin:0 0 14px; color:var(--ink)}
+.mp-val{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 26px}
+.mp-val button,.mp-kn button{font-family:inherit; font-weight:600; line-height:1; border:1px solid var(--line-strong, var(--line)); background:var(--surface); color:var(--ink); cursor:pointer; min-height:40px; border-radius:9px; font-size:14.5px; padding:0 17px}
+.mp-kn button{font-size:13.5px; padding:0 13px; border-radius:8px; min-height:36px}
+.mp-val button[aria-pressed=true],.mp-kn button.p{background:var(--accent); border-color:var(--accent); color:#fff}
+.mp-val button:hover,.mp-kn button:hover{border-color:var(--accent)}
+.mp-val .mo{display:flex; gap:8px; align-items:center}
+.mp-val .m{margin:0 2px 0 10px; color:var(--ink-2); font-size:14px}
+.mp-tre{display:grid; grid-template-columns:repeat(3,1fr); margin:0 0 40px}
+.mp-tre,.mp-lista{background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.mp-tre>div{padding:20px 24px}
+.mp-tre>div+div{border-left:1px solid var(--line)}
+.mp-tre b{display:block; font:400 34px/1.15 var(--serif); color:var(--ink)}
+.mp-tre small{font-size:.62em; color:var(--ink-2); white-space:nowrap}
+.mp-tre span{font-size:14px; color:var(--ink-2)}
+.mp-tre .rd-lank{padding:0; font-size:14px}
+.mp-rad{display:flex; align-items:center; gap:14px 18px; padding:15px 20px; flex-wrap:wrap}
+.mp-rad+.mp-rad,.mp-modul{border-top:1px solid var(--line)}
+.mp-rad .t{flex:1 1 290px; min-width:0}
+.mp-rad .t b{display:block; font-size:15.5px; font-weight:640; line-height:1.4; color:var(--ink)}
+.mp-rad .t b[hidden]{display:none}
+.mp-rad .t b b{display:inline; color:var(--accent-ink)}
+.mp-rad .t span{font-size:13.5px; color:var(--ink-2)}
+.mp-rad .t b span{font-size:inherit; color:inherit}
+.mp-kn{display:flex; gap:7px; flex-wrap:wrap}
+.mp-kort .bak{flex:1 1 100%; margin:0; padding:12px 14px; border-radius:9px; background:var(--accent-soft, rgba(150,40,90,.1)); font-size:14.5px; line-height:1.5; color:var(--ink)}
+.mp-not{font-size:13.5px; line-height:1.5; color:var(--ink-3); margin:12px 2px 0}
+section>.mp-not:first-of-type{margin:0 2px 12px}
+section>.mp-lista~.mp-not{margin:12px 2px 0}
+.mp-tom{margin:0; padding:18px 20px; font-size:14.5px; color:var(--ink-2)}
+.mp-fler{margin:12px 0 0}
+.mp-fler summary{cursor:pointer; font-size:14.5px; font-weight:600; color:var(--accent-ink, var(--accent)); padding:6px 2px 12px}
+.mp-mod{display:grid; grid-template-columns:minmax(180px,1.3fr) repeat(3,1fr) 18px; gap:0 24px; align-items:center; padding:15px 20px; list-style:none; cursor:pointer}
+.mp-mod::-webkit-details-marker{display:none}
+.mp-mod.hu{padding:11px 20px; font-size:13px; color:var(--ink-3); background:rgba(120,110,125,.06); cursor:default}
+.mp-mod .n b{display:block; font-size:15.5px; font-weight:640; color:var(--ink)}
+.mp-mod .n em{font-style:normal; font-size:13px; font-weight:600; color:var(--err)}
+.mp-s{font-size:13px; color:var(--ink-2)}
+.mp-s i{display:block; height:7px; border-radius:9px; background:rgba(120,110,125,.18); overflow:hidden; margin:0 0 6px}
+.mp-s u{display:block; height:100%; background:var(--accent); border-radius:9px}
+.mp-s i.l u{background:var(--err)}
+.mp-pil svg{width:16px; height:16px; color:var(--ink-3); transition:transform .15s}
+.mp-modul[open] .mp-pil svg{transform:rotate(90deg)}
+.mp-inne{padding:0 20px 18px}
+.mp-inne .mp-not{margin:0 2px 10px}
+.mp-har{scroll-margin-top:90px; background:linear-gradient(transparent 58%, var(--accent-soft, rgba(150,40,90,.2)) 0); width:fit-content}
+@media(max-width:700px){
+  .mp-val .mo{flex:1 1 100%} .mp-val .m{margin-left:0}
+  .mp-tre>div{padding:15px 14px} .mp-tre b{font-size:25px} .mp-tre span,.mp-tre .rd-lank{font-size:12.5px}
+  .mp-mod.hu,.mp-pil{display:none} .mp-mod{grid-template-columns:repeat(3,1fr); gap:10px 14px; padding:16px; align-items:start} .mp-mod .n{grid-column:1/-1}
+  .mp-modul:first-of-type{border-top:0} .mp-s{font-size:12.5px} .mp-rad{padding:15px 16px} .mp-kn button{min-height:40px} .mp-inne{padding:0 14px 16px}
+}
 </style>
 <aside id="sidomeny" aria-label="Sidomeny"></aside>
 <main id="view"></main>
@@ -11349,7 +11426,7 @@ function merOppna() {
     ${rad("/felbank", I.felbank, "Felbanken", "Öva på frågor du har missat")}
     ${rad("/kalender", I.kalender, "Kalender", "Tentadatum och nedräkning")}
     ${rad("/studiemal", RD_IKON.flagga, "Studiemål", "Slutdatum för en modul, med takt och prognos")}
-    ${rad("/laget", I.lage, "Läget och studieplan", "Svaga lärandemål och vad du ska göra härnäst")}
+    ${rad("/laget", I.lage, "Min progress", "Mål, SBA och Anki, och vad du bör träna på")}
     ${rad("/tentaanalys", I.analys, "Tentaanalys", "Gamla tentor sorterade per tema")}
     ${rad("/historik", I.tenta, "Historik", "Alla tentor och dueller")}
     ${rad("", I.fraga, "Fråga om avsnittet", "Ställ en fråga om det du läser just nu", 'id="merfraga"')}
@@ -12064,11 +12141,13 @@ function lagesData() {
         rader = t ? ratta(fo, t).rader.filter(x => x.malId && x.bedombar && x.harSvar && x.bedomd && !x.text).map(x => [x.malId, x.ratt ? 1 : 0]) : [];
         _lagesRatta.set(fo.id, rader);
       }
-      rader.forEach(([id, r]) => lagg(id, r, 1));
+      rader.forEach(([id, r]) => { const q = (store.quiz || {})[id]; if (!(q && q.t && q.t > (fo.slutad || 0))) lagg(id, r, 1); });
     });
   } catch (e) {}
   const fel = {};
   try { felLista().forEach(x => { if (x.info.mal) fel[x.info.mal] = (fel[x.info.mal] || 0) + 1; }); } catch (e) {}
+  const kvar = new Set();
+  try { if (AP.data) KURSER.filter(kursHarMaterial).forEach(k => mpProblemkort(k).forEach(c => { if (c.g) kvar.add(c.g.id); })); } catch (e) {}
   return malLista().filter(x => x.mal.sammanfattning).map(ref => {
     const d = per[ref.id] || { r: 0, b: 0 };
     const klar = !!store.klara[ref.id], nfel = fel[ref.id] || 0;
@@ -12079,6 +12158,8 @@ function lagesData() {
       : d.b < 3 ? "pagar"
       : andel < 0.6 ? "svag"
       : andel < 0.8 ? "pagar" : "stark";
+    const ak = status !== "stark" && status !== "svag" && kvar.has(ref.id) ? apSvag(ref) : null;
+    if (ak) return { ref, klar, r: d.r, b: d.b, andel: 1 - ak[5] / ak[4], fel: nfel, status: "svag", anki: ak };
     return { ref, klar, r: d.r, b: d.b, andel, fel: nfel, status };
   });
 }
@@ -12092,7 +12173,9 @@ function planLista(L) {
     .map(o => o.x);
 }
 function planSkal(x) {
+  if (x.anki) return `Ofta fel i Anki: ${x.anki[5]} av ${x.anki[4]} svar de senaste 30 dagarna`;
   if (x.status === "svag") return `${Math.round(x.andel * 100)} % rätt på ${x.b} ${x.b === 1 ? "fråga" : "frågor"}${x.fel ? ` · ${x.fel} i felbanken` : ""}`;
+  if (x.status === "stark") return `${Math.round(x.andel * 100)} % rätt på ${x.b} frågor`;
   if (x.status === "pagar") return x.b < 3 ? `${x.r} av ${x.b} rätt – för få frågor för att säga säkert` : `${Math.round(x.andel * 100)} % rätt på ${x.b} frågor`;
   if (x.status === "last") return "Läst men inte testat – gör quizet";
   return "Inte påbörjat";
@@ -12108,50 +12191,169 @@ function planDagar() {
   if (!t) return null;
   return { tenta: t, dagar: Math.max(1, Math.ceil((tentaTidpunkt(t) - Date.now()) / 86400000)) };
 }
+/* ---------- Min progress ----------
+   Ett ställe för allt: mål, SBA och Anki per modul, vad man bör träna på och korten
+   man ofta missar. Ersätter sidan Läget och studieplan (/laget). */
+const MP_MOM = "bib-progress-moment-v1";
+let _mpHopp = null, _mpKort = {};
+/* Kortet är ett problem när minst två svar och minst 40 procent har varit fel på 30 dagar.
+   Tre rätt i rad tar bort det. Samma regel som i Anki-tillägget. */
+function mpArProblem(svar) {
+  const fel = svar.filter(x => !x).length;
+  let rad = 0; for (let i = svar.length - 1; i >= 0 && svar[i]; i--) rad++;
+  return fel >= 2 && fel / svar.length >= 0.4 && rad < 3 ? [fel, svar.length] : null;
+}
+/* Alla kursens kort, uppslagbara både på Ankis id och på id:t i Dagens pass. */
+function mpKortIndex(k) {
+  if (_mpKort[k.id]) return _mpKort[k.id];
+  const anki = {}, pass = {};
+  k.moduler.forEach(m => {
+    let a = null; try { a = ankiModul(m.nr, k); } catch (e) {}
+    if (a && a.k === k) a.subs.forEach(({ s, mal }) => mal.forEach(({ g, kort }) => kort.forEach(c => {
+      const post = { nyckel: "ak:" + g.id + ":" + ankiGuid0(c[4] || c[0]), m, s, g, fram: c[0], bak: c[1] || "" };
+      anki[ankiGuid((arCloze(c[0]) ? "lmc:" : "lm:") + g.id + ":" + (c[4] || c[0]))] = post;
+      pass[post.nyckel] = post;
+    })));
+    let p = null; try { p = passKortPost(k, m); } catch (e) {}
+    if (p && p.cards && !p.anki) p.cards.forEach(c => {
+      if (!c.id) return;
+      const ref = c.del ? malIModul(m).find(g => mvid(g.id) === mvid(c.del)) : null;
+      pass[c.id] = { nyckel: c.id, m, s: ref ? subs(m).find(s => s.mal.includes(ref)) : null, g: ref || null, fram: c.front, bak: c.back || "" };
+    });
+  });
+  return _mpKort[k.id] = { anki, pass };
+}
+function mpProblemkort(k) {
+  const ix = mpKortIndex(k), ut = new Map();
+  const lagg = (post, x) => { const f = ut.get(post.nyckel); if (!f || x[0] > f.fel) ut.set(post.nyckel, Object.assign({}, post, { fel: x[0], svar: x[1] })); };
+  ((AP.data && AP.data.kort) || []).forEach(x => { if (Array.isArray(x) && ix.anki[x[0]]) lagg(ix.anki[x[0]], [Number(x[1]) || 0, Number(x[2]) || 0]); });
+  const gr = Date.now() - 30 * 86400000;
+  Object.keys(estore.rep || {}).forEach(id => {
+    const post = ix.pass[id], r = estore.rep[id];
+    if (!post || !r || !Array.isArray(r.logg)) return;
+    const x = mpArProblem(r.logg.filter(l => l && l.t >= gr).map(l => l.b > 0));
+    if (x) lagg(post, x);
+  });
+  return [...ut.values()].sort((a, b) => b.fel - a.fel || a.svar - b.svar);
+}
+function mpMoment(k) {
+  const mm = typeof KURS_MOMENT !== "undefined" ? KURS_MOMENT[k.id] : null;
+  if (!mm) return null;
+  let v = 0; try { v = JSON.parse(localStorage.getItem(MP_MOM) || "{}")[k.id]; } catch (e) {}
+  const ref = dzSenasteRef();
+  return mm.find(x => x.nr === v) || (ref && ref.kurs === k && mm.find(x => ref.modul.nr >= x.fran && ref.modul.nr <= x.till)) || mm[0];
+}
+function mpStapel(del, text, rod) {
+  return `<span class="mp-s"><i${rod ? ` class="l"` : ""}><u style="width:${Math.round(del * 100)}%"></u></i>${text}</span>`;
+}
+const mpRatt = L => L.reduce((a, x) => x.anki ? a : [a[0] + x.r, a[1] + x.b], [0, 0]);
+function mpMalrad(x, fler) {
+  const g = x.ref.mal, m = x.ref.modul;
+  const kort = !fler && ankiHarKurs(x.ref.kurs);
+  return `<div class="mp-rad"><div class="t"><b>${esc(mvid(g.id))} ${esc(g.titel)}</b><span>${esc(planSkal(x))}</span></div>
+    <div class="mp-kn"><button class="p" data-mpga="${malLank(x.ref)}">Läs</button>
+      ${g.quiz && g.quiz.length ? `<button data-mpga="${malLank(x.ref)}" data-mpvad="quiz">Quiz</button>` : ""}
+      ${kort ? `<button data-mpga="/anki/${m.nr}" data-mpvad="kort" data-mpid="${malLank(x.ref)}">Se korten</button>` : ""}</div></div>`;
+}
 function viewPlan() {
-  const pk = studieKurs();
-  const L = lagesData().filter(x => x.ref.kurs === pk);
-  const antal = s => L.filter(x => x.status === s).length;
-  const lista = planLista(L);
-  const pd = planDagar();
+  const k = studieKurs(), mom = mpMoment(k);
+  const inom = m => !mom || (m.nr >= mom.fran && m.nr <= mom.till);
+  const L = lagesData().filter(x => x.ref.kurs === k && inom(x.ref.modul));
+  const moduler = k.moduler.filter(m => inom(m) && malIModul(m).length);
+  const alla = moduler.flatMap(malIModul), klara = alla.filter(g => store.klara[g.id]).length;
+  const [r, b] = mpRatt(L), ak = apSumma(alla, k);
+  const lista = planLista(L), pd = planDagar();
   const takt = pd ? Math.ceil(lista.length / pd.dagar) : 0;
-  const idagN = pd ? Math.min(12, Math.max(lista.length ? 1 : 0, takt)) : Math.min(5, lista.length);
-  const idag = lista.slice(0, idagN);
-  const moduler = pk.moduler.map(m => ({ m, mal: L.filter(x => x.ref.modul === m) })).filter(g => g.mal.length);
-  const stapel = mal => ["stark", "pagar", "svag", "last", "ny"].map(s => {
-    const n = mal.filter(x => x.status === s).length;
-    return n ? `<i class="${s}" style="flex:${n}" title="${LAGE_NAMN[s]}: ${n}"></i>` : "";
-  }).join("");
-  view.innerHTML = `
-    ${crumbs([{ t: "Översikt", href: "/" }, { t: pk.titel, href: "/kurs/" + pk.id }, { t: "Läget" }])}
-    <p class="eyebrow">Läget · ${esc(pk.titel)}</p>
-    <h1>Så ligger du till</h1>
-    <p class="lede">Varje lärandemål bedöms på dina svar i quiz, Tentaanalysen och tentasimulatorn.
-      Under 60 % rätt räknas som svagt, över 80 % som starkt.</p>
-    <div class="rule"></div>
-    <div class="lagessum">
-      ${["stark", "pagar", "svag", "last", "ny"].map(s => `<div class="lagesruta"><span class="lagesprick ${s}"></span><b>${antal(s)}</b><span>${LAGE_NAMN[s]}</span></div>`).join("")}
+  const forst = lista.slice(0, 5), svaga = m => L.filter(x => x.ref.modul === m && x.status === "svag").length;
+  const mest = moduler.filter(m => svaga(m)).sort((a, c) => svaga(c) - svaga(a))[0] || null;
+  const problem = mpProblemkort(k).filter(c => inom(c.m));
+  const fragor = felLista().filter(x => felIKurs(x, k) && (!mom || (x.info.modul >= mom.fran && x.info.modul <= mom.till))).length;
+  const kurser = KURSER.filter(kursHarMaterial).sort((a, c) => ankiForkort(a).localeCompare(ankiForkort(c), "sv"));
+  view.innerHTML = `<div class="mp">
+    <h1>Min progress</h1>
+    <div class="mp-val" role="group" aria-label="Välj kurs">
+      ${kurser.map(x => `<button data-mpkurs="${esc(x.id)}" aria-pressed="${x === k}">${esc(ankiForkort(x))}</button>`).join("")}
+      ${mom ? `<span class="mo"><span class="m">Moment</span>${KURS_MOMENT[k.id].map(x => `<button data-mpmom="${x.nr}" aria-pressed="${x === mom}" aria-label="${esc(x.namn)}">${x.nr}</button>`).join("")}</span>` : ""}
     </div>
-
-    <h2 style="margin-top:34px">Studieplan</h2>
-    ${!lista.length ? `<div class="note" style="background:var(--teal-soft)"><b>Alla lärandemål är starka.</b> Håll dem vid liv med Dagens pass.</div>` : `
-    <p style="color:var(--ink-2); max-width:66ch">${pd
-      ? `<b>${esc(pd.tenta.namn)}</b> är om <b>${pd.dagar} ${pd.dagar === 1 ? "dag" : "dagar"}</b>. Du har ${antal("svag")} svaga och ${antal("ny") + antal("last")} otestade mål kvar,
-         vilket blir ungefär <b>${takt} mål per dag</b>.${takt > 12 ? " Det är mer än man hinner i lugn takt, så börja med de svaga målen." : ""}`
-      : `Lägg in tentadatumet i <button class="lankmal" data-go="/kalender">kalendern</button>, så fördelas målen på dagarna som är kvar. Tills dess är det här de mål du bör börja med.`}</p>
-    <h3 class="planrubrik">${pd ? "Idag" : "Börja här"}</h3>
-    <div class="planlista">${idag.map(planRad).join("")}</div>
-    ${lista.length > idag.length ? `<details class="planmer"><summary>Resten i tur och ordning (${lista.length - idag.length} mål)</summary>
-      <div class="planlista">${lista.slice(idag.length, idag.length + 60).map(planRad).join("")}</div></details>` : ""}`}
-
-    <h2 style="margin-top:34px">Per modul</h2>
-    ${moduler.map(g => { const svaga = g.mal.filter(x => x.status === "svag"); return `
-      <details class="lagesmodul panel">
-        <summary><span class="lagesmt"><b>${esc(modulNamn(g.m))}</b>
-          <span>${g.mal.filter(x => x.status === "stark").length} av ${g.mal.length} starka${svaga.length ? ` · ${svaga.length} svaga` : ""}</span></span>
-          <span class="lagesstapel">${stapel(g.mal)}</span></summary>
-        <div class="planlista" style="margin-top:12px">${g.mal.map(planRad).join("")}</div>
-      </details>`; }).join("")}`;
+    <div class="mp-tre">
+      <div><b>${klara}<small> av ${alla.length}</small></b><span>mål klara</span></div>
+      <div><b>${b >= 3 ? Math.round(r / b * 100) + " %" : "–"}</b><span>${b >= 3 ? "rätt på SBA" : "för få SBA-svar"}</span></div>
+      <div>${ak ? `<b>${ak[2]}<small> av ${ak[0]}</small></b><span>Anki-kort sitter</span>`
+        : `<b>–</b><button class="rd-lank" data-go="/installningar">${AP.nyckel ? "Se Anki-kopplingen" : "Koppla Anki"}</button>`}</div>
+    </div>
+    <section><h2>Träna på det här härnäst</h2>
+      ${pd ? `<p class="mp-not">${esc(pd.tenta.namn)} är om ${pd.dagar} ${pd.dagar === 1 ? "dag" : "dagar"}. Du har ${lista.length} mål kvar, ungefär ${takt} per dag.</p>` : ""}
+      ${forst.length ? `<div class="mp-lista">${forst.map(x => mpMalrad(x)).join("")}</div>
+        ${lista.length > 5 ? `<details class="mp-fler"><summary>Visa fler mål (${lista.length - 5})</summary><div class="mp-lista">${lista.slice(5, 65).map(x => mpMalrad(x, true)).join("")}</div></details>` : ""}`
+        : `<div class="mp-lista"><p class="mp-tom"><b>Alla mål är starka.</b> Håll dem vid liv med Dagens pass.</p></div>`}</section>
+    <section><h2>Dina moduler</h2><div class="mp-lista">
+      <div class="mp-mod hu" aria-hidden="true"><span>Modul</span><span>Mål</span><span>SBA</span><span>Anki</span><span></span></div>
+      ${moduler.map(m => {
+        const mal = malIModul(m), kl = klaraIModul(m), LL = L.filter(x => x.ref.modul === m), [mr, mb] = mpRatt(LL), a = apSumma(mal, k), n = svaga(m);
+        return `<details class="mp-modul"><summary class="mp-mod"><span class="n"><b>${m.nr} ${esc(m.titel)}</b>${m === mest ? `<em>Träna mest här</em>` : ""}</span>
+          ${mpStapel(kl / mal.length, `${kl} av ${mal.length} klara`)}
+          ${mpStapel(mb >= 3 ? mr / mb : 0, mb >= 3 ? `${Math.round(mr / mb * 100)} % rätt` : "För få svar", mb >= 3 && mr / mb < 0.6)}
+          ${mpStapel(a ? a[2] / a[0] : 0, a ? `${a[2]} av ${a[0]} sitter` : "Inga siffror")}
+          <span class="mp-pil">${RD_IKON.hoger}</span></summary>
+          <div class="mp-inne">${n ? `<p class="mp-not">${n} ${n === 1 ? "svagt mål" : "svaga mål"}</p>` : ""}<div class="planlista">${LL.map(planRad).join("")}</div></div></details>`;
+      }).join("")}</div></section>
+    <section><h2>Kort du har problem med</h2>
+      ${problem.length ? `<div class="mp-lista">${problem.slice(0, 5).map(mpKortrad).join("")}</div>
+        ${problem.length > 5 ? `<details class="mp-fler"><summary>Visa fler kort (${problem.length - 5})</summary><div class="mp-lista">${problem.slice(5, 60).map(mpKortrad).join("")}</div></details>` : ""}
+        <p class="mp-not">Kort du ofta har svarat fel på de senaste 30 dagarna${AP.data ? `, från Anki (${esc(apNar())}) och Dagens pass` : ", från Dagens pass"}. Ett kort försvinner när du har svarat rätt tre gånger i rad.</p>`
+        : `<div class="mp-lista"><p class="mp-tom">Inga problemkort just nu. Här visas kort du ofta svarar fel på i ${AP.nyckel ? "Anki och " : ""}Dagens pass.</p></div>`}</section>
+    <section><h2>Frågor du har missat</h2>
+      <div class="mp-lista">${fragor ? `<div class="mp-rad"><div class="t"><b>${fragor} ${fragor === 1 ? "fråga" : "frågor"} i felbanken</b><span>En fråga försvinner när du har klarat den två gånger i rad.</span></div>
+        <div class="mp-kn"><button class="p" data-go="/felbank">Öva på dem</button></div></div>` : `<p class="mp-tom">Inga missade frågor. Det du svarar fel på i quiz och tentor hamnar här.</p>`}</div></section></div>`;
+}
+function mpKortrad(c) {
+  const lank = c.g && c.s ? malLank({ kurs: studieKurs(), modul: c.m, sub: c.s, mal: c.g }) : `/kurs/${studieKurs().id}/modul/${c.m.nr}`;
+  const fram = v => arCloze(c.fram) ? clozeHtml(c.fram, v) : ankiKortHtml(c.fram);
+  return `<div class="mp-rad mp-kort"><div class="t"><b class="f">${fram(false)}</b>${arCloze(c.fram) ? `<b class="v" hidden>${fram(true)}</b>` : ""}
+      <span>Fel ${c.fel} av ${c.svar} gånger · ${c.g ? esc(mvid(c.g.id)) : "modul " + c.m.nr}</span></div>
+    <div class="mp-kn"><button data-mpsvar aria-expanded="false">Visa svaret</button><button data-mpga="${lank}" data-mpvad="text" data-mptext="${esc(clozeRen(c.fram) + " " + c.bak)}">Läs i lärandemålet</button></div>
+    ${c.bak ? `<p class="bak" hidden>${ankiKortHtml(c.bak)}</p>` : ""}</div>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-mpkurs],[data-mpmom],[data-mpsvar],[data-mpga]");
+  if (!t) return;
+  if (t.dataset.mpkurs) { sattAktivKurs(t.dataset.mpkurs); render(); return; }
+  if (t.dataset.mpmom) {
+    let v = {}; try { v = JSON.parse(localStorage.getItem(MP_MOM) || "{}") || {}; } catch (x) {}
+    v[studieKurs().id] = +t.dataset.mpmom; try { localStorage.setItem(MP_MOM, JSON.stringify(v)); } catch (x) {}
+    render(); return;
+  }
+  if ("mpsvar" in t.dataset) {
+    const r = t.closest(".mp-kort"), visa = t.getAttribute("aria-expanded") !== "true";
+    t.setAttribute("aria-expanded", visa); t.textContent = visa ? "Dölj svaret" : "Visa svaret";
+    r.querySelectorAll(".bak,.v").forEach(n => { n.hidden = !visa; });
+    const f = r.querySelector(".v") && r.querySelector(".f"); if (f) f.hidden = visa;
+    return;
+  }
+  _mpHopp = { vad: t.dataset.mpvad || "", id: t.dataset.mpid || "", text: t.dataset.mptext || "", tid: Date.now() };
+  location.hash = "#" + t.dataset.mpga;
+  if (_mpHopp.vad) setTimeout(mpHoppa, 250);
+});
+/* Efter sidbytet: rulla till quizet, målets kort eller det stycke som liknar kortet mest. */
+function mpHoppa() {
+  const h = _mpHopp; _mpHopp = null;
+  if (!h || Date.now() - h.tid > 4000) return;
+  let mal = null;
+  if (h.vad === "quiz") mal = document.getElementById("quiz");
+  if (h.vad === "kort") mal = [...document.querySelectorAll(".ak-mallank")].find(x => x.dataset.go === h.id);
+  if (h.vad === "text") {
+    const stam = t => new Set(t.toLowerCase().split(/[^a-zåäöα-ω0-9]+/).filter(o => o.length > 4).map(o => o.slice(0, 7)));
+    const sok = stam(h.text), prosa = document.getElementById("malprosa");
+    let bast = 1;
+    if (prosa) prosa.querySelectorAll("h3").forEach(r => {
+      let t = r.textContent; for (let n = r.nextElementSibling; n && n.tagName !== "H3"; n = n.nextElementSibling) t += " " + n.textContent;
+      const ord = stam(t); let p = 0; sok.forEach(o => { if (ord.has(o)) p++; });
+      if (p > bast) { bast = p; mal = r; }
+    });
+    if (mal) mal.classList.add("mp-har");
+  }
+  if (mal) mal.style.scrollMarginTop = "90px";
+  if (mal) mal.scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
 /* ---------- Dagens pass ---------- */
@@ -12258,7 +12460,7 @@ function viewPass() {
     ${steg(3, !s.las.length, "Lärandemål att läsa",
       s.plan ? "Dagens lärandemål enligt dina studiemål:" : s.las.length ? "De mål som ligger sämst till enligt dina svar:" : "Inga svaga eller olästa mål just nu.",
       `${s.las.length ? `<div class="planlista" style="margin:10px 0">${s.las.map(planRad).join("")}</div>` : ""}
-       ${s.plan ? `<button class="btn" data-go="/studiemal">Visa studiemålen</button>` : `<button class="btn" data-go="/laget">Visa läget och studieplanen</button>`}`)}
+       ${s.plan ? `<button class="btn" data-go="/studiemal">Visa studiemålen</button>` : `<button class="btn" data-go="/laget">Visa Min progress</button>`}`)}
     </div>
     <details class="passinst panel">
       <summary><b>Inställningar för korten</b></summary>
@@ -12604,7 +12806,7 @@ async function psCykel(tvinga) {
   PS.arbetar = true; PS.senastUpp = Date.now();
   try {
     const paket = [];
-    Object.keys(PS_DOK).forEach(dok => { psSlaIhop(dok); paket.push([dok, psPaket(dok)]); });
+    Object.keys(PS_DOK).forEach(dok => { psSlaIhop(dok); if (dok === "anki" && !AP.nyckel && !psynk.upp.anki) return; paket.push([dok, psPaket(dok)]); });
     psRepDelar().forEach(i => { psRepSlaIhop(i); const p = psRepPaket(i); if (p !== "{}" || psynk.upp["rep" + i]) paket.push(["rep" + i, p]); });
     for (const [dok, data] of paket) {
       const h = psHash(data);
@@ -13230,6 +13432,8 @@ function viewInstallningar() {
       </div>
     </section>
 
+    ${apInstHtml()}
+
     <section class="instsek">
       <h2>Notiser <span class="instmark ${nl === "pa" ? "pa" : nl === "nekad" || nl === "saknas" ? "varn" : ""}">${{ pa: "På", av: "Av", nekad: "Blockerade", saknas: "Stöds inte" }[nl]}</span></h2>
       <p>Du får en notis vid ny duell eller livematch i gruppen och ny vänförfrågan.
@@ -13265,6 +13469,7 @@ function viewInstallningar() {
   const b = id => document.getElementById(id);
   if (b("psNu")) b("psNu").addEventListener("click", async () => { b("psNu").disabled = true; b("psNu").textContent = "Synkar…"; await psCykel(true); render(); });
   if (b("psIgen")) b("psIgen").addEventListener("click", () => { psStarta(); render(); setTimeout(() => { if (parse().name === "installningar") render(); }, 2500); });
+  apInstKoppla();
   if (b("notisPa")) b("notisPa").addEventListener("click", async () => { await notisSla(true); render(); });
   if (b("notisAv")) b("notisAv").addEventListener("click", async () => { await notisSla(false); render(); });
   if (b("instNu")) b("instNu").addEventListener("click", installVisa);
@@ -13713,7 +13918,7 @@ function renderQuiz(g, host) {
     svarade++; if (valdRatt) ratt++;
     try { const fh = felHash(f.q); if (felQuizIndex()[fh]) felRegistrera("q:" + fh, forstaForsok); } catch (e) {}
     if (svarade === frågor.length) {
-      if (g.id) { store.quiz[g.id] = { ratt, tot: frågor.length }; save(); }
+      if (g.id) { store.quiz[g.id] = { ratt, tot: frågor.length, t: Date.now() }; save(); }
       host.querySelector("#qscore").innerHTML =
         `<div class="score"><span>Resultat: ${ratt} av ${frågor.length} rätt.</span>
          <button class="btn" id="omstart">Nya frågor ur banken</button></div>`;
@@ -41906,7 +42111,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261226-1800";
+const BYGGID = "20261226-2345";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -43542,7 +43747,7 @@ function kursDb(db) {
 function kursVerktyg(k) {
   const I = APPIKON, full = kursHarMaterial(k), bv5 = k.id === HUVUDKURS;
   return (full ? [["/pass", I.kort, "Plugga", "Dagens pass"], ["/felbank", I.resultat, "Felbank", "Frågor du missat"],
-    ["/laget", I.mal, "Läget och plan", "Svaga mål, studieplan"]] : [])
+    ["/laget", I.mal, "Min progress", "Vad du bör träna på"]] : [])
     .concat([["/tenta", I.tenta, "Tentasimulator", "Skriv en tenta på tid"]])
     .concat(bv5 ? [["/tentaanalys", I.analys, "Tentaanalys", "Gamla tentor per tema"]] : [])
     .concat([["/duell", I.duell, "Duell", full ? "Tävla med kursen" : "Livematch på kursens tentor"]])
@@ -44640,6 +44845,7 @@ function viewAnki(nr) {
     <p class="eyebrow">Anki · ${esc(k.titel)}</p>
     <h1>Anki</h1>
     <p class="lede">Färdiga kortlekar till varje modul. Bläddra här eller ladda ner till Anki.</p>
+    ${apAnkisida(k)}
     ${(() => { const n = k.moduler.reduce((s2, x) => { const a2 = ankiModul(x.nr, k); return s2 + (a2 ? a2.antal : 0); }, 0);
       return n ? `<div class="ak-hela"><div><b>Hela kortleken</b><span>${n.toLocaleString("sv-SE")} kort, en lek per modul</span></div>
         <button class="btn primary" data-ak-apkg="alla" data-ak-kurs="${kid}">Hela kortleken till Anki</button></div>` : ""; })()}
@@ -45046,6 +45252,7 @@ function rdRing(p, storlek, klass) {
 const RD_TONER = ["plommon", "plommon", "plommon"];   /* en färg: andra färger betyder rätt, fel eller viktigt */
 
 /* ---------- sidomenyn ---------- */
+const MP_IKON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';
 function dzSidomeny() {
   const el = document.getElementById("sidomeny");
   if (!el) return;
@@ -45055,7 +45262,7 @@ function dzSidomeny() {
   const fel = dzFelAntal(), olasta = dzOlasta();
   const knapp = (go, ikon, text, extra, aktiv) =>
     `<button data-go="${go}" class="${aktiv ? "nu" : ""}">${ikon}<span class="dz-text">${esc(text)}</span>${extra || ""}</button>`;
-  const kursAktiv = nu("/kurs") || nu("/pass") || nu("/laget") || nu("/anki") || nu("/tentaanalys");
+  const kursAktiv = nu("/kurs") || nu("/pass") || nu("/anki") || nu("/tentaanalys");
   const aktiva = dzAktivaModuler();
   const modNu = m => nu(`/kurs/${m.k.id}/modul/${m.m.nr}`);
   el.innerHTML = `
@@ -45066,6 +45273,7 @@ function dzSidomeny() {
     <nav class="dz-nav" aria-label="Sidomeny">
       ${knapp("/", DZ_IKON.oversikt, "Översikt", "", nu("/"))}
       ${k ? knapp(kursKlar(k.id) ? "/" : "/kurs/" + k.id, RD_IKON.bok, "Mina kurser", "", kursAktiv) : ""}
+      ${k ? knapp("/laget", MP_IKON, "Min progress", "", nu("/laget")) : ""}
       ${knapp("/tenta", DZ_IKON.tenta, "Tentasimulator", "", nu("/tenta"))}
       ${knapp("/felbank", RD_IKON.felbank, "Felbank", fel ? `<span class="dz-badge">${fel}</span>` : "", nu("/felbank"))}
       ${knapp("/kalender", DZ_IKON.kalender, "Kalender", "", nu("/kalender") || nu("/studiemal"))}
@@ -45208,8 +45416,8 @@ function viewKurs(k) {
           : `<span class="rd-modfot"><span>${ns ? `${ns} submoduler · inga lärandemål ännu` : "Inga submoduler inlagda ännu"}</span></span>`}
       </button>`;
   };
-  const namn = { "/pass": "Dagens pass", "/laget": "Studieplan" };
-  const ikon = { "/pass": RD_IKON.spela, "/tenta": DZ_IKON.tenta, "/felbank": RD_IKON.felbank, "/laget": RD_IKON.kal };
+  const namn = { "/pass": "Dagens pass", "/laget": "Min progress" };
+  const ikon = { "/pass": RD_IKON.spela, "/tenta": DZ_IKON.tenta, "/felbank": RD_IKON.felbank, "/laget": MP_IKON };
   const ordning = ["/pass", "/tenta", "/felbank", "/laget"];
   const verktyg = kursVerktyg(k).slice().sort((a, b) => (ordning.indexOf(a[0]) + 1 || 9) - (ordning.indexOf(b[0]) + 1 || 9));
   const knappar = verktyg.map(([go, ik, t]) =>
@@ -45230,6 +45438,7 @@ function viewKurs(k) {
       </div>
     </section>
     <div class="rd-verktyg">${knappar}</div>
+    ${(r => r ? `<div class="ap-kurs">${r}</div>` : "")(apRad(k.moduler.flatMap(malIModul), k, "Anki"))}
     <div class="rd-sektionsrad"><h2 class="rd-sektion">Moduler</h2>
       <button class="rd-lank" data-rdsok><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Sök</button></div>
     ${rdModulerPerMoment(k, modHtml)}
@@ -45290,6 +45499,7 @@ function viewModul(k, m) {
         ${renOvarad(`/kurs/${k.id}/modul/${m.nr}/prov`, DZ_IKON.tenta, "Öva på tid", `iRAT-prov, ${provAntal(m, "irat")} frågor på ${IRAT_MINUTER} minuter`)}` : ""}
         ${fsHar(k, m) ? renOvarad(`/kurs/${k.id}/modul/${m.nr}/forklara`, RD_IKON.penna, "Skrivträning", "Korta skrivfrågor i tentastil") : ""}
         ${ankiAntal ? `<div class="ren-ovaanki">${renOvarad(`/anki/${m.nr}`, RD_IKON.lager, "Flashcards", `${ankiAntal} kort`, k.id)}
+          ${apRad(malIModul(m), k)}
           <button class="rd-lank" data-ak-apkg="${m.nr}" data-ak-kurs="${esc(k.id)}" title="Ladda ner hela modulen som Anki-kortlek">Ladda ner till Anki</button></div>` : ""}
         ${visaAI ? `<div class="dz-mkp">${modulKortPanel(k, m)}</div>` : ""}
       </div>
@@ -45363,7 +45573,7 @@ function viewSub(k, m, s) {
           <span class="idx">${esc(mvid(g.id))}</span>
           <span>
             <span class="t">${esc(g.titel)}</span>
-            <span class="s">${g.delmal.length} delmål · ${g.quiz.length} frågor${res ? ` · senaste quiz ${res.ratt}/${res.tot}` : ""}</span>
+            <span class="s">${g.delmal.length} delmål · ${g.quiz.length} frågor${res ? ` · senaste quiz ${res.ratt}/${res.tot}` : ""}${(a => a && a[1] ? ` · Anki ${a[2]}/${a[0]} sitter` : "")(apSumma([g], k))}</span>
           </span>
           <span class="rd-chev" aria-hidden="true">${RD_IKON.hoger}</span>
         </button>
@@ -45446,6 +45656,7 @@ function viewMal(k, m, s, g) {
             ${klar ? `<span class="rd-klartext"><span class="rd-klarbock">${TICK}</span>Målet är klart</span><button class="rd-lank" id="markera">Ångra</button>`
               : `<button class="rd-vknapp primar bred" id="markera">${TICK}Jag är klar med målet</button>`}
           </div>
+          ${apMalKort(k, g)}
         </div>
         ${enkelNivaPa(m) ? `
           <div class="panel rd-nivapanel">
@@ -46646,6 +46857,146 @@ PS_DOK.mark = {
   }
 };
 
+/* ---------- Anki-progress ----------
+   Tillägget i Anki räknar kort och svar per lärandemål och skriver dem i ett eget
+   dokument, ankisiffror/{nyckel}. Nyckeln skapas här och ger bara rätt att skriva
+   siffrorna. Den följer med kontot, så att de syns på alla enheter. */
+const AP_KEY = "bib-ankiprog-v1", AP_SISTA = "bib-ankisiffror-v1", AP_FIL = "kurser/Larandemalsbiblioteket.ankiaddon";
+const AP = { nyckel: "", data: null, lage: "", av: null, for: "" };
+try { AP.nyckel = JSON.parse(localStorage.getItem(AP_KEY) || "{}").nyckel || ""; AP.data = apTolka(localStorage.getItem(AP_SISTA)); } catch (e) {}
+function apTolka(t) {
+  try { const d = JSON.parse(t); return d && d.mal && typeof d.mal === "object" ? d : null; } catch (e) { return null; }
+}
+function apSpara() { try { localStorage.setItem(AP_KEY, JSON.stringify({ nyckel: AP.nyckel })); } catch (e) {} }
+/* Kopplingen synkas som ett eget dokument, så att en äldre version av appen inte rör den. */
+PS_DOK.anki = {
+  las() { return AP.nyckel ? { nyckel: AP.nyckel } : {}; },
+  skriv(m) {
+    const n = typeof m.nyckel === "string" && /^[A-Za-z0-9]{40}$/.test(m.nyckel) ? m.nyckel : "";
+    if (n === AP.nyckel) return;
+    AP.nyckel = n; apSpara();
+    if (!n) apGlom();
+    apLyssna();
+  }
+};
+function apGlom() { AP.data = null; AP.lage = ""; try { localStorage.removeItem(AP_SISTA); } catch (e) {} }
+function apRef() { return SYNK.db.collection("ankisiffror").doc(AP.nyckel); }
+function apRitaOm() {
+  try { if (["kurs", "modul", "sub", "laget", "installningar", "anki"].includes(parse().name)) render(); } catch (e) {}
+}
+function apStoppa() { if (AP.av) { try { AP.av(); } catch (e) {} } AP.av = null; AP.for = ""; }
+function apLyssna() {
+  const vill = inloggad() && AP.nyckel ? SYNK.uid + ":" + AP.nyckel : "";
+  if (vill === AP.for) return;
+  apStoppa();
+  if (!vill) return;
+  AP.for = vill;
+  try {
+    AP.av = apRef().onSnapshot(d => {
+      const v = d.exists ? d.data() || {} : {}, ny = apTolka(v.data);
+      const andrat = AP.lage !== "pa" || JSON.stringify(ny) !== JSON.stringify(AP.data);
+      AP.lage = d.exists ? "pa" : "borta";
+      if (ny) { AP.data = ny; try { localStorage.setItem(AP_SISTA, v.data); } catch (e) {} }
+      if (andrat) apRitaOm();
+    }, e => { AP.lage = /permission/i.test(String(e && (e.code || e.message))) ? "regler" : "fel"; apRitaOm(); });
+  } catch (e) { AP.lage = "fel"; }
+}
+setInterval(() => { try { apLyssna(); } catch (e) {} }, 4000);
+async function apKoppla() {
+  const t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let n = "";
+  while (n.length < 40) for (const b of crypto.getRandomValues(new Uint8Array(60))) if (b < 248 && n.length < 40) n += t[b % 62];
+  await SYNK.db.collection("ankisiffror").doc(n).set({ uid: SYNK.uid, v: 1, andrad: Date.now(), data: "" });
+  AP.nyckel = n; apGlom(); apSpara(); apLyssna(); psCykel(true);
+}
+async function apKopplaFran() {
+  try { await apRef().delete(); } catch (e) { if (AP.lage === "pa") throw e; }
+  apStoppa(); AP.nyckel = ""; apGlom(); apSpara(); psCykel(true);
+}
+/* Siffrorna för ett eller flera mål: [kort, påbörjade, sitter, i dag, svar 30 d, fel 30 d, senast]. */
+function apSumma(mal, k) {
+  if (!AP.data) return null;
+  const s = [0, 0, 0, 0, 0, 0, 0];
+  mal.forEach(g => {
+    const x = AP.data.mal[k.id + "-" + mvid(g.id)];
+    if (!Array.isArray(x)) return;
+    for (let i = 0; i < 6; i++) s[i] += Number(x[i]) || 0;
+    s[6] = Math.max(s[6], Number(x[6]) || 0);
+  });
+  return s[0] ? s : null;
+}
+function apNar() {
+  const d = new Date((AP.data && AP.data.tid || 0) * 1000), nu = new Date();
+  const kl = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  return d.toDateString() === nu.toDateString() ? "i dag " + kl : fmtDatum(d.getTime());
+}
+function apIdag() { return !!AP.data && new Date(AP.data.tid * 1000).toDateString() === new Date().toDateString(); }
+function apText(s) {
+  return `${s[1]} av ${s[0]} kort påbörjade · ${s[2]} sitter${apIdag() ? ` · ${s[3]} att\u00a0repetera` : ""}`;
+}
+function apStapel(s) {
+  return `<span class="ap-stapel" role="img" aria-label="${apText(s)}"><i style="width:${s[2] / s[0] * 100}%"></i><i class="p" style="width:${(s[1] - s[2]) / s[0] * 100}%"></i></span>`;
+}
+function apRad(mal, k, rubrik) {
+  const s = apSumma(mal, k);
+  return s ? `<div class="ap-rad"><span class="ap-rub">${esc(rubrik || "Anki")}</span>${apStapel(s)}<span class="ap-txt">${apText(s)}</span></div>` : "";
+}
+function apMalKort(k, g) {
+  const s = apSumma([g], k);
+  if (!s) return "";
+  return `<div class="ap-malkort">${apRad([g], k, "Dina Anki-kort")}
+    ${s[4] ? `<p>${s[5] ? `${s[5]} fel på ${s[4]} svar` : `${s[4]} svar utan fel`} de senaste 30 dagarna</p>` : ""}</div>`;
+}
+/* Ofta fel i Anki: minst sex svar på 30 dagar och minst 40 procent fel. */
+function apSvag(ref) {
+  const s = apSumma([ref.mal], ref.kurs);
+  return s && s[4] >= 6 && s[5] / s[4] >= 0.4 ? s : null;
+}
+function apInstHtml() {
+  const inne = inloggad(), pa = inne && AP.nyckel && AP.lage === "pa";
+  const varn = AP.nyckel && inne && (AP.lage === "regler" || AP.lage === "fel" || AP.lage === "borta");
+  const mark = pa ? (AP.data ? ["pa", "På"] : ["", "Väntar på Anki"]) : varn ? ["varn", "Fel"] : AP.nyckel && inne ? ["", "Ansluter"] : ["", "Av"];
+  const steg = `<ol class="ap-steg">
+      <li><b>Ladda ner tillägget</b> på datorn där du har Anki och dubbelklicka på filen. Starta om Anki.
+        <a class="btn" href="${AP_FIL}" download>Ladda ner tillägget</a></li>
+      <li><b>Kopiera nyckeln.</b> Visa den inte för någon annan.
+        <span class="ap-nyckel"><code>LMB-${esc(AP.nyckel.slice(0, 6))}…</code><button class="btn" id="apKopiera">Kopiera nyckeln</button></span></li>
+      <li><b>Klistra in den i Anki:</b> öppna menyn Verktyg (Tools), Lärandemålsbiblioteket och välj Koppla till biblioteket.</li></ol>`;
+  return `<section class="instsek" id="ankikoppling">
+      <h2>Anki <span class="instmark ${mark[0]}">${mark[1]}</span></h2>
+      <p>${pa && AP.data ? `Senast hämtat från Anki ${esc(apNar())}. Siffrorna uppdateras när Anki på datorn synkar eller stängs. Repetitioner på mobilen räknas när datorn har synkat.`
+        : "Se hur du ligger till med Anki-korten vid varje mål, modul och kurs. Ett litet tillägg i Anki på datorn skickar antal kort och svar hit. Det ändrar inget i din Anki."}</p>
+      ${!inne ? `<div class="instknappar"><button class="btn primary" data-go="/vanner">Logga in med Google först</button></div>`
+        : !AP.nyckel ? `<div class="instknappar"><button class="btn primary" id="apPa">Koppla Anki</button></div>`
+        : `${varn ? `<p class="instfin">${AP.lage === "borta" ? "Kopplingen finns inte längre. Koppla från och koppla igen." : AP.lage === "regler" ? "Databasen släpper inte fram siffrorna. Koppla från och koppla igen. Hjälper det inte är regeln för Anki inte publicerad än." : "Det gick inte att nå databasen just nu."}</p>` : ""}
+          ${pa && AP.data ? `<details class="ap-mer"><summary>Koppla en till dator</summary>${steg}</details>` : steg}
+          <div class="instknappar"><button class="btn" id="apAv">Koppla från</button></div>`}
+      <p class="instfin" id="apFel" role="status"></p>
+    </section>`;
+}
+function apInstKoppla() {
+  const b = id => document.getElementById(id), fel = t => { const e = b("apFel"); if (e) e.textContent = t; };
+  if (b("apPa")) b("apPa").addEventListener("click", async () => {
+    b("apPa").disabled = true;
+    try { await apKoppla(); render(); }
+    catch (e) { b("apPa").disabled = false; fel(/permission/i.test(String(e && (e.code || e.message))) ? "Databasen tillåter inte kopplingen än. Den börjar fungera när regeln för Anki är publicerad." : "Det gick inte att koppla just nu. Försök igen."); }
+  });
+  if (b("apKopiera")) b("apKopiera").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("LMB-" + AP.nyckel); b("apKopiera").textContent = "Kopierad"; }
+    catch (e) { const c = document.querySelector(".ap-nyckel code"); if (c) c.textContent = "LMB-" + AP.nyckel; fel("Markera nyckeln och kopiera den själv."); }
+  });
+  if (b("apAv")) b("apAv").addEventListener("click", async () => {
+    b("apAv").disabled = true;
+    try { await apKopplaFran(); render(); } catch (e) { b("apAv").disabled = false; fel("Det gick inte att koppla från just nu. Försök igen."); }
+  });
+}
+/* Raden överst på Anki-sidorna. */
+function apAnkisida(k) {
+  const r = apRad(k.moduler.flatMap(malIModul), k, "Din progress");
+  return r ? `<div class="ap-sida">${r}<button class="rd-lank" data-go="/installningar">Hämtat ${esc(apNar())}</button></div>`
+    : `<p class="ap-tips">Vill du se din Anki-progress här? <button class="rd-lank" data-go="/installningar">${AP.nyckel ? "Se kopplingen" : "Koppla Anki"}</button></p>`;
+}
+
 /* ---------- uppdatera skalet efter varje vy ---------- */
 function dzSkal() {
   try { dzSidomeny(); } catch (e) { console.warn("sidomeny", e); }
@@ -46745,7 +47096,7 @@ function dzFramsteg(etikett, siffra, under, p) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12], bv2: [1, 2, 3, 4, 5, 6, 7] };
-const FS_BYGG = "20261226-1800";
+const FS_BYGG = "20261226-2345";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
