@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<meta name="bygg" content="20261227-1525">
+<meta name="bygg" content="20261227-1610">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lärandemålsbiblioteket</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -3313,6 +3313,7 @@ mark.hl.hl-blink{outline:2px solid var(--accent-ink); outline-offset:2px}
 .ap-nyckel code{font:500 13.5px/1.5 var(--mono); overflow-wrap:anywhere}
 .ap-nyckel .btn{margin:0}
 .ap-mer summary{cursor:pointer; font-size:14.5px; margin:4px 0 12px}
+.mp-tomt .ap-nyckel .btn{min-height:40px}
 .mp h2{font:400 26px/1.2 var(--serif); margin:0 0 14px; color:var(--ink)}
 .mp section{margin:0 0 42px}
 .mp-topp{display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; margin:0 0 16px}
@@ -12392,7 +12393,7 @@ function mpAnki(k) {
         <div class="mp-lista">${problem.slice(0, 5).map(mpKortrad).join("")}</div>
         ${problem.length > 5 ? `<details class="mp-fler"><summary>Visa ${problem.length - 5} kort till</summary><div class="mp-lista">${problem.slice(5, 60).map(mpKortrad).join("")}</div></details>` : ""}`
         : `<div class="mp-lista"><p class="mp-tom">Inga kort att kämpa med just nu. Här hamnar kort du ofta svarar fel på i Anki.</p></div>`}</section>
-    ${AP.data.dagar && !apNyast() ? `<p class="mp-not">Det finns en ny version av tillägget. <a class="rd-lank" href="${AP_FIL}" download>Ladda ner den</a>, dubbelklicka på filen och starta om Anki.</p>` : ""}
+    ${AP.data.dagar && !apNyast() ? `<p class="mp-not">Det finns en ny version av tillägget. I Anki: Verktyg, Tillägg, Sök efter uppdateringar.</p>` : ""}
     <p class="mp-fot">Hämtat från Anki ${esc(apNar())}. <button class="rd-lank" data-mpga="/installningar" data-mpvad="anki">Kopplingen</button>${ankiHarKurs(k) ? `<button class="rd-lank" data-go="/anki" data-kursgo="${esc(k.id)}">Kortlekar</button>` : ""}</p>`;
 }
 function mpKortrad(c) {
@@ -12487,8 +12488,8 @@ function hmSviter(D, idag) {
 function hmKort(k) {
   const D = hmDagar(k);
   if (!D) return `<div class="mp-kort mp-tomt"><b>Uppdatera tillägget i Anki för att se dina dagar</b>
-      <p>Den nya versionen skickar också vilka dagar du har pluggat. Ladda ner den, dubbelklicka på filen och starta om Anki. Kopplingen finns kvar.</p>
-      <a class="mp-prim" href="${AP_FIL}" download>Ladda ner tillägget</a></div>`;
+      <p>Den nya versionen skickar också vilka dagar du har pluggat. I Anki på datorn: Verktyg, Tillägg. Markera Lärandemålsbiblioteket och välj Växla aktiverad, så att den gamla stängs av. Välj sedan Hämta tillägg, klistra in koden och starta om Anki. Kopplingen följer med.</p>
+      ${apKodHtml()}</div>`;
   const val = (namn, lista, nu) => `<div class="hm-val"><span>${namn}</span><div role="group" aria-label="${namn}">${lista.map(([id, t, extra]) => `<button data-hm="${namn}" data-v="${id}" aria-pressed="${String(id) === String(nu)}">${extra || ""}${t}</button>`).join("")}</div></div>`;
   const idag = hmIdag(), S = hmSpann(idag), i = D.get(idag) || null, m = HM.matt === "min";
   const inom = [...D.keys()].filter(n => n >= S.fran && n <= S.till), forsta = D.size ? Math.min(...D.keys()) : idag;
@@ -41989,7 +41990,7 @@ document.addEventListener("click", e => {
      att den inte hittar en version.json som inte finns där.
    ===================================================================== */
 
-const BYGGID = "20261227-1525";
+const BYGGID = "20261227-1610";
 const VERSIONSFIL = "version.json";
 const VERSIONSINTERVALL = 20 * 60000;
 let _nyttBygg = "";
@@ -46725,7 +46726,7 @@ PS_DOK.mark = {
    Tillägget i Anki räknar kort och svar per lärandemål och skriver dem i ett eget
    dokument, ankisiffror/{nyckel}. Nyckeln skapas här och ger bara rätt att skriva
    siffrorna. Den följer med kontot, så att de syns på alla enheter. */
-const AP_KEY = "bib-ankiprog-v1", AP_SISTA = "bib-ankisiffror-v1", AP_FIL = "kurser/Larandemalsbiblioteket.ankiaddon";
+const AP_KEY = "bib-ankiprog-v1", AP_SISTA = "bib-ankisiffror-v1", AP_KOD = "2031428356";
 const AP = { nyckel: "", data: null, lage: "", av: null, for: "" };
 try { AP.nyckel = JSON.parse(localStorage.getItem(AP_KEY) || "{}").nyckel || ""; AP.data = apTolka(localStorage.getItem(AP_SISTA)); } catch (e) {}
 function apTolka(t) {
@@ -46816,13 +46817,20 @@ function apMalKort(k, g) {
   return `<div class="ap-malkort">${apRad([g], k, "Dina Anki-kort")}
     ${s[4] ? `<p>${s[5] ? `${s[5]} fel på ${s[4]} svar` : `${s[4]} svar utan fel`} de senaste 30 dagarna</p>` : ""}</div>`;
 }
+/* Koden från AnkiWeb: Anki hämtar tillägget och nya versioner själv. */
+function apKodHtml() { return `<span class="ap-nyckel"><code>${AP_KOD}</code><button class="btn" data-apkod>Kopiera koden</button></span>`; }
+document.addEventListener("click", async e => {
+  const b = e.target.closest && e.target.closest("[data-apkod]");
+  if (!b) return;
+  try { await navigator.clipboard.writeText(AP_KOD); b.textContent = "Kopierad"; setTimeout(() => { b.textContent = "Kopiera koden"; }, 2500); } catch (x) {}
+});
 function apInstHtml() {
   const inne = inloggad(), pa = inne && AP.nyckel && AP.lage === "pa";
   const varn = AP.nyckel && inne && (AP.lage === "regler" || AP.lage === "fel" || AP.lage === "borta");
   const mark = pa ? (AP.data ? ["pa", "På"] : ["", "Väntar på Anki"]) : varn ? ["varn", "Fel"] : AP.nyckel && inne ? ["", "Ansluter"] : ["", "Av"];
   const steg = `<ol class="ap-steg">
-      <li><b>Ladda ner tillägget</b> på datorn där du har Anki och dubbelklicka på filen. Starta om Anki.
-        <a class="btn" href="${AP_FIL}" download>Ladda ner tillägget</a></li>
+      <li><b>Installera tillägget</b> i Anki på datorn: Verktyg (Tools), Tillägg (Add-ons), Hämta tillägg (Get Add-ons). Klistra in koden och starta om Anki.
+        ${apKodHtml()}</li>
       <li><b>Kopiera nyckeln.</b> Visa den inte för någon annan.
         <span class="ap-nyckel"><code>LMB-${esc(AP.nyckel.slice(0, 6))}…</code><button class="btn" id="apKopiera">Kopiera nyckeln</button></span></li>
       <li><b>Klistra in den i Anki:</b> öppna menyn Verktyg (Tools), Lärandemålsbiblioteket och välj Koppla till biblioteket.</li></ol>`;
@@ -46958,7 +46966,7 @@ function dzFramsteg(etikett, siffra, under, p) {
    man själv mot nyckelpunkterna.
    ===================================================================== */
 const FS_MODULER = { bv5: [9, 10, 11, 12], bv2: [1, 2, 3, 4, 5, 6, 7] };
-const FS_BYGG = "20261227-1525";
+const FS_BYGG = "20261227-1610";
 const FS_LAGER = "lmb.forklara.v1";
 const FS_STEG_DAGAR = [1, 3, 7, 16, 35, 75];
 const _fsData = {};
